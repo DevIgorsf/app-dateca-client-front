@@ -21,7 +21,7 @@ export class SidebarComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.collapsed = localStorage.getItem(STORAGE_KEY) === 'true';
+    this.collapsed = window.matchMedia('(max-width: 767px)').matches || localStorage.getItem(STORAGE_KEY) === 'true';
   }
 
   toggle(): void {

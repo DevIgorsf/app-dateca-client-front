@@ -12,7 +12,7 @@ import { StudentService } from 'src/app/service/student/student.service';
 })
 export class NavbarComponent {
   user$ = this.userService.retornaUsuario();
-  student: any;
+  readonly nome = this.studentService.nome;
 
   constructor(
     private userService: UserService, 
@@ -21,9 +21,8 @@ export class NavbarComponent {
     ) {}
 
   ngOnInit(): void {
-    this.studentService.getStudent().subscribe((student) => {
-        this.student = student;
-    });
+    this.nome.set('');
+    this.studentService.getStudent().subscribe({ error: () => this.nome.set('') });
   }
 
   getFirstName(fullName: string | undefined): string | undefined {

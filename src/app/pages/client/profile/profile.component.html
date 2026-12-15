@@ -1,56 +1,107 @@
-<div class="container">
-  <h2 class="cadastro__title">Perfil</h2>
-  <mat-icon class="cadastro__icon" aria-hidden="false" fontIcon="account_circle"></mat-icon>
-  <div class="">
-    <form
-      class="cadastro__form"
-      [formGroup]="alunoForm"
-      (ngSubmit)="onSubmit()">
-
-      <mat-form-field class="cadastro__input" appearance="fill">
-        <input matInput placeholder="Nome" formControlName="name" value="{{alunoForm.get('registrationNumber')?.value}}">
-        @if (alunoForm.get('name')?.errors) {
-          <mat-error>
-            Nome é <strong>obrigatório</strong>
-          </mat-error>
-        }
-      </mat-form-field>
-
-      <mat-form-field class="cadastro__input" appearance="fill">
-        <input matInput [disabled]="true" value="{{alunoForm.get('registrationNumber')?.value}}">
-      </mat-form-field>
-
-      <mat-form-field class="cadastro__input" appearance="fill">
-        <input matInput placeholder="Telefone" formControlName="phone">
-        @if (alunoForm.get('phone')?.errors) {
-          <mat-error>
-            Telefone é <strong>obrigatório</strong>
-          </mat-error>
-        }
-      </mat-form-field>
-
-      <mat-form-field class="cadastro__input" appearance="fill">
-        <input matInput type="email" placeholder="Email Institucional" formControlName="email">
-        @if (alunoForm.get('email')?.errors) {
-          <mat-error>
-            Email é <strong>obrigatório</strong>
-          </mat-error>
-        }
-      </mat-form-field>
-
-      <div>
-
-      </div>
-      <div class="cadastro__button">
-        <button mat-raised-button
-          routerLink="/client/dashboard"
-          class="mr-10"
-          color="secundary"
-          type="button">Cancelar
-        </button>
-        <button mat-raised-button color="primary" type="submit">Alterar Dados</button>
-      </div>
-    </form>
+<div class="page" [class.dark]="theme.darkMode()">
+<main class="profile">
+  <div class="heading">
+    <h1>Meu perfil</h1>
+    <button type="button" class="theme" (click)="theme.toggleTheme()"
+      [attr.aria-label]="theme.darkMode() ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'">
+      <mat-icon>{{ theme.darkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
   </div>
+  <div class="sections">
+    <section aria-labelledby="personal-title">
+      <header>
+        <mat-icon>badge</mat-icon>
+        <h2 id="personal-title">Dados pessoais</h2>
+      </header>
+      @if (carregando) {
+        <p role="status">Carregando perfil…</p>
+      } @else if (perfil) {
+        <form [formGroup]="dados" (ngSubmit)="salvar()">
+          <div>
+            <label for="name">Nome completo</label>
+            <input id="name" class="form-item" formControlName="name" autocomplete="name"
+              placeholder="Seu nome completo" [readonly]="salvando" required>
+            @if (dados.controls.name.touched && dados.controls.name.invalid) {
+              <small role="alert">Informe seu nome.</small>
+            }
+          </div>
+          <div class="pair">
+            <div>
+              <label for="registration">Matrícula</label>
+              <div class="control">
+                <input id="registration" class="form-item" readonly [value]="perfil.registrationNumber ?? '—'">
+                <mat-icon>lock_outline</mat-icon>
+              </div>
+            </div>
+            <div>
+              <label for="phone">Telefone</label>
+              <input id="phone" type="tel" class="form-item" formControlName="phone"
+                placeholder="(00) 00000-0000" autocomplete="tel" [readonly]="salvando" required>
+              @if (dados.controls.phone.touched && dados.controls.phone.invalid) {
+                <small role="alert">Informe seu telefone.</small>
+              }
+            </div>
+          </div>
+          <div>
+            <label for="email">E-mail institucional</label>
+            <input id="email" type="email" class="form-item" formControlName="email"
+              autocomplete="email" placeholder="Seu e-mail institucional" [readonly]="salvando" required>
+            @if (dados.controls.email.touched && dados.controls.email.invalid) {
+              <small role="alert">Informe um e-mail válido.</small>
+            }
+          </div>
+          <footer>
+            @if (!salvando) { <a routerLink="/client/dashboard">Cancelar</a> }
+            <button class="login-button" type="submit" [disabled]="salvando || dados.pristine">
+              {{ salvando ? 'Salvando…' : 'Salvar alterações' }}
+            </button>
+          </footer>
+        </form>
+      } @else {
+        <div class="unavailable">
+          <p role="alert">Não foi possível carregar seus dados pessoais.</p>
+          <button type="button" class="retry" (click)="carregar()">
+            <mat-icon>refresh</mat-icon> Tentar novamente
+          </button>
+        </div>
+      }
+    </section>
 
+    <section class="security" aria-labelledby="security-title">
+      <header>
+        <mat-icon>shield</mat-icon>
+        <h2 id="security-title">Segurança</h2>
+      </header>
+      <form [formGroup]="senha" (ngSubmit)="alterarSenha()">
+        @for (campo of camposSenha; track campo.key) {
+          <div>
+            <label [for]="campo.key">{{ campo.label }}</label>
+            <div class="control">
+              <input [id]="campo.key" class="form-item" [formControlName]="campo.key"
+                [type]="campo.visivel ? 'text' : 'password'" [placeholder]="campo.placeholder"
+                autocomplete="new-password" [readonly]="alterando" required>
+              <button type="button" (click)="campo.visivel = !campo.visivel"
+                [attr.aria-label]="(campo.visivel ? 'Ocultar' : 'Mostrar') + (campo.key === 'password' ? ' nova senha' : ' confirmação da senha')">
+                <mat-icon>{{ campo.visivel ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+            </div>
+            @if (senha.controls[campo.key].touched) {
+              @if (senha.controls[campo.key].invalid) {
+                <small role="alert">{{ campo.key === 'password' ? (senha.controls.password.hasError('longa') ? 'A senha excede o limite de 72 bytes.' : 'Digite pelo menos 12 caracteres, sem usar apenas espaços.') : 'Confirme a nova senha.' }}</small>
+              } @else if (campo.key === 'confirmation' && senha.hasError('diferentes')) {
+                <small role="alert">As senhas não coincidem.</small>
+              }
+            }
+          </div>
+        }
+        <p>Use pelo menos 12 caracteres.</p>
+        <footer>
+          <button type="submit" class="login-button" [disabled]="alterando || senha.pristine">
+            {{ alterando ? 'Alterando…' : 'Alterar senha' }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+</main>
 </div>

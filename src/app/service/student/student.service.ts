@@ -1,6 +1,7 @@
-import { Observable } from 'rxjs';
+import { Student } from 'src/app/interfaces/student';
+import { Observable, tap, share } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { environment } from 'src/environments/environment';
 
 const API = environment.ApiUrl;
@@ -10,9 +11,7 @@ const API = environment.ApiUrl;
 })
 export class StudentService {
 
-  constructor(
-    private http: HttpClient,
-  ) { }
+  private readonly http = inject(HttpClient);
 
   rankingStudent(): Observable<any> {
     return this.http.get(`${API}/aluno/ranking`);
@@ -22,11 +21,24 @@ export class StudentService {
     return this.http.get(`${API}/aluno/ranking-geral`);
   }
 
+  readonly nome = signal('');
+  private readonly perfil$ = this.http.get<Student>(`${API}/aluno/perfil`).pipe(
+    tap(aluno => this.nome.set(aluno?.name ?? '')),
+    share()
+  );
+
   getStudent(): Observable<any> {
-    return this.http.get(`${API}/aluno/perfil`);
+    return this.perfil$;
   }
 
-  updateStudent(value: any) {
-    return this.http.put(`${API}/aluno/perfil`, value);
+  updateStudent(value: Pick<Student, 'registrationNumber' | 'name' | 'phone' | 'email'>) {
+    return this.http.put<Omit<Student, 'id'>>(`${API}/aluno/perfil`, value).pipe(
+      tap(aluno => this.nome.set(aluno.name))
+    );
+  }
+
+  updatePassword(password: string) {
+    // A API identifica a conta pelo usuário autenticado.
+    return this.http.post<void>(`${API}/professor/updatePassword`, password);
   }
 }

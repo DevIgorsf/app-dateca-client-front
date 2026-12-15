@@ -33,3 +33,11 @@
   width: 2rem !important;
 }
 
+
+@media (max-width: 650px) {
+  .navbar__navegacao { height: 100%; margin-right: 0.5rem; }
+  .nav-logo img { display: block; width: min(44vw, 170px); height: auto; }
+  .navbar-list__item { display: none; }
+  .navbar__navegacao-icon { min-width: 44px; padding: 0; justify-content: center; }
+  .navbar-list__icon { margin: 0; }
+}
