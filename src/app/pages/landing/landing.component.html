@@ -1,0 +1,49 @@
+<header>
+  <div class="wrap bar">
+    <a class="brand" routerLink="/" aria-label="Dateca, início">
+      <svg width="34" height="34" viewBox="0 0 32 32" fill="#599aff" aria-hidden="true">
+        <path d="M16 1 32 9 16 17 0 9ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"/>
+      </svg> DATECA
+    </a>
+    <a class="button" routerLink="/login">Entrar</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Simulados e questões do Enade</span>
+        <h1>Treine com provas.<br><span>Aprenda com os erros.</span></h1>
+        <p>Resolva questões, confira o gabarito e descubra o que revisar antes da próxima prova.</p>
+        <div class="actions">
+          <a class="button primary" routerLink="/cadastro">Criar minha conta</a>
+          <a href="#recursos">Como funciona ↓</a>
+        </div>
+      </div>
+      <section class="quiz" aria-labelledby="questao">
+        <div class="bar"><span>Experimente sem cadastro</span><span class="tag">Matemática</span></div>
+        <h2 id="questao">Ana acertou 15 das 20 questões de uma prova. Qual foi o percentual de acertos?</h2>
+        @for (opcao of alternativas; track opcao; let i = $index) {
+          <button type="button" [attr.aria-pressed]="resposta() === i" (click)="resposta.set(i)"
+            [class.correta]="resposta() === i && i === 3">
+            <b>{{ 'ABCD'[i] }}</b>{{ opcao }}
+          </button>
+        }
+        <div role="status" class="feedback">
+          @if (resposta() === null) { Escolha uma alternativa para ver a correção. }
+          @else if (resposta() === 3) { <strong>Acertou!</strong> 15 ÷ 20 × 100 = 75%. }
+          @else { Tente de novo. Divida 15 por 20 e multiplique por 100. }
+        </div>
+      </section>
+    </div>
+  </section>
+  <section id="recursos" class="wrap">
+    <h2>Como estudar com a Dateca</h2>
+    <ol>
+      <li><h3>Escolha uma prova</h3><p>Pratique com questões do Enade ou participe de um simulado publicado pela turma.</p></li>
+      <li><h3>Confira as respostas</h3><p>Depois de enviar a prova, compare suas escolhas com o gabarito e veja quantas questões acertou.</p></li>
+      <li><h3>Desafie seus colegas</h3><p>Crie uma prova do zero ou importe um PDF. Compartilhe o link e acompanhe o ranking.</p></li>
+    </ol>
+    <a class="button primary" routerLink="/cadastro">Começar a estudar</a>
+  </section>
+</main>

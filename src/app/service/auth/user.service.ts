@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { User } from './../../interfaces/user';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { TokenService } from './token.service';
-import { jwtDecode as jwt_decode} from 'jwt-decode';
+import { jwtDecode as jwt_decode } from 'jwt-decode';
 
 @Injectable({
   providedIn: 'root'
@@ -11,23 +11,23 @@ export class UserService {
   private usuarioSubject = new BehaviorSubject<User>({});
 
   constructor(private tokenService: TokenService) {
-    if (this.tokenService.possuiToken()) {
-      this.decodificaJWT();
-    }
+    this.estaLogado();
   }
 
-  private decodificaJWT() {
-    const token = this.tokenService.retornaToken();
-    const usuario = jwt_decode(token) as User;
-    this.usuarioSubject.next(usuario);
+  private decodificaJWT(token: string) {
+    const usuario = jwt_decode<User & { exp?: number }>(token);
+    if (typeof usuario.exp !== 'number' || usuario.exp * 1000 <= Date.now()) {
+      throw new Error('Sessão expirada.');
+    }
+    this.verificarRole(usuario);
+    return usuario;
   }
 
   retornaUsuario() {
     return this.usuarioSubject.asObservable();
   }
 
-  verificarRole(token: string) {
-    const usuario = jwt_decode(token) as User;
+  private verificarRole(usuario: User) {
     const rolesPermitidas = ['STUDENT', 'PROFESSOR', 'ADMIN'];
     if (!usuario.role || !rolesPermitidas.includes(usuario.role)) {
       throw new Error('Usuário não tem permissão para acessar esta aplicação');
@@ -35,8 +35,9 @@ export class UserService {
   }
 
   salvaToken(token: string) {
+    const usuario = this.decodificaJWT(token);
     this.tokenService.salvaToken(token);
-    this.decodificaJWT();
+    this.usuarioSubject.next(usuario);
   }
 
   logout() {
@@ -45,7 +46,15 @@ export class UserService {
   }
 
   estaLogado() {
-    return this.tokenService.possuiToken();
+    const token = this.tokenService.retornaToken();
+    if (!token) return false;
+    try {
+      this.usuarioSubject.next(this.decodificaJWT(token));
+      return true;
+    } catch {
+      this.logout();
+      return false;
+    }
   }
 }
 

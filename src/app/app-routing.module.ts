@@ -9,21 +9,29 @@ const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'login'
+    canMatch: [LoginGuard],
+    title: 'Dateca | Simulados e questões do Enade',
+    loadComponent: () => import('./pages/landing/landing.component').then(m => m.LandingComponent)
   },
   {
     path: 'login',
     component: SigninComponent,
-    canLoad: [LoginGuard]
+    canMatch: [LoginGuard]
   },
   {
     path: 'cadastro',
+    canMatch: [LoginGuard],
     component: SignupComponent
   },
   {
     path: 'client',
+    pathMatch: 'full',
+    redirectTo: 'client/dashboard'
+  },
+  {
+    path: 'client',
     loadChildren: () => import('./pages/client/client.module').then((m) => m.ClientModule),
-    canLoad: [AuthGuard]
+    canMatch: [AuthGuard]
   },
 
 ];
