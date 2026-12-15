@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -26,20 +26,28 @@ export class MinhasProvasComponent implements OnInit {
 
   private toastTimeout?: ReturnType<typeof setTimeout>;
 
-  constructor(private provaService: ProvaService) {}
+  readonly publicas: boolean;
+  readonly falha = signal(false);
+
+  constructor(private provaService: ProvaService, route: ActivatedRoute) {
+    this.publicas = !!route.snapshot.data['publicas'];
+  }
 
   ngOnInit(): void {
     this.carregar();
   }
 
-  private carregar(): void {
+  carregar(): void {
+    this.falha.set(false);
     this.loading.set(true);
-    this.provaService.getMinhasProvas().subscribe({
+    const lista = this.publicas ? this.provaService.publicas() : this.provaService.getMinhasProvas();
+    lista.subscribe({
       next: (provas) => {
         this.provas.set(provas);
         this.loading.set(false);
       },
       error: () => {
+        this.falha.set(true);
         this.loading.set(false);
       }
     });
@@ -57,9 +65,15 @@ export class MinhasProvasComponent implements OnInit {
     if (!this.podeCompartilhar(prova)) {
       return;
     }
-    const link = `${window.location.origin}/client/provas/visualizar/${prova.id}`;
-    navigator.clipboard?.writeText(link).catch(() => {});
-    this.mostrarToast('Link da prova copiado para a área de transferência.');
+    const link = `${window.location.origin}/client/provas/responder/${prova.id}`;
+    if (!navigator.clipboard) {
+      window.prompt('Copie o link da prova', link);
+      return;
+    }
+    navigator.clipboard.writeText(link).then(
+      () => this.mostrarToast('Link da prova copiado para a área de transferência.'),
+      () => window.prompt('Copie o link da prova', link),
+    );
   }
 
   excluir(prova: ProvaResumoDTO): void {

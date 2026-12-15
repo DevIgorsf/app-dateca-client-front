@@ -3,7 +3,7 @@ import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpHeaders, Http
 import { Observable, catchError, throwError } from 'rxjs';
 import { TokenService } from './token.service';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -11,7 +11,7 @@ export class AuthInterceptor implements HttpInterceptor {
   constructor(
     private tokenService: TokenService,
     private router: Router,
-    private toastr: ToastrService
+    private toastr: NotificationService
     ) {}
 
   intercept(
@@ -32,10 +32,9 @@ export class AuthInterceptor implements HttpInterceptor {
             this.toastr.error('Serviço temporariamente fora do ar. Tente novamente mais tarde.');
             return throwError(() => error);
           }
-          if (!isAuthExempt && (error.status === 401 || error.status === 403)) {
+          if (!isAuthExempt && error.status === 401) {
             this.tokenService.excluiToken()
             this.router.navigate(['/login']);
-            return next.handle(request);
           }
           return throwError(() => error);
         })

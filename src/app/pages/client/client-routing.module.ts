@@ -58,6 +58,15 @@ const routes: Routes = [
         component: MinhasProvasComponent,
       },
       {
+        path: 'provas/disponiveis',
+        component: MinhasProvasComponent,
+        data: { publicas: true },
+      },
+      {
+        path: 'provas/responder/:id',
+        loadComponent: () => import('./responder-prova/responder-prova.component').then(m => m.ResponderProvaComponent),
+      },
+      {
         path: 'provas/criar',
         component: NovaProvaComponent,
       },

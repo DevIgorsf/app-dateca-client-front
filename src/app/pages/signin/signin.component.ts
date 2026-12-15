@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { NotificationService } from 'src/app/service/notification.service';
 import { AuthService } from 'src/app/service/auth/auth.service';
 
 
@@ -19,7 +19,7 @@ export class SigninComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private router: Router,
-    private toastr: ToastrService
+    private toastr: NotificationService
   ) {}
 
   ngOnInit(): void {}

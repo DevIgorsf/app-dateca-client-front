@@ -16,7 +16,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { SignupComponent } from './pages/signup/signup.component';
-import { ToastrModule } from 'ngx-toastr';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 
 @NgModule({ declarations: [
@@ -32,9 +31,6 @@ import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password
         MessageModule,
         AuthModule,
         BrowserAnimationsModule,
-        ToastrModule.forRoot({
-            positionClass: 'toast-center',
-        }),
         MatCardModule,
         MatInputModule,
         MatButtonModule,

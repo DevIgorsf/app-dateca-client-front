@@ -1,7 +1,7 @@
 .container {
   margin: 0 0;
   background: #191C24;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -29,4 +29,12 @@
 .cadastro__button {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  margin: 0 30px 32px;
+}
+
+@media (max-width: 720px) {
+  .cadastro__form { width: 92vw; grid-template-columns: 1fr; }
+  .cadastro__input { margin: 0 16px 24px; }
+  .cadastro__title { margin-bottom: 24px; }
 }

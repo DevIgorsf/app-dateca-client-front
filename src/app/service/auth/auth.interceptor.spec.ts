@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { ToastrService } from 'ngx-toastr';
+import { NotificationService } from 'src/app/service/notification.service';
 
 import { AuthInterceptor } from './auth.interceptor';
 
@@ -9,7 +9,7 @@ describe('AuthInterceptor', () => {
     imports: [RouterTestingModule],
     providers: [
       AuthInterceptor,
-      { provide: ToastrService, useValue: { error: () => {} } }
+      { provide: NotificationService, useValue: { error: () => {} } }
       ]
   }));
 

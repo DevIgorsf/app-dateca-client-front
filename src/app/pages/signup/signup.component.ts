@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 
 export class SignupComponent {
   alunoForm: FormGroup;
+  enviando = false;
 
   constructor(
     private formulario: FormBuilder,
@@ -21,24 +22,23 @@ export class SignupComponent {
     ) {
     this.alunoForm = this.formulario.group({
       name: ['', Validators.required],
-      registrationNumber: ['', Validators.required],
+      registrationNumber: ['', [Validators.required, Validators.pattern(/^[0-9]+$/)]],
+      password: ['', [Validators.required, Validators.minLength(12), Validators.pattern(/\S/)]],
       phone: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]]
     });
   }
 
   onSubmit() {
-    if (this.alunoForm.valid) {
-      this.cadastroService.cadastrar(this.alunoForm.value).subscribe(
-        (response) => {
-          console.log(response);
-          this.router.navigate(['client/dashboard']);
+    if (!this.enviando && this.alunoForm.valid) {
+      this.enviando = true;
+      this.cadastroService.cadastrar(this.alunoForm.value).subscribe({
+        next: () => this.router.navigate(['/login']),
+        error: () => {
+          this.enviando = false;
+          alert('Não foi possível concluir o cadastro. Confira os dados e tente novamente.');
         },
-        (error) => {
-          console.log(error)
-          alert('Não foi possível fazer o cadastro, tente mais tarde');
-        }
-      );
+      });
     }
   }
 

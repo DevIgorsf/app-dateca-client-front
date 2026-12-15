@@ -84,3 +84,27 @@ export function novaQuestaoVazia(): ProvaQuestaoForm {
     comment: '',
   };
 }
+
+export interface ProvaAluno {
+  id: string;
+  titulo: string;
+  descricao: string | null;
+  questoes: Array<{
+    id: string;
+    statement: string;
+    imagens: string[];
+  } & Record<`alternative${ProvaAlternative}`, string | null>>;
+}
+
+export interface ResultadoProva {
+  acertos: number;
+  totalQuestoes: number;
+  pontuacao: number;
+  gabarito: Array<{
+    provaQuestaoId: string;
+    correctAnswer: ProvaAlternative;
+    respostaEscolhida: ProvaAlternative;
+    correta: boolean;
+    comment: string | null;
+  }>;
+}

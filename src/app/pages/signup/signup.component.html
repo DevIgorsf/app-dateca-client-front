@@ -22,7 +22,7 @@
           <input matInput placeholder="Número de Matrícula" formControlName="registrationNumber">
           @if (alunoForm.get('registrationNumber')?.errors) {
             <mat-error>
-              Número de Matrícula é <strong>obrigatório</strong>
+              Informe uma matrícula numérica.
             </mat-error>
           }
         </mat-form-field>
@@ -45,17 +45,20 @@
           }
         </mat-form-field>
 
-        <div>
-
-        </div>
+        <mat-form-field class="cadastro__input" appearance="fill">
+          <mat-label>Senha</mat-label>
+          <input matInput type="password" autocomplete="new-password" formControlName="password">
+          <mat-hint>Use pelo menos 12 caracteres.</mat-hint>
+          <mat-error>Digite uma senha com pelo menos 12 caracteres.</mat-error>
+        </mat-form-field>
         <div class="cadastro__button">
           <button mat-raised-button
             routerLink="/login"
             class="mr-10"
             color="secundary"
-            type="submit">Cancelar
+            type="button">Cancelar
           </button>
-          <button mat-raised-button color="primary" type="submit">Cadastrar</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="enviando">Cadastrar</button>
         </div>
       </form>
     </mat-card-content>

@@ -1,6 +1,9 @@
 <div class="minhas-provas">
   <div class="minhas-provas__header">
-    <h1 class="minhas-provas__title">Minhas Provas</h1>
+    <h1 class="minhas-provas__title">{{ publicas ? 'Provas disponíveis' : 'Minhas provas' }}</h1>
+    <a [routerLink]="publicas ? '/client/provas' : '/client/provas/disponiveis'">
+      {{ publicas ? 'Ver minhas provas' : 'Ver provas disponíveis' }}
+    </a>
   </div>
 
   <div class="minhas-provas__toolbar">
@@ -53,6 +56,13 @@
               }
             </span>
             <span class="provas-table__acoes">
+              @if (publicas) {
+                @if (prova.rankingDisponivel) {
+                  <a [routerLink]="['/client/provas/responder', prova.id]">
+                    {{ prova.status === 'Ativo' ? 'Participar' : 'Ranking' }}
+                  </a>
+                }
+              } @else {
               <a class="icon-btn" [routerLink]="['/client/provas/editar', prova.id]" aria-label="Editar" matTooltip="Editar">
                 <mat-icon aria-hidden="false" fontIcon="edit"></mat-icon>
               </a>
@@ -68,6 +78,7 @@
               <button type="button" class="icon-btn icon-btn--danger" (click)="excluir(prova)" aria-label="Excluir" matTooltip="Excluir">
                 <mat-icon aria-hidden="false" fontIcon="delete"></mat-icon>
               </button>
+              }
             </span>
           </div>
         }
@@ -75,7 +86,12 @@
     </mat-card>
   }
 
-  @if (!loading() && provas().length === 0) {
+  @if (falha()) {
+    <p role="alert">Não foi possível carregar as provas.</p>
+    <button type="button" (click)="carregar()">Tentar novamente</button>
+  } @else if (!loading() && provas().length === 0 && publicas) {
+    <p>Ainda não há provas disponíveis para você.</p>
+  } @else if (!loading() && provas().length === 0) {
     <app-empty-state
       icon="description"
       title="Você ainda não criou nenhuma prova."
