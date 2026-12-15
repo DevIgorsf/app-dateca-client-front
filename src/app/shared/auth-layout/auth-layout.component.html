@@ -1,0 +1,20 @@
+<div class="login__background" [class.dark]="theme.darkMode()">
+  <button
+    type="button"
+    class="login__theme-toggle"
+    (click)="theme.toggleTheme()"
+    [attr.aria-label]="theme.darkMode() ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'"
+    [title]="theme.darkMode() ? 'Tema claro' : 'Tema escuro'">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      @if (theme.darkMode()) {
+        <circle cx="12" cy="12" r="5" />
+        <path stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+      } @else {
+        <path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z M18 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" />
+      }
+    </svg>
+  </button>
+
+  <ng-content />
+</div>

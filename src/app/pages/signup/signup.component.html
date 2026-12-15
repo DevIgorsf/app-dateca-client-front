@@ -1,66 +1,56 @@
-<div class="container">
-  <mat-card>
-    <mat-card-header class="cadastro__title">
-      <mat-card-title>Cadastro</mat-card-title>
-    </mat-card-header>
+<app-auth-layout>
+  <main class="signup">
+    <a class="brand" routerLink="/" aria-label="Dateca, início">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="var(--app-brand)" aria-hidden="true">
+        <path d="M16 1 32 9 16 17 0 9ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"/>
+      </svg> DATECA
+    </a>
+    <h1>Crie sua conta de estudante</h1>
+    <p>Já tem uma conta? <a routerLink="/login">Entrar</a></p>
 
-    <mat-card-content>
-      <form
-        class="cadastro__form"
-        [formGroup]="alunoForm"
-        (ngSubmit)="onSubmit()">
-        <mat-form-field class="cadastro__input" appearance="fill">
-          <input matInput placeholder="Nome" formControlName="name">
-          @if (alunoForm.get('name')?.errors) {
-            <mat-error>
-              Nome é <strong>obrigatório</strong>
-            </mat-error>
+    <form [formGroup]="alunoForm" (ngSubmit)="onSubmit()">
+      @for (campo of campos; track campo.key) {
+        <div>
+          <label [for]="campo.key">{{ campo.label }}</label>
+          <input class="form-item" [id]="campo.key" [formControlName]="campo.key"
+            [type]="campo.type" [autocomplete]="campo.autocomplete" [placeholder]="campo.placeholder"
+            [attr.inputmode]="campo.key === 'registrationNumber' ? 'numeric' : null"
+            [attr.aria-invalid]="invalido(campo.key)"
+            [attr.aria-describedby]="invalido(campo.key) ? campo.key + '-erro' : null" required>
+          @if (invalido(campo.key)) {
+            <small class="error" [id]="campo.key + '-erro'" role="alert">{{ campo.erro }}</small>
           }
-        </mat-form-field>
-
-        <mat-form-field class="cadastro__input" appearance="fill">
-          <input matInput placeholder="Número de Matrícula" formControlName="registrationNumber">
-          @if (alunoForm.get('registrationNumber')?.errors) {
-            <mat-error>
-              Informe uma matrícula numérica.
-            </mat-error>
-          }
-        </mat-form-field>
-
-        <mat-form-field class="cadastro__input" appearance="fill">
-          <input matInput placeholder="Telefone" formControlName="phone">
-          @if (alunoForm.get('phone')?.errors) {
-            <mat-error>
-              Telefone é <strong>obrigatório</strong>
-            </mat-error>
-          }
-        </mat-form-field>
-
-        <mat-form-field class="cadastro__input" appearance="fill">
-          <input matInput type="email" placeholder="Email Institucional" formControlName="email">
-          @if (alunoForm.get('email')?.errors) {
-            <mat-error>
-              Email é <strong>obrigatório</strong>
-            </mat-error>
-          }
-        </mat-form-field>
-
-        <mat-form-field class="cadastro__input" appearance="fill">
-          <mat-label>Senha</mat-label>
-          <input matInput type="password" autocomplete="new-password" formControlName="password">
-          <mat-hint>Use pelo menos 12 caracteres.</mat-hint>
-          <mat-error>Digite uma senha com pelo menos 12 caracteres.</mat-error>
-        </mat-form-field>
-        <div class="cadastro__button">
-          <button mat-raised-button
-            routerLink="/login"
-            class="mr-10"
-            color="secundary"
-            type="button">Cancelar
-          </button>
-          <button mat-raised-button color="primary" type="submit" [disabled]="enviando">Cadastrar</button>
         </div>
-      </form>
-    </mat-card-content>
-  </mat-card>
-</div>
+      }
+      <div class="wide">
+        <label for="password">Senha</label>
+        <div class="password">
+          <input class="form-item" id="password" [type]="mostrarSenha ? 'text' : 'password'"
+            formControlName="password" placeholder="Crie uma senha" autocomplete="new-password"
+            [attr.aria-invalid]="invalido('password')" aria-describedby="password-hint" required>
+          <button type="button" (click)="mostrarSenha = !mostrarSenha"
+            [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+              @if (mostrarSenha) { <path d="M3 3l18 18"/> }
+            </svg>
+          </button>
+        </div>
+        <small id="password-hint" [class.error]="invalido('password')" aria-live="polite">
+          {{ invalido('password') ? 'Digite pelo menos 12 caracteres, incluindo um que não seja espaço.' : 'Use pelo menos 12 caracteres.' }}
+        </small>
+      </div>
+      @if (erroEnvio) {
+        <div class="wide error" role="alert">Não foi possível concluir o cadastro. Confira os dados e tente novamente.</div>
+      }
+      <div class="wide actions">
+        <a routerLink="/login">Cancelar</a>
+        <button class="login-button" type="submit" [disabled]="enviando">
+          {{ enviando ? 'Cadastrando…' : 'Criar conta' }}
+        </button>
+      </div>
+    </form>
+  </main>
+</app-auth-layout>

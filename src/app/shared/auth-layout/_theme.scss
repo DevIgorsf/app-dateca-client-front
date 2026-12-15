@@ -1,0 +1,32 @@
+@mixin colors {
+  --app-brand: light-dark(#1f6feb, #4d94ff);
+  --app-brand-strong: light-dark(#1a5fd0, #6ba7ff);
+  --app-brand-contrast: light-dark(#ffffff, #08192e);
+  --app-bg: light-dark(#eef2f7, #0d1117);
+  --app-surface: light-dark(#ffffff, #161b23);
+  --app-surface-hover: light-dark(#eaeff7, #232b37);
+  --app-text: light-dark(#111827, #e6edf5);
+  --app-text-muted: light-dark(#5a6675, #9aa7b8);
+  --app-text-subtle: light-dark(#8894a5, #74829a);
+  --app-border: light-dark(#e1e6ef, #2a323e);
+  --app-border-strong: light-dark(#ccd4e0, #3b4553);
+  --app-danger: light-dark(#d13438, #ff7b72);
+  --app-accent-violet: light-dark(#5f5bb0, #9d98ee);
+  --app-shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.14);
+  --app-ring: 0 0 0 3px rgba(31, 111, 235, 0.22);
+  --app-radius: 12px;
+  --app-radius-sm: 8px;
+  --app-radius-lg: 18px;
+  --app-transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: light;
+  color: var(--app-text);
+  font: 0.875rem/1.5 Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: normal;
+
+  &.dark {
+    color-scheme: dark;
+    --app-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --app-ring: 0 0 0 3px rgba(77, 148, 255, 0.3);
+  }
+}

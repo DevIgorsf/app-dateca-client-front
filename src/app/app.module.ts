@@ -1,3 +1,4 @@
+import { AuthLayoutComponent } from './shared/auth-layout/auth-layout.component';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
@@ -26,6 +27,7 @@ import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password
     ],
     bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,
+        AuthLayoutComponent,
         FormsModule,
         ReactiveFormsModule,
         MessageModule,

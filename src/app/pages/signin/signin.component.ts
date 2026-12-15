@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { NotificationService } from 'src/app/service/notification.service';
 import { AuthService } from 'src/app/service/auth/auth.service';
@@ -11,7 +11,7 @@ import { AuthService } from 'src/app/service/auth/auth.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class SigninComponent implements OnInit {
+export class SigninComponent {
 
   login = '';
   password = '';
@@ -21,8 +21,6 @@ export class SigninComponent implements OnInit {
     private router: Router,
     private toastr: NotificationService
   ) {}
-
-  ngOnInit(): void {}
 
   logIn() {
     this.authService.autenticar(this.login, this.password).subscribe({

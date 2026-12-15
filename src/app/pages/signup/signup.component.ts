@@ -14,6 +14,20 @@ import { Router } from '@angular/router';
 export class SignupComponent {
   alunoForm: FormGroup;
   enviando = false;
+  mostrarSenha = false;
+  erroEnvio = false;
+
+  readonly campos = [
+    { key: 'name', label: 'Nome completo', placeholder: 'Seu nome completo', type: 'text', autocomplete: 'name', erro: 'Informe seu nome.' },
+    { key: 'registrationNumber', label: 'Número de matrícula', placeholder: 'Somente números', type: 'text', autocomplete: 'username', erro: 'Informe a matrícula usando apenas números.' },
+    { key: 'email', label: 'E-mail institucional', placeholder: 'voce@instituicao.edu.br', type: 'email', autocomplete: 'email', erro: 'Informe um e-mail válido.' },
+    { key: 'phone', label: 'Telefone', placeholder: '(00) 00000-0000', type: 'tel', autocomplete: 'tel', erro: 'Informe seu telefone.' },
+  ];
+
+  invalido(campo: string) {
+    const controle = this.alunoForm.controls[campo];
+    return controle.invalid && controle.touched;
+  }
 
   constructor(
     private formulario: FormBuilder,
@@ -30,13 +44,15 @@ export class SignupComponent {
   }
 
   onSubmit() {
+    this.alunoForm.markAllAsTouched();
+    this.erroEnvio = false;
     if (!this.enviando && this.alunoForm.valid) {
       this.enviando = true;
       this.cadastroService.cadastrar(this.alunoForm.value).subscribe({
         next: () => this.router.navigate(['/login']),
         error: () => {
           this.enviando = false;
-          alert('Não foi possível concluir o cadastro. Confira os dados e tente novamente.');
+          this.erroEnvio = true;
         },
       });
     }
