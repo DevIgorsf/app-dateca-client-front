@@ -1,19 +1,24 @@
-import { Course } from "./course";
-import { PointsEnum } from "./pointsEnum";
-import { Professor } from "./professor";
-import { QuestionTypeEnum } from "./questionTypeEnum";
-
 export interface QuestionMultipleChoice {
-  id?: any;
-  statement: any;
-  pointsEnum: any;
-  course: any;
-  correctAnswer: any;
-  alternativeA: any;
-  alternativeB: any;
-  alternativeC: any;
-  alternativeD: any;
-  alternativeE: any;
-  images: any[];
-  [key: string]: any;
+  id: number | string;
+  statement: string;
+  alternativeA: string | null;
+  alternativeB: string | null;
+  alternativeC: string | null;
+  alternativeD: string | null;
+  alternativeE: string | null;
+  images: { imagem: string; contentType?: string }[];
+  provaTitulo?: string | null;
+  numeroQuestao?: number | null;
+}
+
+export interface QuizAnswer {
+  answerCorrect: string;
+  answer: string;
+  result: boolean;
+}
+
+export function alternatives(question: QuestionMultipleChoice) {
+  return (['A', 'B', 'C', 'D', 'E'] as const)
+    .map(letter => ({ letter, text: question[`alternative${letter}`] }))
+    .filter(option => option.text?.trim());
 }

@@ -7,89 +7,40 @@
   </div>
 
   <mat-card class="qpage__card">
-    <div
-      class="qpage__result"
-      [class.qpage__result--correct]="answer.answer === answer.answerCorrect"
-      [class.qpage__result--wrong]="answer.answer !== answer.answerCorrect">
-      <mat-icon
-        aria-hidden="false"
-      [fontIcon]="answer.answer === answer.answerCorrect ? 'check_circle' : 'cancel'"></mat-icon>
-      <span>{{ answer.answer === answer.answerCorrect ? 'Você acertou!' : 'Você errou essa questão' }}</span>
-    </div>
-
-    <p class="qpage__statement">{{ statement }}</p>
-
-    <div class="qpage__choices">
-      <div
-        class="choice choice--disabled"
-        [class.choice--correct]="answer.answerCorrect === 'A'"
-        [class.choice--wrong]="answer.answer === 'A' && answer.answer !== answer.answerCorrect">
-        <span class="choice__letter">A</span>
-        <span class="choice__text">{{ alternativeA }}</span>
-        @if (answer.answerCorrect === 'A') {
-          <mat-icon class="choice__icon--correct" aria-hidden="false" fontIcon="check_circle"></mat-icon>
-        }
-        @if (answer.answer === 'A' && answer.answer !== answer.answerCorrect) {
-          <mat-icon class="choice__icon--wrong" aria-hidden="false" fontIcon="cancel"></mat-icon>
+    @if (result) {
+      @let answer = result.answer;
+      <div class="qpage__result" [class.qpage__result--correct]="answer.result" [class.qpage__result--wrong]="!answer.result">
+        <mat-icon [fontIcon]="answer.result ? 'check_circle' : 'cancel'"></mat-icon>
+        <span>{{ answer.result ? 'Você acertou!' : 'Você errou essa questão' }}</span>
+      </div>
+      @if (result.question.provaTitulo) {
+        <div class="qpage__origin">
+          <mat-icon aria-hidden="true" fontIcon="assignment"></mat-icon>
+          <span class="qpage__origin-prova">{{ result.question.provaTitulo }}</span>
+          @if (result.question.numeroQuestao) {
+            <span class="qpage__origin-numero">Questão {{ result.question.numeroQuestao }}</span>
+          }
+        </div>
+      }
+      <p class="qpage__statement">{{ result.question.statement }}</p>
+      <div class="qpage__choices">
+        @for (option of options; track option.letter) {
+          @let correct = answer.answerCorrect === option.letter;
+          @let wrong = !correct && answer.answer === option.letter;
+          <div class="choice choice--disabled" [class.choice--correct]="correct" [class.choice--wrong]="wrong">
+            <span class="choice__letter">{{ option.letter }}</span>
+            <span class="choice__text">{{ option.text }}</span>
+            @if (correct) {
+              <mat-icon class="choice__icon--correct" fontIcon="check_circle"></mat-icon>
+            } @else if (wrong) {
+              <mat-icon class="choice__icon--wrong" fontIcon="cancel"></mat-icon>
+            }
+          </div>
         }
       </div>
-
-      <div
-        class="choice choice--disabled"
-        [class.choice--correct]="answer.answerCorrect === 'B'"
-        [class.choice--wrong]="answer.answer === 'B' && answer.answer !== answer.answerCorrect">
-        <span class="choice__letter">B</span>
-        <span class="choice__text">{{ alternativeB }}</span>
-        @if (answer.answerCorrect === 'B') {
-          <mat-icon class="choice__icon--correct" aria-hidden="false" fontIcon="check_circle"></mat-icon>
-        }
-        @if (answer.answer === 'B' && answer.answer !== answer.answerCorrect) {
-          <mat-icon class="choice__icon--wrong" aria-hidden="false" fontIcon="cancel"></mat-icon>
-        }
-      </div>
-
-      <div
-        class="choice choice--disabled"
-        [class.choice--correct]="answer.answerCorrect === 'C'"
-        [class.choice--wrong]="answer.answer === 'C' && answer.answer !== answer.answerCorrect">
-        <span class="choice__letter">C</span>
-        <span class="choice__text">{{ alternativeC }}</span>
-        @if (answer.answerCorrect === 'C') {
-          <mat-icon class="choice__icon--correct" aria-hidden="false" fontIcon="check_circle"></mat-icon>
-        }
-        @if (answer.answer === 'C' && answer.answer !== answer.answerCorrect) {
-          <mat-icon class="choice__icon--wrong" aria-hidden="false" fontIcon="cancel"></mat-icon>
-        }
-      </div>
-
-      <div
-        class="choice choice--disabled"
-        [class.choice--correct]="answer.answerCorrect === 'D'"
-        [class.choice--wrong]="answer.answer === 'D' && answer.answer !== answer.answerCorrect">
-        <span class="choice__letter">D</span>
-        <span class="choice__text">{{ alternativeD }}</span>
-        @if (answer.answerCorrect === 'D') {
-          <mat-icon class="choice__icon--correct" aria-hidden="false" fontIcon="check_circle"></mat-icon>
-        }
-        @if (answer.answer === 'D' && answer.answer !== answer.answerCorrect) {
-          <mat-icon class="choice__icon--wrong" aria-hidden="false" fontIcon="cancel"></mat-icon>
-        }
-      </div>
-
-      <div
-        class="choice choice--disabled"
-        [class.choice--correct]="answer.answerCorrect === 'E'"
-        [class.choice--wrong]="answer.answer === 'E' && answer.answer !== answer.answerCorrect">
-        <span class="choice__letter">E</span>
-        <span class="choice__text">{{ alternativeE }}</span>
-        @if (answer.answerCorrect === 'E') {
-          <mat-icon class="choice__icon--correct" aria-hidden="false" fontIcon="check_circle"></mat-icon>
-        }
-        @if (answer.answer === 'E' && answer.answer !== answer.answerCorrect) {
-          <mat-icon class="choice__icon--wrong" aria-hidden="false" fontIcon="cancel"></mat-icon>
-        }
-      </div>
-    </div>
+    } @else {
+      <p>Não há resposta para exibir.</p>
+    }
 
     <div class="qpage__actions">
       <button class="qpage__button" type="button" routerLink="/client/quizz">

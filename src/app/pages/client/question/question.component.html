@@ -7,85 +7,82 @@
   </div>
 
   <mat-card class="qpage__card">
-    @if (images && images.length > 0) {
-      <div class="qpage__carousel">
-        <button class="qpage__carousel-btn" type="button" (click)="prevSlide()" aria-label="Imagem anterior">
-          <mat-icon aria-hidden="false" fontIcon="chevron_left"></mat-icon>
-        </button>
-        <div class="qpage__slides">
-          @for (image of images; track image; let i = $index) {
-            <div>
-              @if (i === slideIndex) {
-                <img
-                  class="qpage__slide-image"
-                  [src]="image"
-                  alt="Imagem {{ i + 1 }} de {{ images.length }}" />
-              }
-            </div>
+    @if (question(); as current) {
+      @if (current.provaTitulo) {
+        <div class="qpage__origin">
+          <mat-icon aria-hidden="true" fontIcon="assignment"></mat-icon>
+          <span class="qpage__origin-prova">{{ current.provaTitulo }}</span>
+          @if (current.numeroQuestao) {
+            <span class="qpage__origin-numero">Questão {{ current.numeroQuestao }}</span>
           }
         </div>
-        <button class="qpage__carousel-btn" type="button" (click)="nextSlide()" aria-label="Próxima imagem">
-          <mat-icon aria-hidden="false" fontIcon="chevron_right"></mat-icon>
-        </button>
-      </div>
-    }
+      }
 
-    @if (images && images.length > 1) {
-      <div class="qpage__indicators">
-        @for (image of images; track image; let i = $index) {
-          <button
-            class="qpage__indicator"
-            type="button"
-            [class.qpage__indicator--active]="i === slideIndex"
-            [attr.aria-label]="'Ir para imagem ' + (i + 1)"
-            (click)="goToSlide(i)"
-            (keydown)="onKeydown($event, i)">
+      @if (images.length === 1) {
+        <div class="qpage__single-image">
+          <img class="qpage__slide-image" [src]="images[0]" alt="Imagem da questão" />
+        </div>
+      } @else if (images.length > 1) {
+        <div class="qpage__carousel">
+          <button class="qpage__carousel-btn" type="button" (click)="slideIndex = (slideIndex + images.length - 1) % images.length" aria-label="Imagem anterior">
+            <mat-icon aria-hidden="false" fontIcon="chevron_left"></mat-icon>
           </button>
+          <div class="qpage__slides">
+            @for (image of images; track $index; let i = $index) {
+              <div>
+                @if (i === slideIndex) {
+                  <img
+                    class="qpage__slide-image"
+                    [src]="image"
+                    alt="Imagem {{ i + 1 }} de {{ images.length }}" />
+                }
+              </div>
+            }
+          </div>
+          <button class="qpage__carousel-btn" type="button" (click)="slideIndex = (slideIndex + 1) % images.length" aria-label="Próxima imagem">
+            <mat-icon aria-hidden="false" fontIcon="chevron_right"></mat-icon>
+          </button>
+        </div>
+      }
+
+      @if (images.length > 1) {
+        <div class="qpage__indicators">
+          @for (image of images; track $index; let i = $index) {
+            <button
+              class="qpage__indicator"
+              type="button"
+              [class.qpage__indicator--active]="i === slideIndex"
+              [attr.aria-label]="'Ir para imagem ' + (i + 1)"
+              (click)="slideIndex = i">
+            </button>
+          }
+        </div>
+      }
+
+      <p class="qpage__statement">{{ current.statement }}</p>
+
+      <mat-radio-group aria-label="Selecione uma alternativa" [formControl]="choice" class="qpage__choices">
+        @for (option of options; track option.letter) {
+          <label class="choice" [class.choice--selected]="choice.value === option.letter">
+            <mat-radio-button [value]="option.letter" [aria-label]="option.letter + ' ' + option.text"></mat-radio-button>
+            <span class="choice__letter">{{ option.letter }}</span>
+            <span class="choice__text">{{ option.text }}</span>
+          </label>
         }
-      </div>
-    }
-
-    <p class="qpage__statement">{{ statement }}</p>
-
-    <form [formGroup]="formulario">
-      <mat-radio-group aria-label="Selecione uma alternativa" formControlName="correctAnswer" class="qpage__choices">
-        <label class="choice" [class.choice--selected]="formulario.value.correctAnswer === 'A'">
-          <mat-radio-button value="A"></mat-radio-button>
-          <span class="choice__letter">A</span>
-          <span class="choice__text">{{ alternativeA }}</span>
-        </label>
-
-        <label class="choice" [class.choice--selected]="formulario.value.correctAnswer === 'B'">
-          <mat-radio-button value="B"></mat-radio-button>
-          <span class="choice__letter">B</span>
-          <span class="choice__text">{{ alternativeB }}</span>
-        </label>
-
-        <label class="choice" [class.choice--selected]="formulario.value.correctAnswer === 'C'">
-          <mat-radio-button value="C"></mat-radio-button>
-          <span class="choice__letter">C</span>
-          <span class="choice__text">{{ alternativeC }}</span>
-        </label>
-
-        <label class="choice" [class.choice--selected]="formulario.value.correctAnswer === 'D'">
-          <mat-radio-button value="D"></mat-radio-button>
-          <span class="choice__letter">D</span>
-          <span class="choice__text">{{ alternativeD }}</span>
-        </label>
-
-        <label class="choice" [class.choice--selected]="formulario.value.correctAnswer === 'E'">
-          <mat-radio-button value="E"></mat-radio-button>
-          <span class="choice__letter">E</span>
-          <span class="choice__text">{{ alternativeE }}</span>
-        </label>
       </mat-radio-group>
 
+      @if (message()) { <p class="qpage__message" role="alert">{{ message() }}</p> }
       <div class="qpage__actions">
-        <button class="qpage__button" type="button" (click)="answerQuestion()" [disabled]="!formulario.valid">
+        <button class="qpage__button" type="button" (click)="answerQuestion()" [disabled]="choice.invalid || sending()">
           <mat-icon aria-hidden="false" fontIcon="check"></mat-icon>
-          <span>Responder</span>
+          <span>{{ sending() ? 'Enviando…' : 'Responder' }}</span>
         </button>
       </div>
-    </form>
+    } @else if (message()) {
+      <p role="status">{{ message() }}</p>
+      <button class="qpage__button" type="button" (click)="loadQuestion()">Tentar novamente</button>
+    } @else {
+      <p role="status">Carregando questão…</p>
+    }
   </mat-card>
 </div>

@@ -50,6 +50,43 @@
   margin: 20px 24px 0;
 }
 
+.qpage__origin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 24px 0;
+  color: #3949ab;
+  font-size: .9rem;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+.qpage__origin-prova {
+  font-weight: 700;
+}
+
+.qpage__origin-numero {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  font-weight: 700;
+  font-size: .8rem;
+}
+
+.qpage__single-image {
+  margin: 16px 24px 0;
+}
+
+.qpage__message {
+  margin: 12px 24px 0;
+  color: #c62828;
+}
+
 .qpage__statement {
   margin: 16px 24px 8px;
   font-size: 1rem;

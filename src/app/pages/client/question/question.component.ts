@@ -1,8 +1,8 @@
-
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, DestroyRef, inject, signal, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { QuestionMultipleChoice } from 'src/app/interfaces/questionMultipleChoice';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { alternatives, QuestionMultipleChoice } from 'src/app/interfaces/questionMultipleChoice';
 import { QuestionService } from 'src/app/service/question/question.service';
 
 @Component({
@@ -14,102 +14,52 @@ import { QuestionService } from 'src/app/service/question/question.service';
 })
 export class QuestionComponent implements OnInit {
 
-  formulario: FormGroup;
-  dado: any;
-  images: any[] = [];
-
-  id: any;
-  statement: any;
-  alternativeA: any;
-  alternativeB: any;
-  alternativeC: any;
-  alternativeD: any;
-  alternativeE: any;
-
-  @Input() items: any[] = [];
+  private readonly service = inject(QuestionService);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly choice = new FormControl('', { nonNullable: true, validators: Validators.required });
+  readonly question = signal<QuestionMultipleChoice | null>(null);
+  readonly message = signal('');
+  readonly sending = signal(false);
+  options: ReturnType<typeof alternatives> = [];
+  images: string[] = [];
   slideIndex = 0;
-  slideOffset = '0';
-
-  constructor(
-    private formBuilder: FormBuilder,
-    private questionService: QuestionService,
-    private route: Router
-  ) {
-    this.formulario = this.formBuilder.group({
-      correctAnswer: ['', Validators.required]
-    });
-  }
 
   ngOnInit() {
-    this.questionService.getQuestaoAleatoria().subscribe((dado: QuestionMultipleChoice) => {
-      this.id = dado.id;
-      this.statement = dado.statement;
-      this.images = dado.images,
-      this.alternativeA = dado.alternativeA;
-      this.alternativeB = dado.alternativeB;
-      this.alternativeC = dado.alternativeC;
-      this.alternativeD = dado.alternativeD;
-      this.alternativeE = dado.alternativeE;
+    this.loadQuestion();
+  }
 
-      this.questionService.setStatement(dado.statement);
-      this.questionService.setAlternativeA(dado.alternativeA);
-      this.questionService.setAlternativeB(dado.alternativeB);
-      this.questionService.setAlternativeC(dado.alternativeC);
-      this.questionService.setAlternativeD(dado.alternativeD);
-      this.questionService.setAlternativeE(dado.alternativeE);
-
-      if(dado.images) {
-        this.images = dado.images.map(response => {
-          return 'data:image/jpeg;base64,' + response.imagem;
-        });
-      }
+  loadQuestion() {
+    this.message.set('');
+    this.choice.reset();
+    this.slideIndex = 0;
+    this.service.getQuestaoAleatoria().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: question => {
+        this.options = alternatives(question);
+        this.images = (question.images ?? []).map(i =>
+          `data:${i.contentType || 'image/jpeg'};base64,${i.imagem}`);
+        this.question.set(question);
+      },
+      error: error => this.message.set(error.status === 404
+        ? 'Nenhuma questão disponível para o quiz no momento.'
+        : 'Não foi possível carregar a questão.')
     });
-
-    
   }
 
   answerQuestion() {
-    this.questionService.answerQuestion(this.id, this.formulario.value).subscribe(
-      (data: any) => {
-        this.questionService.setAnswer(data);
-        this.route.navigate(['client/quizz/resposta']);
+    const question = this.question();
+    if (!question || this.choice.invalid || this.sending()) return;
+    this.sending.set(true);
+    this.message.set('');
+    this.service.answerQuestion(question, this.choice.value).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: () => this.router.navigate(['/client/quizz/resposta']),
+      error: error => {
+        this.sending.set(false);
+        if (error.status === 404) this.question.set(null);
+        this.message.set(error.status === 404
+          ? 'Esta questão não está mais disponível.'
+          : 'Não foi possível enviar sua resposta. Tente novamente.');
       }
-    );
-  }
-
-  onKeydown(event: KeyboardEvent, index: number) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      this.goToSlide(index);
-    }
-  }
-
-  goToSlide(index: number): void {
-    this.slideIndex = index;
-  }
-  prevSlide(): void {
-    if (this.slideIndex > 0) {
-      this.slideIndex--;
-      this.updateSlideOffset();
-    } else {
-      // Se estiver na primeira imagem, volte para a última
-      this.slideIndex = this.images.length - 1;
-      this.updateSlideOffset();
-    }
-  }
-
-  nextSlide(): void {
-    if (this.slideIndex < this.images.length - 1) {
-      this.slideIndex++;
-      this.updateSlideOffset();
-    } else {
-      // Se estiver na última imagem, volte para a primeira
-      this.slideIndex = 0;
-      this.updateSlideOffset();
-    }
-  }
-
-  updateSlideOffset(): void {
-    this.slideOffset = `-${this.slideIndex * 100}%`;
+    });
   }
 }

@@ -5,8 +5,6 @@ import { ClientComponent } from './client.component';
 import { QuestionComponent } from './question/question.component';
 import { QuestionRespostaComponent } from './question-resposta/question-resposta.component';
 import { ProfileComponent } from './profile/profile.component';
-import { EnadeComponent } from './enade/enade.component';
-import { EnadeRespostaComponent } from './enade-resposta/enade-resposta.component';
 import { PontuacaoComponent } from './pontuacao/pontuacao.component';
 import { AdicionarComponent } from './adicionar/adicionar.component';
 import { CriarProvaComponent } from './criar-prova/criar-prova.component';
@@ -36,14 +34,6 @@ const routes: Routes = [
       {
         path: 'quizz/resposta',
         component: QuestionRespostaComponent,
-      },
-      {
-        path: 'enade',
-        component: EnadeComponent,
-      },
-      {
-        path: 'enade/resposta',
-        component: EnadeRespostaComponent,
       },
       {
         path: 'adicionar',
@@ -84,8 +74,9 @@ const routes: Routes = [
       },
       {
         path: 'importacao',
+        canDeactivate: [(editor: {leave: () => Promise<boolean>}) => editor.leave()],
         loadComponent: () =>
-          import('./importacao/upload/importacao-upload.component').then((m) => m.ImportacaoUploadComponent),
+          import('./importacao/estacao/estacao.component').then((m) => m.EstacaoComponent),
       },
       {
         path: 'importacao/:jobId/revisao',
