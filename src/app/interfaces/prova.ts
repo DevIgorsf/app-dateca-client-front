@@ -35,6 +35,10 @@ export interface ProvaForm {
   visibilidade: ProvaVisibilidade;
   /** 'Rascunho' salva sem publicar; null (ou qualquer outro valor) publica imediatamente */
   status: 'Rascunho' | null;
+  /** Tempo para responder, a partir do início de cada aluno. null = sem limite. */
+  duracaoMinutos: number | null;
+  /** Modo prova: nota, gabarito e ranking só depois do encerramento (exige dataEncerramento). */
+  gabaritoAoFinal: boolean;
 }
 
 /** Itens de GET /prova/minhas e GET /prova/publicas */
@@ -53,6 +57,8 @@ export interface ProvaResumoDTO {
   maxParticipantes: number | null;
   visibilidade: ProvaVisibilidade;
   criadaEm: string;
+  duracaoMinutos: number | null;
+  gabaritoAoFinal: boolean;
 }
 
 /** Retorno de GET /prova/:id, POST /prova e PUT /prova/:id */
@@ -85,26 +91,62 @@ export function novaQuestaoVazia(): ProvaQuestaoForm {
   };
 }
 
+export interface ProvaQuestaoAluno extends Record<`alternative${ProvaAlternative}`, string | null> {
+  id: string;
+  statement: string;
+  imagens: string[];
+}
+
+export interface RespostaProva {
+  provaQuestaoId: string;
+  respostaEscolhida: ProvaAlternative;
+}
+
+/** Tentativa iniciada. Os instantes vêm em UTC (ISO); o cronômetro usa `prazo - agora`, ambos do servidor. */
+export interface TentativaProva {
+  iniciadoEm: string;
+  /** null = sem limite de tempo */
+  prazo: string | null;
+  agora: string;
+  toleranciaSegundos: number;
+  respostas: RespostaProva[];
+  rascunhoSalvoEm: string | null;
+}
+
+/**
+ * GET /prova/:id/questoes/aluno e POST /prova/:id/iniciar.
+ * Prova com duração ainda não iniciada: `tentativa` null e `questoes` vazia.
+ */
 export interface ProvaAluno {
   id: string;
   titulo: string;
   descricao: string | null;
-  questoes: Array<{
-    id: string;
-    statement: string;
-    imagens: string[];
-  } & Record<`alternative${ProvaAlternative}`, string | null>>;
+  questoes: ProvaQuestaoAluno[];
+  totalQuestoes: number;
+  duracaoMinutos: number | null;
+  gabaritoAoFinal: boolean;
+  /** Quando o gabarito do modo prova é liberado (horário de Brasília, sem fuso). */
+  gabaritoLiberadoEm: string | null;
+  tentativa: TentativaProva | null;
 }
 
+/**
+ * Retorno de POST /prova/:id/responder e GET /prova/:id/resultado.
+ * No modo prova, antes do encerramento: `acertos` e `pontuacao` null e `gabarito` vazio.
+ */
 export interface ResultadoProva {
-  acertos: number;
+  acertos: number | null;
   totalQuestoes: number;
-  pontuacao: number;
+  pontuacao: number | null;
   gabarito: Array<{
     provaQuestaoId: string;
     correctAnswer: ProvaAlternative;
-    respostaEscolhida: ProvaAlternative;
+    respostaEscolhida: ProvaAlternative | null;
     correta: boolean;
     comment: string | null;
   }>;
+  gabaritoDisponivel: boolean;
+  gabaritoLiberadoEm: string | null;
+  /** O tempo acabou e o servidor enviou as respostas salvas. */
+  envioAutomatico: boolean;
 }

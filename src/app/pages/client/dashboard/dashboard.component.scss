@@ -193,3 +193,31 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.action-card--revisoes .action-card__icon {
+  background: #ede7f6;
+  color: #5e35b1;
+}
+
+.action-card__texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.action-card__detalhe {
+  color: #5b6475;
+  font-size: .8rem;
+}
+
+.action-card__contador {
+  margin-left: auto;
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #5e35b1;
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  text-align: center;
+}

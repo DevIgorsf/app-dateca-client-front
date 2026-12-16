@@ -1,0 +1,38 @@
+:host { display: block; }
+
+.questao {
+  min-width: 0;
+  margin: 24px 0;
+  padding: 16px;
+  border: 1px solid #bcc6d5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.questao--certa { border-color: #2e7d32; }
+.questao--errada { border-color: #c62828; }
+
+legend { padding: 0 8px; font-weight: 600; }
+
+p, .alternativa { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; }
+
+.questao__detalhe { margin: 0 0 4px; color: #666; font-size: .85rem; }
+
+img { display: block; max-width: 100%; margin-bottom: 12px; }
+
+.alternativa {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:has(input:checked) { background: #e5efff; color: #123566; }
+}
+
+.alternativa--gabarito { outline: 2px solid #2e7d32; outline-offset: -2px; }
+
+.questao__correcao { margin: 12px 0 0; }
+
+fieldset:disabled .alternativa { cursor: default; }

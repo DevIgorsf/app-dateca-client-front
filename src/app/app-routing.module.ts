@@ -10,7 +10,7 @@ const routes: Routes = [
     path: '',
     pathMatch: 'full',
     canMatch: [LoginGuard],
-    title: 'Dateca | Simulados e questões do Enade',
+    title: 'Dateca | Simulados e questões',
     loadComponent: () => import('./pages/landing/landing.component').then(m => m.LandingComponent)
   },
   {

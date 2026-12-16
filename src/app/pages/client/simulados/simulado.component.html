@@ -1,0 +1,59 @@
+<main>
+  <a routerLink="/client/simulados">← Simulados</a>
+
+  @if (simulado(); as s) {
+    <h1>Simulado · {{ s.topico ?? s.disciplina ?? 'Todas as disciplinas' }}</h1>
+
+    @if (s.finalizado) {
+      <section class="resultado" role="status">
+        @if (s.envioAutomatico) {
+          <p class="aviso">O tempo acabou. Corrigimos as respostas que você tinha marcado.</p>
+        }
+        <h2>{{ s.acertos }} de {{ s.totalQuestoes }} acertos</h2>
+        <p>Simulados não contam para o ranking. As respostas entram em Minha evolução.</p>
+        <button mat-flat-button (click)="refazer()" [disabled]="enviando()">Refazer com as mesmas questões</button>
+      </section>
+    } @else {
+      <div class="barra" [class.barra--urgente]="tempoCurto()">
+        @if (cronometro.restanteMs() !== null) {
+          <span class="barra__tempo" role="timer" aria-label="Tempo restante">
+            <span aria-hidden="true">⏱</span> {{ cronometro.texto() }}
+          </span>
+        }
+        <span>{{ respondidas() }} de {{ s.questoes.length }} respondidas</span>
+        @if (rascunhoSalvo()) { <span class="barra__salvo">Respostas salvas</span> }
+      </div>
+      <p class="sr-only" aria-live="polite">{{ cronometro.aviso() }}</p>
+    }
+
+    @for (q of s.questoes; track q.questao.id; let i = $index) {
+      <app-questao-alternativas
+        [questao]="q.questao" [numero]="i + 1" [escolha]="escolhas()[q.questao.id]"
+        [detalhe]="q.topico + ' · ' + q.origem"
+        [desabilitada]="enviando() || s.finalizado"
+        [correcao]="s.finalizado ? q : null"
+        (marcar)="marcar(q.questao.id, $event)" />
+    }
+
+    @if (!s.finalizado) {
+      @if (confirmandoEnvio()) {
+        <div class="confirmacao" role="alertdialog" aria-labelledby="confirmacao-texto">
+          <p id="confirmacao-texto">
+            {{ emBranco() === 1 ? 'Uma questão ficou' : emBranco() + ' questões ficaram' }} em branco e
+            {{ emBranco() === 1 ? 'vai contar' : 'vão contar' }} como erro. Finalizar mesmo assim?
+          </p>
+          <button mat-flat-button (click)="finalizar()">Finalizar assim</button>
+          <button mat-button (click)="cancelarEnvio()">Continuar respondendo</button>
+        </div>
+      } @else {
+        <button mat-flat-button (click)="finalizar()" [disabled]="enviando()">
+          {{ enviando() ? 'Corrigindo…' : 'Finalizar e ver gabarito' }}
+        </button>
+      }
+    }
+  } @else if (!erro()) {
+    <p role="status">Carregando simulado…</p>
+  }
+
+  @if (erro()) { <p role="alert">{{ erro() }}</p> }
+</main>

@@ -1,0 +1,44 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { ProvaAlternative } from 'src/app/interfaces/prova';
+import { OpcoesSimulado, Simulado, SimuladoForm, SimuladoResumo } from 'src/app/interfaces/simulado';
+import { paraRespostas } from '../prova/prova.service';
+
+const API = `${environment.ApiUrl}/simulado`;
+
+/** Simulados de treino: não entram em ranking e podem ser refeitos. */
+@Injectable({ providedIn: 'root' })
+export class SimuladoService {
+  private readonly http = inject(HttpClient);
+
+  listar(): Observable<SimuladoResumo[]> {
+    return this.http.get<SimuladoResumo[]>(API);
+  }
+
+  opcoes(disciplina: string | null): Observable<OpcoesSimulado> {
+    const params = disciplina ? new HttpParams().set('disciplina', disciplina) : undefined;
+    return this.http.get<OpcoesSimulado>(`${API}/opcoes`, { params });
+  }
+
+  criar(form: SimuladoForm): Observable<Simulado> {
+    return this.http.post<Simulado>(API, form);
+  }
+
+  buscar(id: string): Observable<Simulado> {
+    return this.http.get<Simulado>(`${API}/${id}`);
+  }
+
+  salvarRascunho(id: string, escolhas: Record<string, ProvaAlternative>): Observable<{ rascunhoSalvoEm: string }> {
+    return this.http.put<{ rascunhoSalvoEm: string }>(`${API}/${id}/respostas`, { respostas: paraRespostas(escolhas) });
+  }
+
+  finalizar(id: string, escolhas: Record<string, ProvaAlternative>): Observable<Simulado> {
+    return this.http.post<Simulado>(`${API}/${id}/finalizar`, { respostas: paraRespostas(escolhas) });
+  }
+
+  refazer(id: string): Observable<Simulado> {
+    return this.http.post<Simulado>(`${API}/${id}/refazer`, {});
+  }
+}

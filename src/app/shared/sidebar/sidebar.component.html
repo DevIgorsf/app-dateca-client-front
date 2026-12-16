@@ -91,6 +91,42 @@
       }
     </a>
 
+    @if ((usuario$ | async)?.role === 'STUDENT') {
+      <a
+        class="sidebar__link"
+        routerLink="/client/evolucao"
+        routerLinkActive="sidebar__link--active"
+        [matTooltip]="collapsed ? 'Minha evolução' : ''"
+        matTooltipPosition="right">
+        <mat-icon aria-hidden="false" fontIcon="insights"></mat-icon>
+        @if (!collapsed) {
+          <span>Minha evolução</span>
+        }
+      </a>
+      <a
+        class="sidebar__link"
+        routerLink="/client/caderno"
+        routerLinkActive="sidebar__link--active"
+        [matTooltip]="collapsed ? 'Caderno de erros' : ''"
+        matTooltipPosition="right">
+        <mat-icon aria-hidden="false" fontIcon="menu_book"></mat-icon>
+        @if (!collapsed) {
+          <span>Caderno de erros</span>
+        }
+      </a>
+      <a
+        class="sidebar__link"
+        routerLink="/client/simulados"
+        routerLinkActive="sidebar__link--active"
+        [matTooltip]="collapsed ? 'Simulados' : ''"
+        matTooltipPosition="right">
+        <mat-icon aria-hidden="false" fontIcon="timer"></mat-icon>
+        @if (!collapsed) {
+          <span>Simulados</span>
+        }
+      </a>
+    }
+
     <a
       class="sidebar__link"
       routerLink="/client/perfil"

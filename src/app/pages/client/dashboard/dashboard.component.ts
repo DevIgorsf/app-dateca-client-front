@@ -1,5 +1,6 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { StudentService } from 'src/app/service/student/student.service';
+import { CadernoService } from 'src/app/service/caderno/caderno.service';
 import { buildRankingEntries, RankingEntry } from 'src/app/shared/utils/ranking.util';
 
 @Component({
@@ -13,15 +14,20 @@ export class DashboardComponent implements OnInit {
   rankingStudents: RankingEntry[] = [];
   studentName = '';
   loading = true;
+  /** Revisões do caderno de erros vencidas hoje; null enquanto carrega ou para quem não é aluno. */
+  revisoesHoje: number | null = null;
 
+  private readonly studentService = inject(StudentService);
+  private readonly cadernoService = inject(CadernoService);
   private rawRanking: any[] = [];
   private currentStudentName?: string;
 
-  constructor(
-    private studentService: StudentService,
-  ) {}
-
   ngOnInit(): void {
+    this.cadernoService.resumo().subscribe({
+      next: (resumo) => this.revisoesHoje = resumo.revisoesHoje,
+      error: () => this.revisoesHoje = null,
+    });
+
     this.studentService.rankingStudent().subscribe({
       next: (response) => {
         this.rawRanking = response || [];

@@ -152,9 +152,34 @@
             <input class="field-input" type="number" min="1" formControlName="maxParticipantes" placeholder="Sem limite">
           </div>
         </div>
-        @if (!step3Valido) {
+        @if (!datasValidas) {
           <div class="field-error">A data de encerramento deve ser posterior à data de abertura.</div>
         }
+
+        <div class="field-row">
+          <div class="field-col">
+            <label class="field-label" for="duracaoMinutos">Tempo para responder (minutos)</label>
+            <input id="duracaoMinutos" class="field-input" type="number" min="1" max="600" step="1"
+              formControlName="duracaoMinutos" placeholder="Sem limite" aria-describedby="duracaoAjuda">
+            <div class="field-hint" id="duracaoAjuda">Conta a partir de quando cada aluno inicia. Ao zerar, o que ele marcou é enviado.</div>
+            @if (!duracaoValida) {
+              <div class="field-error">Use de 1 a 600 minutos.</div>
+            }
+          </div>
+          <div class="field-col">
+            <span class="field-label">Gabarito</span>
+            <label class="modo-prova">
+              <input type="checkbox" formControlName="gabaritoAoFinal">
+              <span>
+                <strong>Modo prova</strong>
+                <small>Nota, gabarito e ranking só aparecem depois do encerramento.</small>
+              </span>
+            </label>
+            @if (!modoProvaValido) {
+              <div class="field-error">O modo prova precisa de uma data de encerramento.</div>
+            }
+          </div>
+        </div>
 
         <label class="field-label">Quem pode participar</label>
         <div class="visibility-options">
@@ -218,6 +243,14 @@
         <div class="summary-row">
           <span class="summary-label">Encerramento</span>
           <span class="summary-value">{{ formatarDataHora(configuracaoForm.get('dataEncerramento')?.value) }}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Tempo</span>
+          <span class="summary-value">{{ duracaoLabel }}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Gabarito</span>
+          <span class="summary-value">{{ configuracaoForm.get('gabaritoAoFinal')?.value ? 'Após o encerramento (modo prova)' : 'Logo após o envio' }}</span>
         </div>
         <div class="summary-row">
           <span class="summary-label">Participantes</span>

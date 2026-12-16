@@ -1,0 +1,28 @@
+<fieldset class="questao" [disabled]="desabilitada()"
+  [class.questao--certa]="correcao()?.correta === true" [class.questao--errada]="correcao()?.correta === false">
+  <legend>Questão {{ numero() }}</legend>
+  @if (detalhe()) { <p class="questao__detalhe">{{ detalhe() }}</p> }
+  <p class="questao__enunciado">{{ questao().statement }}</p>
+  @for (imagem of questao().imagens; track $index) {
+    <img [src]="imagem" [alt]="'Figura ' + ($index + 1) + ' da questão ' + numero()">
+  }
+  @for (alternativa of alternativas(); track alternativa.letra) {
+    <label class="alternativa"
+      [class.alternativa--gabarito]="correcao()?.correctAnswer === alternativa.letra">
+      <input type="radio" [name]="questao().id" [checked]="escolha() === alternativa.letra"
+        (change)="marcar.emit(alternativa.letra)">
+      <strong>{{ alternativa.letra }}</strong>
+      <span>{{ alternativa.texto }}</span>
+    </label>
+  }
+  @if (correcao(); as c) {
+    <p class="questao__correcao">
+      <strong>
+        @if (c.correta) { Acertou! }
+        @else if (!escolha()) { Em branco. Resposta correta: {{ c.correctAnswer }} }
+        @else { Resposta correta: {{ c.correctAnswer }} }
+      </strong>
+      @if (c.comment) { {{ c.comment }} }
+    </p>
+  }
+</fieldset>

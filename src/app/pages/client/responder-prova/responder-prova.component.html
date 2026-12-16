@@ -1,41 +1,104 @@
 <main>
   <a routerLink="/client/provas/disponiveis">← Provas disponíveis</a>
+
   @if (prova(); as p) {
     <h1>{{ p.titulo }}</h1>
-    <p>{{ p.descricao }}</p>
-    @if (resultado(); as r) {
-      <h2 role="status">{{ r.acertos }} de {{ r.totalQuestoes }} acertos · {{ r.pontuacao }} pontos</h2>
-    }
-    @for (q of p.questoes; track q.id; let i = $index) {
-      <fieldset [disabled]="enviando() || !!resultado()">
-        <legend>Questão {{ i + 1 }}</legend>
-        <p>{{ q.statement }}</p>
-        @for (imagem of q.imagens; track $index) {
-          <img [src]="imagem" [alt]="'Figura ' + ($index + 1) + ' da questão ' + (i + 1)">
-        }
-        @for (letra of letras; track letra) {
-          @if (q[`alternative${letra}`]; as texto) {
-            <label>
-              <input type="radio" [name]="q.id" [checked]="escolhas()[q.id] === letra" (change)="marcar(q.id, letra)">
-              <strong>{{ letra }}</strong> {{ texto }}
-            </label>
+    @if (p.descricao) { <p class="descricao">{{ p.descricao }}</p> }
+  }
+
+  @if (resultado(); as r) {
+    <section class="resultado" role="status">
+      @if (r.envioAutomatico) {
+        <p class="aviso">O tempo acabou. Enviamos as respostas que você tinha marcado.</p>
+      }
+      @if (r.gabaritoDisponivel) {
+        <h2>{{ r.acertos }} de {{ r.totalQuestoes }} acertos · {{ r.pontuacao }} pontos</h2>
+      } @else {
+        <h2>Respostas enviadas</h2>
+        <p>
+          Esta prova está no modo prova: nota, gabarito e ranking saem depois do encerramento{{
+            r.gabaritoLiberadoEm ? ', em ' + formatarLiberacao(r.gabaritoLiberadoEm) : '' }}.
+          Volte a esta página para conferir.
+        </p>
+      }
+    </section>
+  }
+
+  @if (prova(); as p) {
+    @if (aguardandoInicio()) {
+      <section class="capa">
+        <ul class="capa__dados">
+          <li><strong>{{ p.totalQuestoes }}</strong> questões</li>
+          <li><strong>{{ p.duracaoMinutos }} minutos</strong> a partir do início</li>
+          @if (p.gabaritoAoFinal) { <li>Gabarito e nota só depois do encerramento</li> }
+        </ul>
+        <p>
+          O tempo começa quando você clicar em Iniciar e continua contando se você fechar a página.
+          O que você marcar é salvo enquanto responde; quando o tempo acabar, isso é enviado automaticamente.
+        </p>
+        <button mat-flat-button (click)="iniciar()" [disabled]="iniciando()">
+          {{ iniciando() ? 'Iniciando…' : 'Iniciar prova' }}
+        </button>
+      </section>
+    } @else {
+      @if (!resultado()) {
+        <div class="barra" [class.barra--urgente]="tempoCurto()">
+          @if (cronometro.restanteMs() !== null) {
+            <span class="barra__tempo" role="timer" aria-label="Tempo restante">
+              <span aria-hidden="true">⏱</span> {{ cronometro.texto() }}
+            </span>
           }
+          <span>{{ respondidas() }} de {{ p.questoes.length }} respondidas</span>
+          @if (p.tentativa && rascunhoSalvoEm()) { <span class="barra__salvo">Respostas salvas</span> }
+        </div>
+        <p class="sr-only" aria-live="polite">{{ cronometro.aviso() }}</p>
+      }
+
+      @for (q of p.questoes; track q.id; let i = $index) {
+        <app-questao-alternativas
+          [questao]="q" [numero]="i + 1" [escolha]="escolhas()[q.id]"
+          [desabilitada]="enviando() || !!resultado()"
+          [correcao]="resultado()?.gabarito?.[i] ?? null"
+          (marcar)="marcar(q.id, $event)" />
+      }
+
+      @if (!resultado()) {
+        @if (confirmandoEnvio()) {
+          <div class="confirmacao" role="alertdialog" aria-labelledby="confirmacao-texto">
+            <p id="confirmacao-texto">
+              {{ emBranco() === 1 ? 'Uma questão ficou' : emBranco() + ' questões ficaram' }} em branco e
+              {{ emBranco() === 1 ? 'vai contar' : 'vão contar' }} como erro. Enviar mesmo assim?
+            </p>
+            <button mat-flat-button (click)="enviar()">Enviar assim</button>
+            <button mat-button (click)="cancelarEnvio()">Continuar respondendo</button>
+          </div>
+        } @else {
+          <p>Você pode enviar a prova uma única vez. Questões em branco contam como erro.</p>
+          <button mat-flat-button (click)="enviar()" [disabled]="enviando()">
+            {{ enviando() ? 'Enviando…' : 'Enviar respostas' }}
+          </button>
         }
-        @if (resultado()?.gabarito?.[i]; as item) {
-          <p><strong>{{ item.correta ? 'Acertou!' : 'Resposta correta: ' + item.correctAnswer }}</strong> {{ item.comment }}</p>
-        }
-      </fieldset>
+      }
     }
-    @if (!resultado()) {
-      <p>Responda todas as questões. Você pode enviar a prova uma única vez.</p>
-      <button mat-flat-button (click)="enviar()" [disabled]="enviando() || !completa()">
-        {{ enviando() ? 'Enviando…' : 'Enviar respostas' }}
-      </button>
+  } @else if (resultado(); as r) {
+    @if (r.gabarito.length) {
+      <h2>Gabarito</h2>
+      <ol class="gabarito">
+        @for (item of r.gabarito; track item.provaQuestaoId) {
+          <li>
+            {{ item.correta ? 'Acertou' : 'Errou' }} ·
+            sua resposta: {{ item.respostaEscolhida ?? 'em branco' }} · correta: {{ item.correctAnswer }}
+            @if (item.comment) { <br><small>{{ item.comment }}</small> }
+          </li>
+        }
+      </ol>
     }
   } @else if (!erro()) {
     <p role="status">Carregando prova…</p>
   }
+
   @if (erro()) { <p role="alert">{{ erro() }}</p> }
+
   @if (ranking(); as lista) {
     <h2>Ranking da prova</h2>
     <ol>

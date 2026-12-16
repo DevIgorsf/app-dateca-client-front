@@ -1,0 +1,70 @@
+<main class="caderno">
+  <h1>Caderno de erros</h1>
+  <p class="caderno__intro">
+    Toda questão que você erra em provas, simulados e no quiz entra aqui e volta para revisão em intervalos
+    cada vez maiores: amanhã, em 3, 7 e 15 dias. Errou de novo, volta para o começo. Depois de
+    {{ acertosParaSair }} acertos seguidos, ela sai do caderno.
+  </p>
+
+  @if (caderno(); as c) {
+    @if (c.ativos === 0 && c.dominadas === 0) {
+      <app-empty-state icon="menu_book" title="Seu caderno ainda está vazio"
+        description="Quando você errar uma questão em uma prova, simulado ou no quiz, ela aparece aqui para você revisar. Comece respondendo algumas questões."
+        actionLabel="Responder o quiz" actionLink="/client/quizz" />
+    } @else {
+    <section class="kpis" aria-label="Resumo">
+      <div class="kpi kpi--destaque">
+        <span class="kpi__valor">{{ c.paraHoje }}</span>
+        <span class="kpi__rotulo">para revisar hoje</span>
+        @if (c.paraHoje > 0) {
+          <a mat-flat-button routerLink="/client/caderno/revisar">Revisar agora</a>
+        }
+      </div>
+      <div class="kpi">
+        <span class="kpi__valor">{{ c.ativos }}</span>
+        <span class="kpi__rotulo">no caderno</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__valor">{{ c.dominadas }}</span>
+        <span class="kpi__rotulo">já dominadas</span>
+      </div>
+    </section>
+
+    @for (t of c.topicos; track t.topico) {
+      <details class="topico" [open]="c.topicos.length <= 3">
+        <summary>
+          <span class="topico__nome">{{ t.topico }}</span>
+          <span class="topico__contagem">
+            {{ t.total }} {{ t.total === 1 ? 'questão' : 'questões' }}@if (t.paraHoje) { · {{ t.paraHoje }} hoje }
+          </span>
+        </summary>
+        <p class="topico__caixas">
+          @for (n of t.porCaixa; track $index) {
+            <span>Caixa {{ $index + 1 }} ({{ intervalos[$index] }} {{ intervalos[$index] === 1 ? 'dia' : 'dias' }}): <strong>{{ n }}</strong></span>
+          }
+        </p>
+        <ul class="itens">
+          @for (item of t.itens; track item.id) {
+            <li>
+              <p class="item__enunciado">{{ item.enunciado }}</p>
+              <p class="item__detalhe">
+                {{ item.origem }} · caixa {{ item.caixa }} · revisar {{ quando(item.proximaRevisao) }}
+                · errou {{ item.erros }} {{ item.erros === 1 ? 'vez' : 'vezes' }}
+              </p>
+            </li>
+          }
+        </ul>
+      </details>
+    } @empty {
+      <app-empty-state icon="check_circle" title="Nada pendente no caderno"
+        description="Você dominou todas as questões que tinha errado. Novos erros voltam a aparecer aqui." />
+    }
+    }
+  } @else if (!erro()) {
+    <p role="status">Carregando caderno…</p>
+  }
+  @if (erro()) {
+    <p role="alert">{{ erro() }}</p>
+    <button mat-stroked-button (click)="carregar()">Tentar de novo</button>
+  }
+</main>

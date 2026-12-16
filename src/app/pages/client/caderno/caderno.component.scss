@@ -1,0 +1,66 @@
+.caderno { max-width: 860px; margin: 24px auto 56px; padding: 0 20px; color: #191919; }
+h1 { margin: 0 0 8px; font-size: 1.5rem; }
+.caderno__intro { color: #555; margin: 0 0 24px; line-height: 1.55; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  background: #fff;
+
+  a { align-self: flex-start; margin-top: 8px; }
+}
+
+.kpi--destaque { border-color: #5e35b1; }
+.kpi__valor { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi__rotulo { color: #555; font-size: .875rem; }
+
+.topico {
+  margin-bottom: 12px;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  background: #fff;
+
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+}
+
+.topico__nome { font-weight: 600; }
+.topico__contagem { color: #555; font-size: .875rem; }
+
+.topico__caixas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0 16px 8px;
+  color: #555;
+  font-size: .8rem;
+}
+
+.itens {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 8px;
+
+  li { padding: 10px 0; border-top: 1px solid #eef1f6; }
+}
+
+.item__enunciado { margin: 0 0 4px; overflow-wrap: anywhere; }
+.item__detalhe { margin: 0; color: #555; font-size: .8rem; }

@@ -5,6 +5,22 @@
   </div>
 
   <div class="dashboard__actions">
+    @if (revisoesHoje !== null) {
+      <a class="action-card action-card--revisoes" role="button"
+        [routerLink]="revisoesHoje > 0 ? '/client/caderno/revisar' : '/client/caderno'">
+        <div class="action-card__icon">
+          <mat-icon aria-hidden="false" fontIcon="menu_book"></mat-icon>
+        </div>
+        <span class="action-card__texto">
+          <span class="action-card__label">Revisões de hoje</span>
+          <span class="action-card__detalhe">
+            {{ revisoesHoje === 0 ? 'Nada para revisar' : revisoesHoje + (revisoesHoje === 1 ? ' questão' : ' questões') }}
+          </span>
+        </span>
+        @if (revisoesHoje > 0) { <span class="action-card__contador" aria-hidden="true">{{ revisoesHoje }}</span> }
+      </a>
+    }
+
     <a class="action-card action-card--quiz" role="button" routerLink="/client/quizz">
       <div class="action-card__icon">
         <mat-icon aria-hidden="false" fontIcon="format_list_bulleted"></mat-icon>

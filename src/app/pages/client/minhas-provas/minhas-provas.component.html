@@ -38,7 +38,16 @@
 
         @for (prova of provas(); track prova.id) {
           <div class="provas-table__row">
-            <span class="provas-table__titulo">{{ prova.titulo }}</span>
+            <span class="provas-table__titulo">
+              {{ prova.titulo }}
+              @if (prova.duracaoMinutos || prova.gabaritoAoFinal) {
+                <small class="provas-table__regras">
+                  @if (prova.duracaoMinutos) { {{ prova.duracaoMinutos }} min }
+                  @if (prova.duracaoMinutos && prova.gabaritoAoFinal) { · }
+                  @if (prova.gabaritoAoFinal) { Modo prova }
+                </small>
+              }
+            </span>
             <span>
               <span class="badge" [class]="statusClass(prova.status)">{{ prova.status }}</span>
             </span>

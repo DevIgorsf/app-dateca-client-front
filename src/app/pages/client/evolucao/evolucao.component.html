@@ -1,0 +1,124 @@
+<div class="evolucao">
+  <div class="evolucao__header">
+    <a class="evolucao__back" role="button" routerLink="/client/dashboard" aria-label="Voltar">
+      <mat-icon aria-hidden="true" fontIcon="arrow_back"></mat-icon>
+    </a>
+    <h1 class="evolucao__title">Minha evolução</h1>
+    <label class="evolucao__periodo">
+      <span>Período</span>
+      <select [value]="semanas()" (change)="mudarPeriodo($any($event.target).value)" [disabled]="carregando()">
+        @for (p of periodos; track p) {
+          <option [value]="p">Últimas {{ p }} semanas</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (carregando()) {
+    <p class="evolucao__status" role="status">Carregando sua evolução…</p>
+  } @else if (erro()) {
+    <div class="evolucao__status" role="alert">
+      <p>Não foi possível carregar sua evolução.</p>
+      <button mat-stroked-button type="button" (click)="carregar()">Tentar de novo</button>
+    </div>
+  } @else if (evolucao(); as dados) {
+    @if (dados.topicos.length === 0) {
+      <app-empty-state
+        icon="insights"
+        title="Ainda não há respostas neste período."
+        description="Responda provas ou o quiz para acompanhar sua taxa de acerto por tópico."
+        actionLabel="Ver provas disponíveis"
+        actionLink="/client/provas/disponiveis" />
+    } @else {
+      <section class="evolucao__kpis" aria-label="Resumo do período">
+        <div class="kpi">
+          <span class="kpi__rotulo">Questões respondidas</span>
+          <span class="kpi__valor">{{ dados.totais.respondidas }}</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi__rotulo">Taxa de acerto</span>
+          <span class="kpi__valor">{{ porcentagem(dados.totais.taxa) }}</span>
+          <span class="kpi__detalhe">{{ dados.totais.acertos }} certas</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi__rotulo">Tópicos estudados</span>
+          <span class="kpi__valor">{{ dados.topicos.length }}</span>
+        </div>
+      </section>
+
+      <section class="painel" aria-labelledby="titulo-fracos">
+        <h2 class="painel__titulo" id="titulo-fracos">Pontos fracos</h2>
+        <p class="painel__ajuda">Tópicos com 5 ou mais respostas e menos de {{ referencia }}% de acerto, do pior para o melhor.</p>
+        @if (dados.pontosFracos.length === 0) {
+          <p class="painel__vazio">Nenhum ponto fraco no período. Continue assim!</p>
+        } @else {
+          <ol class="fracos">
+            @for (fraco of dados.pontosFracos; track fraco.topico) {
+              <li class="fracos__item">
+                <span class="fracos__nome">{{ fraco.topico }}</span>
+                <span class="fracos__taxa">{{ porcentagem(fraco.taxa) }}</span>
+                <span class="fracos__detalhe">{{ fraco.total }} respostas</span>
+                <span class="tendencia">
+                  <mat-icon aria-hidden="true" [fontIcon]="tendencia(fraco.tendencia).icone"></mat-icon>
+                  {{ tendencia(fraco.tendencia).rotulo }}
+                </span>
+              </li>
+            }
+          </ol>
+        }
+      </section>
+
+      <section aria-labelledby="titulo-topicos">
+        <h2 class="painel__titulo" id="titulo-topicos">Taxa de acerto por semana</h2>
+        <p class="painel__ajuda">
+          A linha tracejada cinza marca {{ referencia }}%. Trechos tracejados azuis atravessam semanas sem respostas.
+        </p>
+        <div class="topicos">
+          @for (topico of topicosVisiveis(); track topico.topico) {
+            <article class="topico">
+              <header class="topico__cabecalho">
+                <h3 class="topico__nome">{{ topico.topico }}</h3>
+                <span class="topico__taxa">{{ porcentagem(topico.taxa) }}</span>
+              </header>
+              <p class="topico__resumo">
+                {{ topico.acertos }} de {{ topico.total }} certas ·
+                <span class="tendencia">
+                  <mat-icon aria-hidden="true" [fontIcon]="tendencia(topico.tendencia).icone"></mat-icon>
+                  {{ tendencia(topico.tendencia).rotulo }} {{ variacao(topico) }}
+                </span>
+              </p>
+              <div class="topico__grafico">
+                @if (graficos().get(topico.topico); as grafico) {
+                  <canvas baseChart [type]="'line'" [data]="grafico.data" [options]="grafico.options"
+                          role="img" [attr.aria-label]="'Taxa de acerto semanal em ' + topico.topico"></canvas>
+                }
+              </div>
+              <details class="topico__dados">
+                <summary>Ver dados</summary>
+                <table>
+                  <thead>
+                    <tr><th scope="col">Semana de</th><th scope="col">Respondidas</th><th scope="col">Acerto</th></tr>
+                  </thead>
+                  <tbody>
+                    @for (semana of topico.semanas; track semana.inicio) {
+                      <tr>
+                        <td>{{ formatarSemana(semana.inicio) }}</td>
+                        <td>{{ semana.total }}</td>
+                        <td>{{ semana.total ? descreverSemana(semana) : '—' }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </details>
+            </article>
+          }
+        </div>
+        @if (ocultos() > 0) {
+          <button class="evolucao__mais" mat-stroked-button type="button" (click)="mostrarTodos.set(true)">
+            Mostrar mais {{ ocultos() }} tópicos
+          </button>
+        }
+      </section>
+    }
+  }
+</div>

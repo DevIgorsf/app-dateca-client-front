@@ -1,0 +1,50 @@
+<main class="revisao">
+  <a routerLink="/client/caderno">← Caderno de erros</a>
+  <h1>Revisões de hoje</h1>
+
+  @if (fila(); as lista) {
+    @if (atual(); as item) {
+      <p class="revisao__progresso" aria-live="polite">
+        Questão {{ indice() + 1 }} de {{ lista.length }} · {{ item.topico }} · caixa {{ item.caixa }}
+      </p>
+      <app-questao-alternativas
+        [questao]="item.questao" [numero]="indice() + 1" [escolha]="escolha()"
+        [detalhe]="item.origem" [desabilitada]="enviando() || !!resultado()"
+        [correcao]="resultado()"
+        (marcar)="escolha.set($event)" />
+
+      @if (resultado(); as r) {
+        <p class="revisao__retorno" role="status">
+          <strong>{{ r.correta ? 'Acertou.' : 'Errou.' }}</strong> {{ mensagem(r) }}
+        </p>
+        <button mat-flat-button (click)="proxima()">
+          {{ indice() + 1 < lista.length ? 'Próxima questão' : 'Ver resumo' }}
+        </button>
+      } @else {
+        <button mat-flat-button (click)="responder()" [disabled]="!escolha() || enviando()">
+          {{ enviando() ? 'Corrigindo…' : 'Responder' }}
+        </button>
+      }
+    } @else if (terminou() && respondidas() > 0) {
+      <section class="revisao__fim" role="status">
+        <h2>{{ acertos() }} de {{ respondidas() }} certas</h2>
+        @if (totalHoje() > 0) {
+          <p>Ainda há {{ totalHoje() }} para hoje.</p>
+          <button mat-flat-button (click)="carregar()">Continuar</button>
+        } @else {
+          <p>Revisões de hoje concluídas. As próximas aparecem no painel quando vencerem.</p>
+          <a mat-flat-button routerLink="/client/caderno">Ver caderno</a>
+        }
+      </section>
+    } @else {
+      <p>Nada para revisar hoje. Quando uma questão que você errou vencer, ela aparece aqui.
+        <a routerLink="/client/caderno">Ver o caderno</a></p>
+    }
+  } @else if (!erro()) {
+    <p role="status">Carregando revisões…</p>
+  }
+  @if (erro()) {
+    <p role="alert">{{ erro() }}</p>
+    @if (!fila()) { <button mat-stroked-button (click)="carregar()">Tentar de novo</button> }
+  }
+</main>

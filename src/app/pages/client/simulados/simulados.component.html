@@ -1,0 +1,91 @@
+<main class="simulados">
+  <h1>Simulados</h1>
+  <p class="simulados__intro">
+    Treine com questões de provas já encerradas ou que você já respondeu. Simulados não entram no ranking
+    e podem ser refeitos quantas vezes quiser.
+  </p>
+
+  <section class="novo" aria-labelledby="novo-titulo">
+    <h2 id="novo-titulo">Novo simulado</h2>
+    @if (opcoes(); as o) {
+      @if (o.disciplinas.length === 0) {
+        <p class="novo__vazio">
+          Ainda não há questões liberadas para você treinar. Entram aqui as questões de provas que já
+          encerraram e das provas que você já respondeu. <a routerLink="/client/provas/disponiveis">Ver provas disponíveis</a>
+        </p>
+      } @else {
+      <form (ngSubmit)="criar()">
+        <div class="novo__campos">
+          <label>
+            Disciplina
+            <select name="disciplina" [(ngModel)]="disciplina" (ngModelChange)="trocarDisciplina()">
+              <option [ngValue]="null">Todas</option>
+              @for (d of o.disciplinas; track d.nome) {
+                <option [ngValue]="d.nome">{{ d.nome }} ({{ d.questoes }})</option>
+              }
+            </select>
+          </label>
+          <label>
+            Tópico
+            <select name="topico" [(ngModel)]="topico">
+              <option [ngValue]="null">Todos</option>
+              @for (t of o.topicos; track t.nome) {
+                <option [ngValue]="t.nome">{{ t.nome }} ({{ t.questoes }})</option>
+              }
+            </select>
+          </label>
+          <label>
+            Questões
+            <select name="quantidade" [(ngModel)]="quantidade">
+              @for (q of quantidades; track q) { <option [ngValue]="q">{{ q }}</option> }
+            </select>
+          </label>
+          <label>
+            Tempo
+            <select name="duracao" [(ngModel)]="duracaoMinutos">
+              @for (d of duracoes; track d) { <option [ngValue]="d">{{ duracaoLabel(d) }}</option> }
+            </select>
+          </label>
+        </div>
+        <p class="novo__disponiveis">{{ o.questoesDisponiveis }} questões disponíveis para treino.</p>
+        <button mat-flat-button type="submit" [disabled]="criando() || o.questoesDisponiveis === 0">
+          {{ criando() ? 'Montando…' : 'Começar simulado' }}
+        </button>
+      </form>
+      }
+    } @else if (!erro()) {
+      <p role="status">Carregando questões disponíveis…</p>
+    }
+    @if (erro()) {
+      <p role="alert" class="erro">{{ erro() }}</p>
+      @if (!opcoes()) { <button mat-stroked-button type="button" (click)="tentarDeNovo()">Tentar de novo</button> }
+    }
+  </section>
+
+  <section aria-labelledby="historico-titulo">
+    <h2 id="historico-titulo">Seus simulados</h2>
+    @if (historico(); as lista) {
+      @if (lista.length) {
+        <ul class="historico">
+          @for (s of lista; track s.id) {
+            <li>
+              <a [routerLink]="['/client/simulados', s.id]">
+                <span class="historico__titulo">
+                  {{ s.topico ?? s.disciplina ?? 'Todas as disciplinas' }} · {{ s.questoes }} questões
+                </span>
+                <span class="historico__detalhe">
+                  {{ s.iniciadoEm | date: 'dd/MM/yyyy HH:mm' }} ·
+                  @if (s.finalizado) { {{ s.acertos }} de {{ s.totalQuestoes }} acertos }
+                  @else { em andamento }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <app-empty-state icon="timer" title="Nenhum simulado ainda"
+          description="Monte o primeiro acima. Ele usa questões das provas que você já pode treinar." />
+      }
+    }
+  </section>
+</main>

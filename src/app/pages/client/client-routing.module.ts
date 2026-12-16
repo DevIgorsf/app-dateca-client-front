@@ -13,7 +13,6 @@ import { MinhasProvasComponent } from './minhas-provas/minhas-provas.component';
 import { VisualizarProvaComponent } from './visualizar-prova/visualizar-prova.component';
 
 
-
 const routes: Routes = [
   {
     path: '',
@@ -42,6 +41,31 @@ const routes: Routes = [
       {
         path: 'pontuacao',
         component: PontuacaoComponent,
+      },
+      {
+        path: 'evolucao',
+        title: 'Dateca | Minha evolução',
+        loadComponent: () => import('./evolucao/evolucao.component').then(m => m.EvolucaoComponent),
+      },
+      {
+        path: 'caderno',
+        title: 'Dateca | Caderno de erros',
+        loadComponent: () => import('./caderno/caderno.component').then(m => m.CadernoComponent),
+      },
+      {
+        path: 'caderno/revisar',
+        title: 'Dateca | Revisões de hoje',
+        loadComponent: () => import('./caderno/revisao.component').then(m => m.RevisaoComponent),
+      },
+      {
+        path: 'simulados',
+        title: 'Dateca | Simulados',
+        loadComponent: () => import('./simulados/simulados.component').then(m => m.SimuladosComponent),
+      },
+      {
+        path: 'simulados/:id',
+        title: 'Dateca | Simulado',
+        loadComponent: () => import('./simulados/simulado.component').then(m => m.SimuladoComponent),
       },
       {
         path: 'provas',

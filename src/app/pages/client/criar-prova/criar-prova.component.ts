@@ -11,6 +11,8 @@ import { provaVisibilidadeLabel } from 'src/app/shared/utils/prova.util';
 
 const ALTERNATIVAS: Array<'A' | 'B' | 'C' | 'D' | 'E'> = ['A', 'B', 'C', 'D', 'E'];
 const MAX_CAPA_BYTES = 5 * 1024 * 1024;
+/** Mesmo limite do servidor (Prova.DURACAO_MAXIMA_MINUTOS). */
+const DURACAO_MAXIMA = 600;
 
 @Component({
   selector: 'app-criar-prova',
@@ -60,6 +62,8 @@ export class CriarProvaComponent implements OnInit {
       dataEncerramento: [''],
       maxParticipantes: [null],
       visibilidade: ['TODOS' as ProvaVisibilidade, Validators.required],
+      duracaoMinutos: [null as number | null, [Validators.min(1), Validators.max(DURACAO_MAXIMA)]],
+      gabaritoAoFinal: [false],
     });
   }
 
@@ -113,6 +117,8 @@ export class CriarProvaComponent implements OnInit {
       dataEncerramento: prova.dataEncerramento,
       maxParticipantes: prova.maxParticipantes,
       visibilidade: prova.visibilidade,
+      duracaoMinutos: prova.duracaoMinutos,
+      gabaritoAoFinal: prova.gabaritoAoFinal,
     });
 
     this.capaPreview.set(prova.capaUrl);
@@ -199,12 +205,30 @@ export class CriarProvaComponent implements OnInit {
   }
 
   get step3Valido(): boolean {
+    return this.datasValidas && this.duracaoValida && this.modoProvaValido;
+  }
+
+  get datasValidas(): boolean {
     const abertura = this.configuracaoForm.get('dataAbertura')?.value;
     const encerramento = this.configuracaoForm.get('dataEncerramento')?.value;
     if (abertura && encerramento) {
       return abertura <= encerramento;
     }
     return true;
+  }
+
+  get duracaoValida(): boolean {
+    return this.configuracaoForm.get('duracaoMinutos')?.valid ?? true;
+  }
+
+  /** Sem encerramento, o gabarito do modo prova nunca seria liberado. */
+  get modoProvaValido(): boolean {
+    return !this.configuracaoForm.get('gabaritoAoFinal')?.value || !!this.configuracaoForm.get('dataEncerramento')?.value;
+  }
+
+  get duracaoLabel(): string {
+    const minutos = this.configuracaoForm.get('duracaoMinutos')?.value;
+    return minutos ? `${minutos} minutos` : 'Sem limite';
   }
 
   private questaoCompleta(q: FormGroup): boolean {
@@ -284,6 +308,8 @@ export class CriarProvaComponent implements OnInit {
       maxParticipantes: config.maxParticipantes || null,
       visibilidade: config.visibilidade,
       status: comoRascunho ? 'Rascunho' : null,
+      duracaoMinutos: config.duracaoMinutos || null,
+      gabaritoAoFinal: !!config.gabaritoAoFinal,
     };
 
     const resultado$ = this.editId

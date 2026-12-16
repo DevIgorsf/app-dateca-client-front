@@ -1,0 +1,13 @@
+.revisao { max-width: 760px; margin: 24px auto 56px; padding: 0 20px; }
+h1 { margin: 8px 0 4px; font-size: 1.5rem; }
+.revisao__progresso { color: #555; margin: 0; }
+.revisao__retorno { line-height: 1.55; }
+
+.revisao__fim {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #bcc6d5;
+  border-radius: 12px;
+
+  h2 { margin: 0 0 8px; }
+}
