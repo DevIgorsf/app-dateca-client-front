@@ -1,0 +1,30 @@
+<div class="progresso">
+  <div class="sequencia">
+    <mat-icon class="sequencia__icone" [class.sequencia__icone--ativa]="sequencia().atual > 0"
+      aria-hidden="true" fontIcon="local_fire_department"></mat-icon>
+    <div>
+      <p class="sequencia__valor">
+        {{ sequencia().atual }} {{ sequencia().atual === 1 ? 'dia seguido' : 'dias seguidos' }}
+      </p>
+      <p class="sequencia__detalhe">
+        {{ textoSequencia() }}
+        @if (sequencia().melhor > sequencia().atual) { Recorde: {{ sequencia().melhor }} dias. }
+      </p>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="meta__topo">
+      <span id="meta-rotulo">Meta da semana</span>
+      <span class="meta__numeros">
+        {{ meta().feitas }} de {{ meta().questoes }} questões
+        @if (batida()) { · <strong>meta batida</strong> }
+      </span>
+    </div>
+    <div class="meta__trilha" role="progressbar" aria-labelledby="meta-rotulo"
+      [attr.aria-valuenow]="meta().feitas" aria-valuemin="0" [attr.aria-valuemax]="meta().questoes"
+      [attr.aria-valuetext]="meta().feitas + ' de ' + meta().questoes + ' questões'">
+      <div class="meta__barra" [style.width.%]="percentual()"></div>
+    </div>
+  </div>
+</div>

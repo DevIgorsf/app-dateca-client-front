@@ -116,6 +116,17 @@
       </a>
       <a
         class="sidebar__link"
+        routerLink="/client/progresso"
+        routerLinkActive="sidebar__link--active"
+        [matTooltip]="collapsed ? 'Meu progresso' : ''"
+        matTooltipPosition="right">
+        <mat-icon aria-hidden="false" fontIcon="emoji_events"></mat-icon>
+        @if (!collapsed) {
+          <span>Meu progresso</span>
+        }
+      </a>
+      <a
+        class="sidebar__link"
         routerLink="/client/simulados"
         routerLinkActive="sidebar__link--active"
         [matTooltip]="collapsed ? 'Simulados' : ''"

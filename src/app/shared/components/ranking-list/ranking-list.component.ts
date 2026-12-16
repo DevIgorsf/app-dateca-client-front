@@ -11,6 +11,8 @@ import { RankingEntry } from 'src/app/shared/utils/ranking.util';
     styleUrls: ['./ranking-list.component.scss']
 })
 export class RankingListComponent {
+  /** Unidade mostrada depois do número (ex.: \"acertos\" no ranking semanal). */
+  unidade = input('pts');
   entries = input<RankingEntry[]>([]);
   emptyMessage = input('Nenhum participante no ranking ainda.');
 

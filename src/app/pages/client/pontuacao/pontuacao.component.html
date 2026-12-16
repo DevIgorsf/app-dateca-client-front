@@ -39,5 +39,37 @@
         }
       </div>
     </mat-tab>
+
+    @if (!semanaOculta()) {
+    <mat-tab label="📅 Amigos nesta semana">
+      <div class="ranking__tab-panel">
+        @if (semanaLoading()) {
+          <app-ranking-skeleton />
+        } @else if (semana(); as s) {
+          <p class="ranking__semana">
+            Acertos de {{ dia(s.semanaInicio) }} a {{ dia(s.semanaFim) }} em provas, simulados e quiz.
+            Zera toda segunda-feira.
+          </p>
+          @if (s.linhas.length <= 1) {
+            <app-empty-state
+              icon="group_add"
+              title="Chame amigos para disputar a semana."
+              description="O ranking semanal compara seus acertos com os dos seus amigos, de segunda a domingo."
+              actionLabel="Encontrar Amigos"
+              actionLink="/client/adicionar" />
+          } @else {
+            @if (mySemanaEntry(); as me) {
+              <app-my-position-card [position]="me.position" [points]="me.points" unidade="acertos"
+                label="entre seus amigos nesta semana" />
+            }
+            <app-ranking-list [entries]="semanaEntries()" unidade="acertos"
+              emptyMessage="Ninguém respondeu questões nesta semana ainda." />
+          }
+        } @else {
+          <p role="alert">Não foi possível carregar o ranking semanal.</p>
+        }
+      </div>
+    </mat-tab>
+    }
   </mat-tab-group>
 </div>

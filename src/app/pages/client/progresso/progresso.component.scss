@@ -1,0 +1,78 @@
+.pagina { max-width: 860px; margin: 24px auto 56px; padding: 0 20px; color: #191919; }
+h1 { margin: 0 0 16px; font-size: 1.5rem; }
+h2 { font-size: 1.125rem; margin: 32px 0 12px; }
+p { margin: 0; }
+
+.novas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff4e5;
+  font-weight: 600;
+}
+
+.cartao {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 20px;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  background: #fff;
+
+  app-progresso-semana { justify-self: stretch; }
+}
+
+.cartao__nota { color: #5b6475; font-size: .8rem; }
+
+.meta-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    width: 100px;
+    min-height: 36px;
+    padding: 0 8px;
+    border: 1px solid #bcc6d5;
+    border-radius: 8px;
+    font: inherit;
+  }
+}
+
+.erro { color: #c62828; width: 100%; }
+
+.conquistas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.conquista {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+  background: #fff;
+
+  mat-icon { flex-shrink: 0; color: #c77700; }
+}
+
+.conquista--bloqueada {
+  background: #f7f8fa;
+
+  mat-icon { color: #9aa3b2; }
+  .conquista__titulo { color: #5b6475; }
+}
+
+.conquista__titulo { font-weight: 600; }
+.conquista__descricao { color: #5b6475; font-size: .875rem; }
+.conquista__estado { margin-top: 4px; color: #5b6475; font-size: .75rem; }

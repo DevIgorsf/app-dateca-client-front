@@ -20,6 +20,8 @@ import { ProfileComponent } from './profile/profile.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { AdicionarComponent } from './adicionar/adicionar.component';
+import { SinoNotificacoesComponent } from 'src/app/shared/components/sino-notificacoes/sino-notificacoes.component';
+import { ProgressoSemanaComponent } from 'src/app/shared/components/progresso-semana/progresso-semana.component';
 
 @NgModule({
   declarations: [
@@ -48,7 +50,9 @@ import { AdicionarComponent } from './adicionar/adicionar.component';
     MatIconModule,
     MatToolbarModule,
     MatInputModule,
-    MatTooltipModule
+    MatTooltipModule,
+    ProgressoSemanaComponent,
+    SinoNotificacoesComponent,
   ],
   exports: [ClientComponent],
 })

@@ -1,0 +1,64 @@
+<main class="pagina">
+  <h1>Meu progresso</h1>
+
+  @if (progresso(); as p) {
+    @if (p.novasConquistas.length) {
+      <p class="novas" role="status">
+        <mat-icon aria-hidden="true" fontIcon="celebration"></mat-icon>
+        Conquista nova: {{ textoNovas() }}!
+      </p>
+    }
+
+    <section class="cartao" aria-label="Sequência e meta da semana">
+      <app-progresso-semana [sequencia]="p.sequencia" [meta]="p.meta" />
+      <p class="cartao__nota">
+        Conta como dia de estudo qualquer questão respondida (prova, simulado, quiz ou revisão), no horário de
+        Brasília. A meta vale de segunda a domingo.
+      </p>
+
+      @if (editandoMeta()) {
+        <form class="meta-form" (ngSubmit)="salvarMeta()">
+          <label for="nova-meta">Questões por semana</label>
+          <input id="nova-meta" name="novaMeta" type="number" [min]="metaMinima" [max]="metaMaxima"
+            [(ngModel)]="novaMeta" required>
+          <button mat-flat-button type="submit" [disabled]="salvandoMeta()">Salvar</button>
+          <button mat-button type="button" (click)="editandoMeta.set(false)">Cancelar</button>
+          @if (erroMeta()) { <p class="erro" role="alert">{{ erroMeta() }}</p> }
+        </form>
+      } @else {
+        <button mat-stroked-button (click)="editandoMeta.set(true)">
+          {{ p.meta.definida ? 'Mudar meta' : 'Definir minha meta' }}
+        </button>
+        @if (!p.meta.definida) { <span class="cartao__nota">Por enquanto vale a meta padrão de {{ p.meta.questoes }}.</span> }
+      }
+    </section>
+
+    <section aria-labelledby="conquistas-titulo">
+      <h2 id="conquistas-titulo">Conquistas · {{ p.conquistasDesbloqueadas }} de {{ p.conquistasTotal }}</h2>
+      @if (conquistas(); as lista) {
+        <ul class="conquistas">
+          @for (c of lista; track c.codigo) {
+            <li class="conquista" [class.conquista--bloqueada]="!c.desbloqueadaEm">
+              <mat-icon aria-hidden="true" [fontIcon]="c.desbloqueadaEm ? c.icone : 'lock'"></mat-icon>
+              <div>
+                <p class="conquista__titulo">{{ c.titulo }}</p>
+                <p class="conquista__descricao">{{ c.descricao }}</p>
+                <p class="conquista__estado">
+                  @if (c.desbloqueadaEm) { Desbloqueada em {{ c.desbloqueadaEm | date: 'dd/MM/yyyy' }} }
+                  @else { Bloqueada }
+                </p>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  } @else if (!erro()) {
+    <p role="status">Carregando seu progresso…</p>
+  }
+
+  @if (erro()) {
+    <p role="alert">{{ erro() }}</p>
+    <button mat-stroked-button (click)="carregar()">Tentar de novo</button>
+  }
+</main>

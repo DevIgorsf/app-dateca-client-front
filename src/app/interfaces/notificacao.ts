@@ -1,0 +1,17 @@
+export type TipoNotificacao =
+  | 'PROVA_PUBLICADA'
+  | 'PROVA_AGENDADA'
+  | 'PROVA_INICIADA'
+  | 'AMIGO_SUPEROU_PROVA'
+  | 'AMIGO_SUPEROU_SEMANA';
+
+export interface Notificacao {
+  id: number;
+  tipo: TipoNotificacao;
+  titulo: string;
+  mensagem: string;
+  /** Rota do app, como /client/provas/responder/<id>. */
+  link: string | null;
+  criadaEm: string;
+  lida: boolean;
+}

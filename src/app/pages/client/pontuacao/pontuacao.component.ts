@@ -10,6 +10,9 @@ import { RankingListComponent } from 'src/app/shared/components/ranking-list/ran
 import { RankingSkeletonComponent } from 'src/app/shared/components/ranking-skeleton/ranking-skeleton.component';
 import { EmptyStateComponent } from 'src/app/shared/components/empty-state/empty-state.component';
 import { MyPositionCardComponent } from 'src/app/shared/components/my-position-card/my-position-card.component';
+import { ProgressoService } from 'src/app/service/progresso/progresso.service';
+import { RankingSemanal } from 'src/app/interfaces/progresso';
+import { getAvatarColor, getInitials } from 'src/app/shared/utils/avatar.util';
 
 const FRIENDS_PAGE_SIZE = 100;
 
@@ -35,6 +38,13 @@ export class PontuacaoComponent implements OnInit {
   protected amigosEntries = signal<RankingEntry[]>([]);
   protected amigosLoading = signal(true);
 
+  protected semanaEntries = signal<RankingEntry[]>([]);
+  protected semanaLoading = signal(true);
+  protected semana = signal<RankingSemanal | null>(null);
+  /** Professores e administradores não têm ranking semanal (só alunos). */
+  protected semanaOculta = signal(false);
+  protected mySemanaEntry = computed(() => this.semanaEntries().find((entry) => entry.isCurrentUser) ?? null);
+
   protected myGeralEntry = computed(() => this.geralEntries().find((entry) => entry.isCurrentUser) ?? null);
   protected myAmigosEntry = computed(() => this.amigosEntries().find((entry) => entry.isCurrentUser) ?? null);
 
@@ -47,9 +57,29 @@ export class PontuacaoComponent implements OnInit {
   constructor(
     private studentService: StudentService,
     private friendshipService: FriendshipService,
+    private progressoService: ProgressoService,
   ) {}
 
   ngOnInit(): void {
+    this.progressoService.rankingSemanal().subscribe({
+      next: (ranking) => {
+        this.semana.set(ranking);
+        this.semanaEntries.set(ranking.linhas.map((linha, index) => ({
+          position: linha.posicao,
+          name: linha.nome,
+          points: linha.acertos,
+          initials: getInitials(linha.nome),
+          color: getAvatarColor(index),
+          isCurrentUser: linha.voce,
+        })));
+        this.semanaLoading.set(false);
+      },
+      error: (err) => {
+        this.semanaOculta.set(err?.status === 403);
+        this.semanaLoading.set(false);
+      },
+    });
+
     this.studentService.getRanking().subscribe({
       next: (response) => {
         this.rawGeralRanking = response || [];
@@ -85,6 +115,12 @@ export class PontuacaoComponent implements OnInit {
         this.refreshAmigosEntries();
       }
     });
+  }
+
+  /** "2026-12-14" → "14/12". */
+  protected dia(valor: string): string {
+    const [, mes, d] = valor.split('-');
+    return `${d}/${mes}`;
   }
 
   private refreshGeralEntries(): void {

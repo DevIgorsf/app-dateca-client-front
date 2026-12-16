@@ -6,6 +6,10 @@
       </div>
     </a>
     @if (user$ | async; as user) {
+      <div class="navbar__acoes">
+      @if (user.role === 'STUDENT') {
+        <app-sino-notificacoes />
+      }
       <div class="dropdown">
         <button mat-button aria-label="Menu da conta" class="navbar__navegacao-icon" [matMenuTriggerFor]="menu" >
           <mat-icon class="navbar-list__icon" aria-hidden="false" fontIcon="account_circle"></mat-icon>
@@ -19,6 +23,7 @@
             </a>
           </button>
         </mat-menu>
+      </div>
       </div>
     }
   </nav>

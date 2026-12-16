@@ -1,0 +1,30 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { MetaSemanal, SequenciaEstudo } from 'src/app/interfaces/progresso';
+
+/** Sequência de dias de estudo e barra da meta semanal. Usado no painel e na página de progresso. */
+@Component({
+  selector: 'app-progresso-semana',
+  imports: [MatIconModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './progresso-semana.component.html',
+  styleUrl: './progresso-semana.component.scss',
+})
+export class ProgressoSemanaComponent {
+  readonly sequencia = input.required<SequenciaEstudo>();
+  readonly meta = input.required<MetaSemanal>();
+
+  /** 0 a 100; passa da meta, a barra fica cheia. */
+  readonly percentual = computed(() => {
+    const meta = this.meta();
+    return Math.min(100, Math.round((meta.feitas / meta.questoes) * 100));
+  });
+  readonly batida = computed(() => this.meta().feitas >= this.meta().questoes);
+
+  readonly textoSequencia = computed(() => {
+    const s = this.sequencia();
+    if (s.atual === 0) return s.melhor > 0 ? 'Responda uma questão hoje para começar outra sequência.' : 'Responda uma questão hoje para começar.';
+    if (!s.estudouHoje) return 'Estude hoje para não perder a sequência.';
+    return 'Você já estudou hoje.';
+  });
+}

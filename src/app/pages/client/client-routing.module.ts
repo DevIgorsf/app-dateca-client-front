@@ -58,6 +58,11 @@ const routes: Routes = [
         loadComponent: () => import('./caderno/revisao.component').then(m => m.RevisaoComponent),
       },
       {
+        path: 'progresso',
+        title: 'Dateca | Meu progresso',
+        loadComponent: () => import('./progresso/progresso.component').then(m => m.ProgressoComponent),
+      },
+      {
         path: 'simulados',
         title: 'Dateca | Simulados',
         loadComponent: () => import('./simulados/simulados.component').then(m => m.SimuladosComponent),

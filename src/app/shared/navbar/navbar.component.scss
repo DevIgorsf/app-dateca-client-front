@@ -12,6 +12,13 @@
   margin-right: 20px;
 }
 
+.navbar__acoes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+}
+
 .navbar__navegacao-icon {
   display: flex;
   align-items: center;

@@ -5,7 +5,7 @@
     <span class="my-position__value">
       #{{ position() }}
       @if (points(); as pts) {
-        <span class="my-position__points">{{ pts }} pts</span>
+        <span class="my-position__points">{{ pts }} {{ unidade() }}</span>
       }
     </span>
   </div>
