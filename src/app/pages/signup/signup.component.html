@@ -43,7 +43,7 @@
         </small>
       </div>
       @if (erroEnvio) {
-        <div class="wide error" role="alert">Não foi possível concluir o cadastro. Confira os dados e tente novamente.</div>
+        <div class="wide error" role="alert">{{ erroEnvio }}</div>
       }
       <div class="wide actions">
         <a routerLink="/login">Cancelar</a>

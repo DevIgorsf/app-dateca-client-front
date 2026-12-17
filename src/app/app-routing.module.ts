@@ -6,6 +6,7 @@ import { AuthGuard } from './service/auth/auth.guard';
 import { SignupComponent } from './pages/signup/signup.component';
 
 const routes: Routes = [
+  { path: 'recuperar-senha', loadComponent: () => import('./pages/forgot-password/forgot-password.component').then(m => m.ForgotPasswordComponent) },
   {
     path: '',
     pathMatch: 'full',

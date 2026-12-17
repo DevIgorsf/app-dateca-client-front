@@ -1,3 +1,5 @@
+import { UserService } from 'src/app/service/auth/user.service';
+import { Router } from '@angular/router';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, Validators } from '@angular/forms';
 import { ThemeService } from 'src/app/shared/auth-layout/theme.service';
@@ -16,6 +18,8 @@ import { StudentService } from 'src/app/service/student/student.service';
 export class ProfileComponent implements OnInit {
   readonly theme = inject(ThemeService);
   private readonly service = inject(StudentService);
+  private readonly user = inject(UserService);
+  private readonly router = inject(Router);
   private readonly feedback = inject(NotificationService);
   private readonly fb = inject(FormBuilder).nonNullable;
 
@@ -87,7 +91,9 @@ export class ProfileComponent implements OnInit {
         next: () => {
           this.senha.reset();
           this.camposSenha.forEach(campo => campo.visivel = false);
-          this.feedback.success('Senha alterada.');
+          this.user.logout();
+          this.feedback.success('Senha alterada. Entre novamente.');
+          void this.router.navigate(['/login']);
         },
         error: () => this.feedback.error('Não foi possível alterar a senha. Tente novamente.')
       });

@@ -15,7 +15,7 @@ export class SignupComponent {
   alunoForm: FormGroup;
   enviando = false;
   mostrarSenha = false;
-  erroEnvio = false;
+  erroEnvio = '';
 
   readonly campos = [
     { key: 'name', label: 'Nome completo', placeholder: 'Seu nome completo', type: 'text', autocomplete: 'name', erro: 'Informe seu nome.' },
@@ -45,14 +45,14 @@ export class SignupComponent {
 
   onSubmit() {
     this.alunoForm.markAllAsTouched();
-    this.erroEnvio = false;
+    this.erroEnvio = '';
     if (!this.enviando && this.alunoForm.valid) {
       this.enviando = true;
       this.cadastroService.cadastrar(this.alunoForm.value).subscribe({
         next: () => this.router.navigate(['/login']),
-        error: () => {
+        error: (error) => {
           this.enviando = false;
-          this.erroEnvio = true;
+          this.erroEnvio = error.status === 429 ? 'Muitas tentativas. Aguarde até 15 minutos.' : 'Não foi possível concluir o cadastro. Confira os dados e tente novamente.';
         },
       });
     }

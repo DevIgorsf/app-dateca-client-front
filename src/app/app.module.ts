@@ -17,13 +17,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { SignupComponent } from './pages/signup/signup.component';
-import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 
 @NgModule({ declarations: [
         AppComponent,
         SigninComponent,
         SignupComponent,
-        ForgotPasswordComponent,
     ],
     bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,

@@ -28,10 +28,13 @@ export class SigninComponent {
         this.router.navigate(['client/dashboard']);
       },
       error: (error) => {
-        if (error.status === 403) {
+        if (error.status === 429) {
+          this.toastr.error('Muitas tentativas. Aguarde até 15 minutos antes de tentar novamente.');
+        } else if (error.status === 401 || error.status === 403) {
           this.toastr.error('Acesso negado. Verifique suas credenciais.');
-        } else if (error.status !== 0) {
-          // status 0 (API fora do ar) já exibe mensagem própria no AuthInterceptor
+        } else if (error.status === 0) {
+          this.toastr.error('Serviço temporariamente indisponível.');
+        } else {
           this.toastr.error(error.message);
         }
       },
