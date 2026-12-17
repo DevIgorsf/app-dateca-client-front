@@ -1,0 +1,21 @@
+<div class="top">Matemática <span>Questão {{ indice() + 1 }} de {{ questoes.length }}</span></div>
+<h3 #titulo tabindex="-1">{{ atual().texto }}</h3>
+<div class="options">
+  @for (opcao of atual().alternativas; track $index; let i = $index) {
+    <button type="button" (click)="responder(i)" [attr.aria-disabled]="resposta() !== null"
+      [class.right]="resposta() !== null && i === atual().correta"
+      [class.wrong]="resposta() === i && i !== atual().correta">
+      <b>{{ 'ABCD'[i] }}</b> {{ opcao }}
+    </button>
+  }
+</div>
+<div role="status">
+  @if (resposta() !== null) {
+    <strong>{{ resposta() === atual().correta ? 'Acertou!' : 'A resposta é ' + atual().alternativas[atual().correta] + '.' }}</strong>
+    {{ atual().explicacao }}
+    @if (ultima()) { <div>Resultado final — {{ acertos() }} de {{ questoes.length }} acertos.</div> }
+  } @else { Escolha uma alternativa para ver a correção. }
+</div>
+@if (resposta() !== null) {
+  <button class="next" type="button" (click)="avancar(); titulo.focus()">{{ ultima() ? 'Refazer quiz' : 'Próxima questão →' }}</button>
+}

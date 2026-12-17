@@ -1,10 +1,15 @@
-<header>
-  <div class="wrap bar">
-    <a class="brand" routerLink="/" aria-label="Dateca, início">
+<header id="inicio">
+  <div class="wrap row-flex">
+    <a class="brand" href="#inicio" aria-label="Dateca, início">
       <svg width="34" height="34" viewBox="0 0 32 32" fill="#599aff" aria-hidden="true">
         <path d="M16 1 32 9 16 17 0 9ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"/>
       </svg> DATECA
     </a>
+    <nav aria-label="Navegação principal">
+      <a href="#recursos">Recursos</a>
+      <a href="#quiz">Quiz de demonstração</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
     <a class="button" routerLink="/login">Entrar</a>
   </div>
 </header>
@@ -12,38 +17,85 @@
   <section class="hero">
     <div class="wrap split">
       <div>
-        <span class="eyebrow">Simulados e questões</span>
-        <h1>Treine com provas.<br><span>Aprenda com os erros.</span></h1>
-        <p>Resolva questões, confira o gabarito e descubra o que revisar antes da próxima prova.</p>
+        <span class="label">Dateca para alunos</span>
+        <h1>Treine por tópico.<br><span>Saiba o que revisar.</span></h1>
+        <p>Monte simulados por tópico, refaça as questões que errou e veja como seus acertos evoluem a cada semana.</p>
         <div class="actions">
-          <a class="button primary" routerLink="/cadastro">Criar minha conta</a>
-          <a href="#recursos">Como funciona ↓</a>
+          <a class="button primary" routerLink="/cadastro">Criar minha conta <span aria-hidden="true">→</span></a>
+          <a class="button" href="#quiz">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10 7.5 17 12l-7 4.5z" fill="currentColor"/>
+            </svg>Testar o quiz
+          </a>
         </div>
       </div>
-      <section class="quiz" aria-labelledby="questao">
-        <div class="bar"><span>Experimente sem cadastro</span><span class="tag">Matemática</span></div>
-        <h2 id="questao">Ana acertou 15 das 20 questões de uma prova. Qual foi o percentual de acertos?</h2>
-        @for (opcao of alternativas; track opcao; let i = $index) {
-          <button type="button" [attr.aria-pressed]="resposta() === i" (click)="resposta.set(i)"
-            [class.correta]="resposta() === i && i === 3">
-            <b>{{ 'ABCD'[i] }}</b>{{ opcao }}
-          </button>
-        }
-        <div role="status" class="feedback">
-          @if (resposta() === null) { Escolha uma alternativa para ver a correção. }
-          @else if (resposta() === 3) { <strong>Acertou!</strong> 15 ÷ 20 × 100 = 75%. }
-          @else { Tente de novo. Divida 15 por 20 e multiplique por 100. }
+      <section class="panel" aria-label="Exemplo de uma semana de estudos">
+        <div class="row-flex"><h2>Minha semana</h2><small>Dados de exemplo</small></div>
+        <div class="row-flex goal">
+          <div class="ring" aria-hidden="true">75%</div>
+          <div>Meta semanal<b>30 de 40 questões</b></div>
+        </div>
+        <div class="row-flex legend"><span>Respondidas</span><span>Acertos</span></div>
+        <div class="chart">
+          @for (item of semana; track item.dia) {
+            <div class="day" role="img" [attr.aria-label]="item.dia + ', ' + item.respostas + ' respostas, ' + item.acertos + ' acertos'">
+              <div class="column">
+                @if (item.respostas) {
+                  <div [style.height.%]="item.respostas * 12.5"></div>
+                  <div [style.height.%]="item.acertos * 12.5"></div>
+                }
+              </div>
+              {{item.dia}}
+            </div>
+          }
+        </div>
+        <div class="streak">
+          <svg width="30" height="34" viewBox="0 0 32 36" aria-hidden="true">
+            <path fill="#ff9346" d="M15 1c1 10-9 11-8 19-2-1-3-4-3-6C-3 27 8 35 16 35c14 0 19-15 10-25 0 4-1 5-3 6C24 10 21 5 15 1Z"/>
+            <path fill="#ffe189" d="M16 34c-7 0-9-8-4-13 0 3 1 4 2 4 2-2 4-6 3-9 10 9 6 18-1 18Z"/>
+          </svg>
+          <div><b>5 dias seguidos</b>Sequência de estudo</div>
         </div>
       </section>
     </div>
   </section>
-  <section id="recursos" class="wrap">
-    <h2>Como estudar com a Dateca</h2>
-    <ol>
-      <li><h3>Escolha uma prova</h3><p>Pratique com o banco de questões ou participe de um simulado publicado pela turma.</p></li>
-      <li><h3>Confira as respostas</h3><p>Depois de enviar a prova, compare suas escolhas com o gabarito e veja quantas questões acertou.</p></li>
-      <li><h3>Desafie seus colegas</h3><p>Crie uma prova do zero ou importe um PDF. Compartilhe o link e acompanhe o ranking.</p></li>
-    </ol>
+  <section id="recursos" class="wrap block">
+    <span class="label">Recursos</span>
+    <h2>Do primeiro simulado à revisão</h2>
+    <div class="cards">
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 3v6m10 0v6m-10 0v6"/></svg>
+        <h3>Simulados por tópico</h3>
+        <p>Escolha a disciplina, o tópico, o número de questões e o tempo. Repita o treino sem afetar o ranking.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h14v18H6a2 2 0 0 1 0-4h14M4 19V5a2 2 0 0 1 2-2m4 7 2 2 4-5"/></svg>
+        <h3>Caderno de erros</h3>
+        <p>As questões que você erra voltam para revisão. A cada acerto, o intervalo até a próxima tentativa aumenta.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l5-6 3 3 6-8m-5 0h5v5"/></svg>
+        <h3>Evolução semanal</h3>
+        <p>Compare sua taxa de acertos por tópico, defina uma meta de questões e desbloqueie conquistas ao estudar.</p>
+      </article>
+    </div>
+  </section>
+  <section id="quiz" class="wrap block split">
+    <div>
+      <span class="label">Quiz de demonstração</span>
+      <h2>Que tal testar agora?</h2>
+      <p>Responda a três questões de matemática e confira a explicação de cada resposta. Você pode praticar sem cadastro.</p>
+    </div>
+    <app-quiz-demo />
+  </section>
+  <section id="duvidas" class="wrap block">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>De onde vêm as questões dos simulados?</summary><p>Você pode treinar com questões de provas que já terminaram ou que você já respondeu.</p></details>
+    <details><summary>O que conta para a meta semanal?</summary><p>Cada questão respondida em provas, simulados, quizzes e revisões conta para a meta, mesmo quando você erra. A semana vai de segunda a domingo.</p></details>
+    <details><summary>Como estudar com meus amigos?</summary><p>Adicione seus amigos e compare os acertos no ranking semanal. Você também pode criar uma prova do zero ou importar um PDF e liberar a prova só para amigos.</p></details>
+    <details><summary>Como fico sabendo quando sai uma prova?</summary><p>O sino de notificações avisa quando há uma prova nova ou quando um amigo passa você no ranking.</p></details>
     <a class="button primary" routerLink="/cadastro">Começar a estudar</a>
   </section>
 </main>
+<footer class="wrap row-flex"><a href="#inicio">Voltar ao início ↑</a><a routerLink="/login">Entrar na Dateca</a></footer>
