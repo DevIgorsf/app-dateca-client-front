@@ -63,8 +63,8 @@
 
       <mat-radio-group aria-label="Selecione uma alternativa" [formControl]="choice" class="qpage__choices">
         @for (option of options; track option.letter) {
-          <label class="choice" [class.choice--selected]="choice.value === option.letter">
-            <mat-radio-button [value]="option.letter" [aria-label]="option.letter + ' ' + option.text"></mat-radio-button>
+          <label [attr.for]="'choice-' + option.letter + '-input'" class="choice" [class.choice--selected]="choice.value === option.letter">
+            <mat-radio-button [id]="'choice-' + option.letter" [value]="option.letter" [aria-label]="option.letter + ' ' + option.text"></mat-radio-button>
             <span class="choice__letter">{{ option.letter }}</span>
             <span class="choice__text">{{ option.text }}</span>
           </label>

@@ -1,6 +1,6 @@
 import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { environment } from 'src/environments/environment';
 
 const API = environment.ApiUrl;
@@ -52,10 +52,7 @@ export interface UserSearchDTO {
   providedIn: 'root'
 })
 export class FriendshipService {
-
-  constructor(
-    private http: HttpClient,
-  ) { }
+  private readonly http = inject(HttpClient);
 
   sendRequest(receiverId: string): Observable<FriendshipResponseDTO> {
     return this.http.post<FriendshipResponseDTO>(`${API}/friendships`, { receiverId });

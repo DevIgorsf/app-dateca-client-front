@@ -13,8 +13,8 @@
       { n: 3, label: 'Configuração' },
       { n: 4, label: 'Resumo' }
     ]; track step.n; let last = $last) {
-      <div class="stepper__step" [class.stepper__step--disabled]="step.n > maxStepReached()" (click)="irParaStep(step.n)">
-        <div class="stepper__circle"
+      <button type="button" [disabled]="step.n > maxStepReached()" class="stepper__step" [class.stepper__step--disabled]="step.n > maxStepReached()" (click)="irParaStep(step.n)">
+        <span class="stepper__circle"
           [class.stepper__circle--active]="currentStep() === step.n"
           [class.stepper__circle--done]="maxStepReached() > step.n && currentStep() !== step.n">
           @if (maxStepReached() > step.n && currentStep() !== step.n) {
@@ -22,9 +22,9 @@
           } @else {
             <span>{{ step.n }}</span>
           }
-        </div>
+        </span>
         <span class="stepper__label" [class.stepper__label--active]="currentStep() === step.n">{{ step.label }}</span>
-      </div>
+      </button>
       @if (!last) {
         <div class="stepper__line" [class.stepper__line--done]="maxStepReached() > step.n"></div>
       }
@@ -37,16 +37,16 @@
       <form [formGroup]="informacoesForm">
         <h2 class="section-title">Informações da Prova</h2>
 
-        <label class="field-label">Título *</label>
-        <input class="field-input" type="text" formControlName="titulo" placeholder="Ex: Matemática Avançada — Cálculo Diferencial">
+        <label for="titulo" class="field-label">Título *</label>
+        <input id="titulo" class="field-input" type="text" formControlName="titulo" placeholder="Ex: Matemática Avançada — Cálculo Diferencial">
 
-        <label class="field-label">Descrição</label>
-        <textarea class="field-textarea" formControlName="descricao" placeholder="Descreva o conteúdo e objetivos da prova..."></textarea>
+        <label for="descricao" class="field-label">Descrição</label>
+        <textarea id="descricao" class="field-textarea" formControlName="descricao" placeholder="Descreva o conteúdo e objetivos da prova..."></textarea>
 
         <div class="field-row">
           <div class="field-col">
-            <label class="field-label">Disciplina *</label>
-            <select class="field-input" formControlName="disciplina">
+            <label for="disciplina" class="field-label">Disciplina *</label>
+            <select id="disciplina" class="field-input" formControlName="disciplina">
               <option value="" disabled selected>Selecionar...</option>
               @for (d of disciplinas; track d) {
                 <option [value]="d">{{ d }}</option>
@@ -54,7 +54,7 @@
             </select>
           </div>
           <div class="field-col">
-            <label class="field-label">Dificuldade</label>
+            <span class="field-label">Dificuldade</span>
             <div class="pill-group">
               @for (d of dificuldades; track d) {
                 <button type="button" class="pill"
@@ -67,7 +67,7 @@
           </div>
         </div>
 
-        <label class="field-label">Imagem da Capa (opcional)</label>
+        <label for="capaInput" class="field-label">Imagem da Capa (opcional)</label>
         @if (!capaPreview()) {
           <label class="dropzone" for="capaInput" (dragover)="$event.preventDefault()" (drop)="onDropCapa($event)">
             <mat-icon aria-hidden="false" fontIcon="upload"></mat-icon>
@@ -115,8 +115,8 @@
               </div>
             }
 
-            <label class="field-label">Comentário da resposta</label>
-            <textarea class="field-textarea field-textarea--sm" [formControl]="commentControl(i)" placeholder="Explique a resposta correta..."></textarea>
+            <label for="comentario-{{ i }}" class="field-label">Comentário da resposta</label>
+            <textarea id="comentario-{{ i }}" class="field-textarea field-textarea--sm" [formControl]="commentControl(i)" placeholder="Explique a resposta correta..."></textarea>
           </div>
         }
 
@@ -133,23 +133,23 @@
 
         <div class="field-row">
           <div class="field-col">
-            <label class="field-label">Data de Abertura</label>
-            <input class="field-input" type="date" formControlName="dataAbertura">
+            <label for="dataAbertura" class="field-label">Data de Abertura</label>
+            <input id="dataAbertura" class="field-input" type="date" formControlName="dataAbertura">
           </div>
           <div class="field-col">
-            <label class="field-label">Hora</label>
-            <input class="field-input" type="time" formControlName="horaAbertura">
+            <label for="horaAbertura" class="field-label">Hora</label>
+            <input id="horaAbertura" class="field-input" type="time" formControlName="horaAbertura">
           </div>
         </div>
 
         <div class="field-row">
           <div class="field-col">
-            <label class="field-label">Data de Encerramento</label>
-            <input class="field-input" type="date" formControlName="dataEncerramento">
+            <label for="dataEncerramento" class="field-label">Data de Encerramento</label>
+            <input id="dataEncerramento" class="field-input" type="date" formControlName="dataEncerramento">
           </div>
           <div class="field-col">
-            <label class="field-label">Máximo de Participantes</label>
-            <input class="field-input" type="number" min="1" formControlName="maxParticipantes" placeholder="Sem limite">
+            <label for="maxParticipantes" class="field-label">Máximo de Participantes</label>
+            <input id="maxParticipantes" class="field-input" type="number" min="1" formControlName="maxParticipantes" placeholder="Sem limite">
           </div>
         </div>
         @if (!datasValidas) {
@@ -181,7 +181,7 @@
           </div>
         </div>
 
-        <label class="field-label">Quem pode participar</label>
+        <span class="field-label">Quem pode participar</span>
         <div class="visibility-options">
           <button type="button" class="visibility-card" [class.visibility-card--active]="configuracaoForm.get('visibilidade')?.value === 'TODOS'"
             (click)="configuracaoForm.patchValue({visibilidade: 'TODOS'})">

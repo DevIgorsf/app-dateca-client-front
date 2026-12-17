@@ -1,5 +1,5 @@
 import { HttpClient, HttpEvent } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, interval } from 'rxjs';
 import { switchMap, takeWhile } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
@@ -17,8 +17,7 @@ const POLL_INTERVAL_MS = 2000;
 
 @Injectable({ providedIn: 'root' })
 export class ImportacaoService {
-
-  constructor(private http: HttpClient) {}
+  private readonly http = inject(HttpClient);
 
   upload(file: File): Observable<HttpEvent<UploadImportResult>> {
     const formData = new FormData();

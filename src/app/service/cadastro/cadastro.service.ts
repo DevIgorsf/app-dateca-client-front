@@ -1,6 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -10,12 +9,9 @@ const API = environment.ApiUrl;
   providedIn: 'root'
 })
 export class CadastroService {
+  private readonly http = inject(HttpClient);
 
-  constructor(
-    private http: HttpClient,
-  ) { }
-
-  cadastrar(alunoForm: FormGroup<any>): Observable<any> {
-    return this.http.post<any>(`${API}/aluno/cadastrar`, alunoForm);
+  cadastrar(alunoForm: Record<string, string>): Observable<void> {
+    return this.http.post<void>(`${API}/aluno/cadastrar`, alunoForm);
   }
 }

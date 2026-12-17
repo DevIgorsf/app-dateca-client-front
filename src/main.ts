@@ -1,12 +1,23 @@
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { AppComponent } from './app/app.component';
+import { AppRoutingModule } from './app/app-routing.module';
+import { AuthModule } from './app/service/auth/auth.module';
 
-import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
-import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
+import { enableProdMode, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 
 if (environment.production) {
   enableProdMode();
 }
 
-platformBrowserDynamic().bootstrapModule(AppModule, { applicationProviders: [provideZoneChangeDetection()], })
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideZoneChangeDetection(),
+    provideAnimations(),
+    importProvidersFrom(AppRoutingModule, AuthModule),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
+  ],
+})
   .catch(err => console.error(err));

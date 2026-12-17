@@ -1,3 +1,4 @@
+import { RankingResponse } from 'src/app/shared/utils/ranking.util';
 import { Student } from 'src/app/interfaces/student';
 import { Observable, tap, share } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
@@ -13,12 +14,12 @@ export class StudentService {
 
   private readonly http = inject(HttpClient);
 
-  rankingStudent(): Observable<any> {
-    return this.http.get(`${API}/aluno/ranking`);
+  rankingStudent(): Observable<RankingResponse[]> {
+    return this.http.get<RankingResponse[]>(`${API}/aluno/ranking`);
   }
 
-  getRanking(): Observable<any> {
-    return this.http.get(`${API}/aluno/ranking-geral`);
+  getRanking(): Observable<RankingResponse[]> {
+    return this.http.get<RankingResponse[]>(`${API}/aluno/ranking-geral`);
   }
 
   readonly nome = signal('');
@@ -27,7 +28,7 @@ export class StudentService {
     share()
   );
 
-  getStudent(): Observable<any> {
+  getStudent(): Observable<Student> {
     return this.perfil$;
   }
 

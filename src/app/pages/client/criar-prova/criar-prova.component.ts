@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, inject } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -22,6 +22,11 @@ const DURACAO_MAXIMA = 600;
   styleUrls: ['./criar-prova.component.scss']
 })
 export class CriarProvaComponent implements OnInit {
+  private readonly fb = inject(FormBuilder);
+  private readonly provaService = inject(ProvaService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+
   readonly disciplinas = DISCIPLINAS;
   readonly dificuldades = Object.values(PointsEnum);
   readonly alternativas = ALTERNATIVAS;
@@ -41,12 +46,7 @@ export class CriarProvaComponent implements OnInit {
 
   private existente?: ProvaDetalheDTO;
 
-  constructor(
-    private fb: FormBuilder,
-    private provaService: ProvaService,
-    private route: ActivatedRoute,
-    private router: Router,
-  ) {
+  constructor() {
     this.informacoesForm = this.fb.group({
       titulo: ['', Validators.required],
       descricao: [''],

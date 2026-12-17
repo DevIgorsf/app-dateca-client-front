@@ -2,7 +2,7 @@ export function separarQuestao(texto: string) {
   const partes = texto
     .trim()
     .replace(/^(?:quest[aã]o\s*\d+\s*[-.:)]?|\d+\s*[-:)]|\d+\.(?=\s))\s*/i, '')
-    .split(/(?:^|\n)\s*(?:\(([A-E])\)|([A-E])\s*[).:\-])\s*/i);
+    .split(/(?:^|\n)\s*(?:\(([A-E])\)|([A-E])\s*[).:-])\s*/i);
   const statement = partes[0].trim();
   const alternatives = [];
   for (let i = 1; i < partes.length; i += 3) {

@@ -16,8 +16,7 @@ describe('Quiz', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [QuestionComponent],
-      imports: [ReactiveFormsModule, MatRadioModule, MatIconModule, MatCardModule, RouterLink],
+      imports: [ReactiveFormsModule, MatRadioModule, MatIconModule, MatCardModule, RouterLink, QuestionComponent],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()]
     });
     http = TestBed.inject(HttpTestingController);

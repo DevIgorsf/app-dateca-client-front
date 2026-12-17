@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { ProvaAluno, ProvaAlternative, ResultadoProva, TentativaProva, ProvaDetalheDTO, ProvaForm, ProvaRankingDTO, ProvaResumoDTO } from 'src/app/interfaces/prova';
@@ -29,10 +29,7 @@ export function paraRespostas(escolhas: Record<string, ProvaAlternative>) {
   providedIn: 'root'
 })
 export class ProvaService {
-
-  constructor(
-    private http: HttpClient,
-  ) { }
+  private readonly http = inject(HttpClient);
 
   publicas(): Observable<ProvaResumoDTO[]> {
     return this.http.get<ProvaResumoDTO[]>(`${API}/prova/publicas`);

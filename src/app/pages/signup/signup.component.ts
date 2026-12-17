@@ -1,17 +1,23 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CadastroService } from 'src/app/service/cadastro/cadastro.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthLayoutComponent } from '../../shared/auth-layout/auth-layout.component';
 
 @Component({
     selector: 'app-signup',
     templateUrl: './signup.component.html',
     styleUrls: ['./signup.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [AuthLayoutComponent, RouterLink, FormsModule, ReactiveFormsModule]
 })
 
 export class SignupComponent {
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly formulario = inject(FormBuilder);
+  private readonly cadastroService = inject(CadastroService);
+  private readonly router = inject(Router);
+
   alunoForm: FormGroup;
   enviando = false;
   mostrarSenha = false;
@@ -29,11 +35,7 @@ export class SignupComponent {
     return controle.invalid && controle.touched;
   }
 
-  constructor(
-    private formulario: FormBuilder,
-    private cadastroService: CadastroService,
-    private router: Router
-    ) {
+  constructor() {
     this.alunoForm = this.formulario.group({
       name: ['', Validators.required],
       registrationNumber: ['', [Validators.required, Validators.pattern(/^[0-9]+$/)]],
@@ -51,6 +53,7 @@ export class SignupComponent {
       this.cadastroService.cadastrar(this.alunoForm.value).subscribe({
         next: () => this.router.navigate(['/login']),
         error: (error) => {
+          this.changeDetector.markForCheck();
           this.enviando = false;
           this.erroEnvio = error.status === 429 ? 'Muitas tentativas. Aguarde até 15 minutos.' : 'Não foi possível concluir o cadastro. Confira os dados e tente novamente.';
         },

@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, signal, inject } from '@angular/core';
 
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { StudentService } from 'src/app/service/student/student.service';
 import { FriendDTO, FriendshipService } from 'src/app/service/friendship/friendship.service';
-import { buildRankingEntries, RankingEntry } from 'src/app/shared/utils/ranking.util';
+import { buildRankingEntries, RankingEntry, RankingResponse } from 'src/app/shared/utils/ranking.util';
 import { RankingListComponent } from 'src/app/shared/components/ranking-list/ranking-list.component';
 import { RankingSkeletonComponent } from 'src/app/shared/components/ranking-skeleton/ranking-skeleton.component';
 import { EmptyStateComponent } from 'src/app/shared/components/empty-state/empty-state.component';
@@ -32,6 +32,10 @@ const FRIENDS_PAGE_SIZE = 100;
     styleUrls: ['./pontuacao.component.scss']
 })
 export class PontuacaoComponent implements OnInit {
+  private readonly studentService = inject(StudentService);
+  private readonly friendshipService = inject(FriendshipService);
+  private readonly progressoService = inject(ProgressoService);
+
   protected geralEntries = signal<RankingEntry[]>([]);
   protected geralLoading = signal(true);
 
@@ -48,17 +52,11 @@ export class PontuacaoComponent implements OnInit {
   protected myGeralEntry = computed(() => this.geralEntries().find((entry) => entry.isCurrentUser) ?? null);
   protected myAmigosEntry = computed(() => this.amigosEntries().find((entry) => entry.isCurrentUser) ?? null);
 
-  private rawGeralRanking: any[] = [];
+  private rawGeralRanking: RankingResponse[] = [];
   private rawFriends: FriendDTO[] | null = null;
   private studentLoaded = false;
   private currentStudentName?: string;
   private currentStudentPoints = 0;
-
-  constructor(
-    private studentService: StudentService,
-    private friendshipService: FriendshipService,
-    private progressoService: ProgressoService,
-  ) {}
 
   ngOnInit(): void {
     this.progressoService.rankingSemanal().subscribe({

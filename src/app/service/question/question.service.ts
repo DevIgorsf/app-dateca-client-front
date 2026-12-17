@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { tap } from 'rxjs';
 import { QuestionMultipleChoice, QuizAnswer } from 'src/app/interfaces/questionMultipleChoice';
 import { environment } from 'src/environments/environment';
@@ -8,9 +8,9 @@ const API = environment.ApiUrl;
 
 @Injectable({ providedIn: 'root' })
 export class QuestionService {
-  lastResult?: { question: QuestionMultipleChoice; answer: QuizAnswer };
+  private readonly http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  lastResult?: { question: QuestionMultipleChoice; answer: QuizAnswer };
 
   getQuestaoAleatoria() {
     this.lastResult = undefined;

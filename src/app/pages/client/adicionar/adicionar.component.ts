@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { of, Subject, Subscription } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import {
@@ -7,6 +7,11 @@ import {
   FriendshipService,
   UserSearchDTO,
 } from 'src/app/service/friendship/friendship.service';
+import { RouterLink } from '@angular/router';
+import { MatIcon } from '@angular/material/icon';
+import { FormsModule } from '@angular/forms';
+import { MatCard } from '@angular/material/card';
+import { DecimalPipe, DatePipe } from '@angular/common';
 
 const AVATAR_COLORS = [
   '#7C4DFF', '#2979FF', '#FF4081', '#00BFA5',
@@ -17,10 +22,13 @@ const AVATAR_COLORS = [
     selector: 'app-adicionar',
     templateUrl: './adicionar.component.html',
     styleUrls: ['./adicionar.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [RouterLink, MatIcon, FormsModule, MatCard, DecimalPipe, DatePipe]
 })
 export class AdicionarComponent implements OnInit, OnDestroy {
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly friendshipService = inject(FriendshipService);
+
   search = '';
   searching = false;
   searchResults: UserSearchDTO[] = [];
@@ -38,10 +46,6 @@ export class AdicionarComponent implements OnInit, OnDestroy {
   private search$ = new Subject<string>();
   private subscriptions = new Subscription();
 
-  constructor(
-    private friendshipService: FriendshipService,
-  ) {}
-
   ngOnInit(): void {
     this.loadRequests();
     this.loadSentRequests();
@@ -58,12 +62,14 @@ export class AdicionarComponent implements OnInit, OnDestroy {
               return of(null);
             }
             this.searching = true;
+            this.changeDetector.markForCheck();
             return this.friendshipService.searchUsers(trimmed).pipe(
               catchError(() => of(null))
             );
           })
         )
         .subscribe((page) => {
+          this.changeDetector.markForCheck();
           this.searching = false;
           this.searchResults = page ? page.content.filter((user) => user.relationshipStatus !== 'SELF') : [];
         })
@@ -85,6 +91,7 @@ export class AdicionarComponent implements OnInit, OnDestroy {
   sendRequest(user: UserSearchDTO): void {
     this.friendshipService.sendRequest(user.id).subscribe({
       next: (friendship) => {
+        this.changeDetector.markForCheck();
         user.relationshipStatus = 'PENDING_SENT';
         this.sentRequests = [...this.sentRequests, friendship];
       }
@@ -94,6 +101,7 @@ export class AdicionarComponent implements OnInit, OnDestroy {
   acceptRequest(request: FriendshipResponseDTO): void {
     this.friendshipService.acceptRequest(request.id).subscribe({
       next: () => {
+        this.changeDetector.markForCheck();
         this.friendRequests = this.friendRequests.filter((item) => item.id !== request.id);
         this.loadFriends();
       }
@@ -103,6 +111,7 @@ export class AdicionarComponent implements OnInit, OnDestroy {
   declineRequest(request: FriendshipResponseDTO): void {
     this.friendshipService.declineRequest(request.id).subscribe({
       next: () => {
+        this.changeDetector.markForCheck();
         this.friendRequests = this.friendRequests.filter((item) => item.id !== request.id);
       }
     });
@@ -111,6 +120,7 @@ export class AdicionarComponent implements OnInit, OnDestroy {
   cancelRequest(request: FriendshipResponseDTO): void {
     this.friendshipService.cancelRequest(request.id).subscribe({
       next: () => {
+        this.changeDetector.markForCheck();
         this.sentRequests = this.sentRequests.filter((item) => item.id !== request.id);
       }
     });
@@ -137,10 +147,12 @@ export class AdicionarComponent implements OnInit, OnDestroy {
     this.loadingRequests = true;
     this.friendshipService.getReceivedRequests().subscribe({
       next: (page) => {
+        this.changeDetector.markForCheck();
         this.friendRequests = page.content;
         this.loadingRequests = false;
       },
       error: () => {
+        this.changeDetector.markForCheck();
         this.loadingRequests = false;
       }
     });
@@ -150,10 +162,12 @@ export class AdicionarComponent implements OnInit, OnDestroy {
     this.loadingSentRequests = true;
     this.friendshipService.getSentRequests().subscribe({
       next: (page) => {
+        this.changeDetector.markForCheck();
         this.sentRequests = page.content;
         this.loadingSentRequests = false;
       },
       error: () => {
+        this.changeDetector.markForCheck();
         this.loadingSentRequests = false;
       }
     });
@@ -163,11 +177,13 @@ export class AdicionarComponent implements OnInit, OnDestroy {
     this.loadingFriends = true;
     this.friendshipService.getFriends().subscribe({
       next: (page) => {
+        this.changeDetector.markForCheck();
         this.friends = page.content;
         this.friendsCount = page.totalElements;
         this.loadingFriends = false;
       },
       error: () => {
+        this.changeDetector.markForCheck();
         this.loadingFriends = false;
       }
     });

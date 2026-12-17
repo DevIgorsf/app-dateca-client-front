@@ -1,6 +1,9 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { UserService } from 'src/app/service/auth/user.service';
+import { MatTooltip } from '@angular/material/tooltip';
+import { MatIcon } from '@angular/material/icon';
+import { AsyncPipe } from '@angular/common';
 
 const STORAGE_KEY = 'sidebar_collapsed';
 
@@ -8,17 +11,15 @@ const STORAGE_KEY = 'sidebar_collapsed';
     selector: 'app-sidebar',
     templateUrl: './sidebar.component.html',
     styleUrls: ['./sidebar.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [RouterLink, MatTooltip, MatIcon, RouterLinkActive, AsyncPipe]
 })
 export class SidebarComponent implements OnInit {
+  private readonly userService = inject(UserService);
+  private readonly router = inject(Router);
+
   collapsed = false;
   readonly usuario$ = this.userService.retornaUsuario();
-
-  constructor(
-    private userService: UserService,
-    private router: Router
-  ) {}
 
   ngOnInit(): void {
     this.collapsed = window.matchMedia('(max-width: 767px)').matches || localStorage.getItem(STORAGE_KEY) === 'true';

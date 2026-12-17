@@ -1,21 +1,24 @@
 import { UserService } from 'src/app/service/auth/user.service';
 import { Router } from '@angular/router';
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { AbstractControl, FormBuilder, Validators } from '@angular/forms';
+import { ChangeDetectorRef, ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { AbstractControl, FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ThemeService } from 'src/app/shared/auth-layout/theme.service';
 import { finalize } from 'rxjs';
 import { Student } from 'src/app/interfaces/student';
 import { NotificationService } from 'src/app/service/notification.service';
 import { StudentService } from 'src/app/service/student/student.service';
+import { MatIcon } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-profile',
-  templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+    selector: 'app-profile',
+    templateUrl: './profile.component.html',
+    styleUrls: ['./profile.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [MatIcon, FormsModule, ReactiveFormsModule, RouterLink]
 })
 export class ProfileComponent implements OnInit {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   readonly theme = inject(ThemeService);
   private readonly service = inject(StudentService);
   private readonly user = inject(UserService);
@@ -55,7 +58,10 @@ export class ProfileComponent implements OnInit {
 
   carregar() {
     this.carregando = true;
-    this.service.getStudent().pipe(finalize(() => this.carregando = false)).subscribe({
+    this.service.getStudent().pipe(finalize(() => {
+        this.carregando = false;
+        this.changeDetector.markForCheck();
+      })).subscribe({
       next: perfil => {
         if (perfil?.registrationNumber != null) this.preencher(perfil);
       },
@@ -73,7 +79,10 @@ export class ProfileComponent implements OnInit {
     if (this.perfil?.registrationNumber == null || this.dados.invalid || this.salvando || this.dados.pristine) return;
     this.salvando = true;
     this.service.updateStudent({ ...this.dados.getRawValue(), registrationNumber: this.perfil.registrationNumber })
-      .pipe(finalize(() => this.salvando = false)).subscribe({
+      .pipe(finalize(() => {
+        this.salvando = false;
+        this.changeDetector.markForCheck();
+      })).subscribe({
         next: perfil => {
           this.preencher(perfil);
           this.feedback.success('Dados atualizados.');
@@ -87,7 +96,10 @@ export class ProfileComponent implements OnInit {
     if (this.senha.invalid || this.alterando) return;
     this.alterando = true;
     this.service.updatePassword(this.senha.controls.password.value)
-      .pipe(finalize(() => this.alterando = false)).subscribe({
+      .pipe(finalize(() => {
+        this.alterando = false;
+        this.changeDetector.markForCheck();
+      })).subscribe({
         next: () => {
           this.senha.reset();
           this.camposSenha.forEach(campo => campo.visivel = false);

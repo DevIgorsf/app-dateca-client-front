@@ -1,18 +1,23 @@
-import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { StudentService } from 'src/app/service/student/student.service';
 import { CadernoService } from 'src/app/service/caderno/caderno.service';
 import { ProgressoService } from 'src/app/service/progresso/progresso.service';
 import { Progresso } from 'src/app/interfaces/progresso';
-import { buildRankingEntries, RankingEntry } from 'src/app/shared/utils/ranking.util';
+import { buildRankingEntries, RankingEntry, RankingResponse } from 'src/app/shared/utils/ranking.util';
+import { RouterLink } from '@angular/router';
+import { MatIcon } from '@angular/material/icon';
+import { ProgressoSemanaComponent } from '../../../shared/components/progresso-semana/progresso-semana.component';
+import { MatCard, MatCardContent } from '@angular/material/card';
 
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [RouterLink, MatIcon, ProgressoSemanaComponent, MatCard, MatCardContent]
 })
 export class DashboardComponent implements OnInit {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   rankingStudents: RankingEntry[] = [];
   studentName = '';
   loading = true;
@@ -24,38 +29,54 @@ export class DashboardComponent implements OnInit {
   private readonly studentService = inject(StudentService);
   private readonly cadernoService = inject(CadernoService);
   private readonly progressoService = inject(ProgressoService);
-  private rawRanking: any[] = [];
+  private rawRanking: RankingResponse[] = [];
   private currentStudentName?: string;
 
   ngOnInit(): void {
     this.cadernoService.resumo().subscribe({
-      next: (resumo) => this.revisoesHoje = resumo.revisoesHoje,
-      error: () => this.revisoesHoje = null,
+      next: (resumo) => {
+        this.revisoesHoje = resumo.revisoesHoje;
+        this.changeDetector.markForCheck();
+      },
+      error: () => {
+        this.revisoesHoje = null;
+        this.changeDetector.markForCheck();
+      },
     });
 
     this.progressoService.progresso().subscribe({
-      next: (progresso) => this.progresso = progresso,
-      error: () => this.progresso = null,
+      next: (progresso) => {
+        this.progresso = progresso;
+        this.changeDetector.markForCheck();
+      },
+      error: () => {
+        this.progresso = null;
+        this.changeDetector.markForCheck();
+      },
     });
 
     this.studentService.rankingStudent().subscribe({
       next: (response) => {
+        this.changeDetector.markForCheck();
         this.rawRanking = response || [];
         this.refreshEntries();
         this.loading = false;
       },
       error: () => {
+        this.changeDetector.markForCheck();
         this.loading = false;
       }
     });
 
     this.studentService.getStudent().subscribe({
       next: (student) => {
+        this.changeDetector.markForCheck();
         this.currentStudentName = student?.name;
         this.studentName = student?.name?.split(' ')[0] ?? '';
         this.refreshEntries();
       },
-      error: () => {}
+      error: () => {
+        this.changeDetector.markForCheck();}
     });
   }
 

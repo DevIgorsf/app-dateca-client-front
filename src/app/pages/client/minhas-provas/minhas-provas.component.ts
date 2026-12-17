@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, inject } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -17,6 +17,8 @@ import { provaStatusClass } from 'src/app/shared/utils/prova.util';
   styleUrls: ['./minhas-provas.component.scss']
 })
 export class MinhasProvasComponent implements OnInit {
+  private readonly provaService = inject(ProvaService);
+
   readonly formatarData = formatarDataBr;
   readonly statusClass = provaStatusClass;
 
@@ -29,7 +31,9 @@ export class MinhasProvasComponent implements OnInit {
   readonly publicas: boolean;
   readonly falha = signal(false);
 
-  constructor(private provaService: ProvaService, route: ActivatedRoute) {
+  constructor() {
+    const route = inject(ActivatedRoute);
+
     this.publicas = !!route.snapshot.data['publicas'];
   }
 

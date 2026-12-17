@@ -4,5 +4,6 @@ export interface Student {
   name: string;
   phone: string;
   email: string;
+  points?: number;
   semester: number;
 }

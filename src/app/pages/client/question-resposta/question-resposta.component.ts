@@ -1,13 +1,16 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { alternatives } from 'src/app/interfaces/questionMultipleChoice';
 import { QuestionService } from 'src/app/service/question/question.service';
+import { RouterLink } from '@angular/router';
+import { MatIcon } from '@angular/material/icon';
+import { MatCard } from '@angular/material/card';
 
 @Component({
     selector: 'app-question-resposta',
     templateUrl: './question-resposta.component.html',
     styleUrls: ['./question-resposta.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [RouterLink, MatIcon, MatCard]
 })
 export class QuestionRespostaComponent {
 

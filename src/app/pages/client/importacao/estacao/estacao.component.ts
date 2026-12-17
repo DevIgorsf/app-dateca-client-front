@@ -30,8 +30,8 @@ const api = environment.ApiUrl + '/importacao/provas';
   styleUrl: './estacao.component.scss',
 })
 export class EstacaoComponent implements OnDestroy {
-  private http = inject(HttpClient);
-  private service = inject(ImportacaoService);
+  private readonly http = inject(HttpClient);
+  private readonly service = inject(ImportacaoService);
   @ViewChild(DocumentoComponent) viewer?: DocumentoComponent;
   readonly tabs = ['Questões', 'Gabarito', 'Revisão', 'Dados da prova'];
   readonly drafts = signal<Summary[]>([]);
@@ -378,8 +378,8 @@ export class EstacaoComponent implements OnDestroy {
       this.pdf = undefined;
       this.message.set(publish ? 'Prova publicada com sucesso.' : '');
       await this.list();
-    } catch (e: any) {
-      this.message.set(e.error?.message || 'Falha ao publicar. Seu rascunho foi mantido.');
+    } catch (e) {
+      this.message.set((e instanceof HttpErrorResponse && e.error?.message) || 'Falha ao publicar. Seu rascunho foi mantido.');
     } finally {
       this.busy.set(false);
     }

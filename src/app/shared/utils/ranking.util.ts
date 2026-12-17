@@ -1,5 +1,9 @@
 import { getAvatarColor, getInitials } from './avatar.util';
 
+export interface RankingResponse {
+  student?: { name?: string; points?: number };
+}
+
 export interface RankingEntry {
   position: number;
   name: string;
@@ -9,7 +13,7 @@ export interface RankingEntry {
   isCurrentUser: boolean;
 }
 
-export function buildRankingEntries(raw: any[], currentStudentName?: string): RankingEntry[] {
+export function buildRankingEntries(raw: RankingResponse[], currentStudentName?: string): RankingEntry[] {
   return (raw || []).map((entry, index) => {
     const name = entry?.student?.name ?? 'Aluno';
     return {

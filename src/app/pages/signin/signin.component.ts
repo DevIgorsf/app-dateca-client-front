@@ -1,26 +1,26 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { NotificationService } from 'src/app/service/notification.service';
 import { AuthService } from 'src/app/service/auth/auth.service';
+import { AuthLayoutComponent } from '../../shared/auth-layout/auth-layout.component';
+import { FormsModule } from '@angular/forms';
+import { MessageComponent } from '../../shared/message/message.component';
 
 
 @Component({
     selector: 'app-signin',
     templateUrl: './signin.component.html',
     styleUrls: ['./signin.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [AuthLayoutComponent, FormsModule, RouterLink, MessageComponent]
 })
 export class SigninComponent {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly toastr = inject(NotificationService);
 
   login = '';
   password = '';
-
-  constructor(
-    private authService: AuthService,
-    private router: Router,
-    private toastr: NotificationService
-  ) {}
 
   logIn() {
     this.authService.autenticar(this.login, this.password).subscribe({

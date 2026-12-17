@@ -6,10 +6,10 @@
 </button>
 
 <mat-menu #menu="matMenu" xPosition="before" class="notificacoes-menu">
-  <div class="cabecalho" (click)="$event.stopPropagation()">
+  <div class="cabecalho">
     <h2>Notificações</h2>
     @if (naoLidas() > 0) {
-      <button mat-button type="button" (click)="marcarTodas()">Marcar todas como lidas</button>
+      <button mat-button type="button" (click)="$event.stopPropagation(); marcarTodas()">Marcar todas como lidas</button>
     }
   </div>
 

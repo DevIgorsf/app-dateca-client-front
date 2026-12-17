@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, inject } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -27,6 +27,10 @@ interface RankingProvaRow {
   styleUrls: ['./visualizar-prova.component.scss']
 })
 export class VisualizarProvaComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly provaService = inject(ProvaService);
+  private readonly studentService = inject(StudentService);
+
   readonly formatarData = formatarDataBr;
 
   prova = signal<ProvaDetalheDTO | null>(null);
@@ -37,12 +41,6 @@ export class VisualizarProvaComponent implements OnInit {
   rankingLoading = signal(false);
 
   private currentStudentName?: string;
-
-  constructor(
-    private route: ActivatedRoute,
-    private provaService: ProvaService,
-    private studentService: StudentService,
-  ) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');

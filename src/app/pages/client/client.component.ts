@@ -1,12 +1,14 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import {MatToolbarModule} from '@angular/material/toolbar';
+import { SidebarComponent } from '../../shared/sidebar/sidebar.component';
+import { NavbarComponent } from '../../shared/navbar/navbar.component';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
     selector: 'app-client',
     templateUrl: './client.component.html',
     styleUrls: ['./client.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [SidebarComponent, NavbarComponent, RouterOutlet]
 })
 export class ClientComponent {
 

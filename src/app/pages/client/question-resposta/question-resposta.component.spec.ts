@@ -12,8 +12,7 @@ describe('Correção do quiz', () => {
       answer: { answer: 'D', answerCorrect: 'A', result: false }
     };
     TestBed.configureTestingModule({
-      declarations: [QuestionRespostaComponent],
-      imports: [MatIconModule, MatCardModule, RouterLink],
+      imports: [MatIconModule, MatCardModule, RouterLink, QuestionRespostaComponent],
       providers: [provideRouter([]), { provide: QuestionService, useValue: { lastResult } }]
     });
     const fixture = TestBed.createComponent(QuestionRespostaComponent);
