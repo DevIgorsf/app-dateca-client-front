@@ -1,5 +1,7 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { NgModule, inject } from '@angular/core';
+import { UserService } from '../../service/auth/user.service';
+import { map, take } from 'rxjs';
+import { Router, RouterModule, Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { ClientComponent } from './client.component';
 import { QuestionComponent } from './question/question.component';
@@ -12,6 +14,12 @@ import { NovaProvaComponent } from './nova-prova/nova-prova.component';
 import { MinhasProvasComponent } from './minhas-provas/minhas-provas.component';
 import { VisualizarProvaComponent } from './visualizar-prova/visualizar-prova.component';
 
+
+function podeImportar() {
+  const router = inject(Router);
+  return inject(UserService).retornaUsuario().pipe(take(1), map(user =>
+    user?.role === 'ADMIN' || user?.role === 'PROFESSOR' || router.parseUrl('/client/dashboard')));
+}
 
 const routes: Routes = [
   {
@@ -103,12 +111,14 @@ const routes: Routes = [
       },
       {
         path: 'importacao',
+        canActivate: [podeImportar],
         canDeactivate: [(editor: {leave: () => Promise<boolean>}) => editor.leave()],
         loadComponent: () =>
           import('./importacao/estacao/estacao.component').then((m) => m.EstacaoComponent),
       },
       {
         path: 'importacao/:jobId/revisao',
+        canActivate: [podeImportar],
         loadComponent: () =>
           import('./importacao/revisao/importacao-revisao.component').then((m) => m.ImportacaoRevisaoComponent),
       },
