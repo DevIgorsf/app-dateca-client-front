@@ -1,7 +1,7 @@
 <main class="caderno">
   <h1>Caderno de erros</h1>
   <p class="caderno__intro">
-    Toda questão que você erra em provas, simulados e no quiz entra aqui e volta para revisão em intervalos
+    Os erros são agrupados pela classificação atual. Toda questão que você erra em provas, simulados e no quiz entra aqui e volta para revisão em intervalos
     cada vez maiores: amanhã, em 3, 7 e 15 dias. Errou de novo, volta para o começo. Depois de
     {{ acertosParaSair }} acertos seguidos, ela sai do caderno.
   </p>
@@ -30,8 +30,14 @@
       </div>
     </section>
 
-    @for (t of c.topicos; track t.topico) {
-      <details class="topico" [open]="c.topicos.length <= 3">
+      <label class="filtro-topico">Filtrar tópicos da lista
+        <select class="form-select" [value]="filtroTopico()" (change)="filtroTopico.set($any($event.target).value)">
+          <option value="">Todos os tópicos</option>
+          @for (opcao of c.topicos; track opcao.topico) { <option [value]="opcao.topico">{{ opcao.topico }}</option> }
+        </select>
+      </label>
+    @for (t of filtrados(); track t.topico) {
+      <details class="topico" [open]="filtrados().length <= 3">
         <summary>
           <span class="topico__nome">{{ t.topico }}</span>
           <span class="topico__contagem">

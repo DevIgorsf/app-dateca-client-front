@@ -9,8 +9,9 @@ export class DesempenhoService {
   private readonly http = inject(HttpClient);
 
   /** Evolução do aluno logado; o backend identifica o aluno pelo token. */
-  evolucao(semanas: number): Observable<Evolucao> {
-    const params = new HttpParams().set('semanas', semanas);
+  evolucao(semanas: number, atual = false): Observable<Evolucao> {
+    let params = new HttpParams().set('semanas', semanas);
+    if (atual) params = params.set('atual', true);
     return this.http.get<Evolucao>(`${environment.ApiUrl}/desempenho/evolucao`, { params });
   }
 }

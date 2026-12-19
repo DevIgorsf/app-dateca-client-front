@@ -64,3 +64,6 @@ h1 { margin: 0 0 8px; font-size: 1.5rem; }
 
 .item__enunciado { margin: 0 0 4px; overflow-wrap: anywhere; }
 .item__detalhe { margin: 0; color: #555; font-size: .8rem; }
+
+.filtro-topico { display:block; margin:1rem 0; font-size:.92rem }
+.filtro-topico select { display:block; width:min(100%,360px); border:1px solid #8999b577; padding:.55rem; border-radius:7px; margin-top:.3rem }

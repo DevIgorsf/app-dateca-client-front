@@ -12,7 +12,20 @@
         }
       </select>
     </label>
+    <label class="evolucao__periodo">
+      <span>Classificação</span>
+      <select class="form-select" [value]="atual() ? 'atual' : 'historico'" [disabled]="carregando()"
+              (change)="atual.set($any($event.target).value === 'atual'); carregar()">
+        <option value="historico">Na data da resposta</option>
+        <option value="atual">Taxonomia atual</option>
+      </select>
+    </label>
   </div>
+  <p class="fontes">
+    @if (atual()) { As mesmas respostas estão agrupadas pelos nomes atuais. O histórico foi preservado. }
+    @else { Cada resposta mantém a classificação registrada na época. }
+    Provas, quiz e simulados entram no cálculo. Revisões do caderno ficam de fora. Resultados com gabarito adiado só aparecem após a liberação.
+  </p>
 
   @if (carregando()) {
     <p class="evolucao__status" role="status">Carregando sua evolução…</p>
@@ -73,6 +86,12 @@
         <p class="painel__ajuda">
           A linha tracejada cinza marca {{ referencia }}%. Trechos tracejados azuis atravessam semanas sem respostas.
         </p>
+      <label class="filtro-topico">Filtrar tópicos da lista
+        <select class="form-select" [value]="filtroTopico()" (change)="filtroTopico.set($any($event.target).value)">
+          <option value="">Todos os tópicos</option>
+          @for (opcao of dados.topicos; track opcao.topico) { <option [value]="opcao.topico">{{ opcao.topico }}</option> }
+        </select>
+      </label>
         <div class="topicos">
           @for (topico of topicosVisiveis(); track topico.topico) {
             <article class="topico">

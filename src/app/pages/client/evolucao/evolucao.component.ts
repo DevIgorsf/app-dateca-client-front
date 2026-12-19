@@ -39,16 +39,22 @@ export class EvolucaoComponent {
   readonly periodos = [4, 8, 12, 26];
   readonly referencia = TAXA_REFERENCIA;
   readonly semanas = signal(12);
+  readonly atual = signal(false);
+  readonly filtroTopico = signal('');
+  readonly filtrados = computed(() => {
+    const lista = this.evolucao()?.topicos ?? [];
+    return this.filtroTopico() ? lista.filter(t => t.topico === this.filtroTopico()) : lista;
+  });
   readonly evolucao = signal<Evolucao | null>(null);
   readonly carregando = signal(true);
   readonly erro = signal(false);
   readonly mostrarTodos = signal(false);
 
   readonly topicosVisiveis = computed(() => {
-    const topicos = this.evolucao()?.topicos ?? [];
+    const topicos = this.filtrados();
     return this.mostrarTodos() ? topicos : topicos.slice(0, TOPICOS_INICIAIS);
   });
-  readonly ocultos = computed(() => (this.evolucao()?.topicos.length ?? 0) - this.topicosVisiveis().length);
+  readonly ocultos = computed(() => this.filtrados().length - this.topicosVisiveis().length);
   /** Recalculado só quando os dados mudam, não a cada detecção de mudanças. */
   readonly graficos = computed(() =>
     new Map((this.evolucao()?.topicos ?? []).map(t => [t.topico, graficoDoTopico(t)] as const)));
@@ -77,9 +83,10 @@ export class EvolucaoComponent {
   }
 
   carregar(): void {
+    this.filtroTopico.set('');
     this.carregando.set(true);
     this.erro.set(false);
-    this.service.evolucao(this.semanas()).subscribe({
+    this.service.evolucao(this.semanas(), this.atual()).subscribe({
       next: evolucao => {
         this.evolucao.set(evolucao);
         this.carregando.set(false);
