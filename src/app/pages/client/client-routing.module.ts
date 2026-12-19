@@ -1,7 +1,8 @@
 import { NgModule, inject } from '@angular/core';
 import { UserService } from '../../service/auth/user.service';
 import { map, take } from 'rxjs';
-import { Router, RouterModule, Routes } from '@angular/router';
+import { environment } from 'src/environments/environment';
+import { ActivatedRouteSnapshot, Router, RouterModule, Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { ClientComponent } from './client.component';
 import { QuestionComponent } from './question/question.component';
@@ -15,10 +16,15 @@ import { MinhasProvasComponent } from './minhas-provas/minhas-provas.component';
 import { VisualizarProvaComponent } from './visualizar-prova/visualizar-prova.component';
 
 
-function podeImportar() {
+function abrirPainel(route: ActivatedRouteSnapshot) {
   const router = inject(Router);
-  return inject(UserService).retornaUsuario().pipe(take(1), map(user =>
-    user?.role === 'ADMIN' || user?.role === 'PROFESSOR' || router.parseUrl('/client/dashboard')));
+  return inject(UserService).retornaUsuario().pipe(take(1), map(user => {
+      if (user?.role !== 'ADMIN' && user?.role !== 'PROFESSOR') return router.parseUrl('/client/dashboard');
+      const id = route.paramMap.get('jobId');
+      const caminho = id ? '/admin/importacao/' + encodeURIComponent(id) + '/revisao' : '/admin/importacao';
+      window.location.replace(environment.painelUrl + caminho);
+      return false;
+    }));
 }
 
 const routes: Routes = [
@@ -111,16 +117,13 @@ const routes: Routes = [
       },
       {
         path: 'importacao',
-        canActivate: [podeImportar],
-        canDeactivate: [(editor: {leave: () => Promise<boolean>}) => editor.leave()],
-        loadComponent: () =>
-          import('./importacao/estacao/estacao.component').then((m) => m.EstacaoComponent),
+        canActivate: [abrirPainel],
+        children: [],
       },
       {
         path: 'importacao/:jobId/revisao',
-        canActivate: [podeImportar],
-        loadComponent: () =>
-          import('./importacao/revisao/importacao-revisao.component').then((m) => m.ImportacaoRevisaoComponent),
+        canActivate: [abrirPainel],
+        children: [],
       },
     ]
   },
