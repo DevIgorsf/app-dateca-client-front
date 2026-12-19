@@ -56,6 +56,7 @@
 
       @for (q of p.questoes; track q.id; let i = $index) {
         <app-questao-alternativas
+          [grupoAnterior]="i ? p.questoes[i - 1].sharedText?.groupId ?? null : null"
           [questao]="q" [numero]="i + 1" [escolha]="escolhas()[q.id]"
           [desabilitada]="enviando() || !!resultado()"
           [correcao]="resultado()?.gabarito?.[i] ?? null"

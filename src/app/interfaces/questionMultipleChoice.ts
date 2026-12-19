@@ -6,7 +6,7 @@ export interface QuestionMultipleChoice {
   alternativeC: string | null;
   alternativeD: string | null;
   alternativeE: string | null;
-  images: { imagem: string; contentType?: string }[];
+  images: { imagem: string; contentType?: string; alternativeLabel?: string | null }[];
   provaTitulo?: string | null;
   numeroQuestao?: number | null;
 }
@@ -19,6 +19,8 @@ export interface QuizAnswer {
 
 export function alternatives(question: QuestionMultipleChoice) {
   return (['A', 'B', 'C', 'D', 'E'] as const)
-    .map(letter => ({ letter, text: question[`alternative${letter}`] }))
+    .map(letter => ({ letter, text: question[`alternative${letter}`],
+      images: (question.images ?? []).filter(i => i.alternativeLabel === letter)
+        .map(i => `data:${i.contentType || 'image/jpeg'};base64,${i.imagem}`) }))
     .filter(option => option.text?.trim());
 }

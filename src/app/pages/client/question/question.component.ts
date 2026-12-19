@@ -39,7 +39,7 @@ export class QuestionComponent implements OnInit {
     this.service.getQuestaoAleatoria().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: question => {
         this.options = alternatives(question);
-        this.images = (question.images ?? []).map(i =>
+        this.images = (question.images ?? []).filter(i => !i.alternativeLabel).map(i =>
           `data:${i.contentType || 'image/jpeg'};base64,${i.imagem}`);
         this.question.set(question);
       },

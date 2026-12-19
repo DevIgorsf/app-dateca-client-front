@@ -43,6 +43,7 @@ export interface ProvaForm {
 
 /** Itens de GET /prova/minhas e GET /prova/publicas */
 export interface ProvaResumoDTO {
+  historica?: boolean;
   id: string;
   titulo: string;
   disciplina: string;
@@ -92,9 +93,11 @@ export function novaQuestaoVazia(): ProvaQuestaoForm {
 }
 
 export interface ProvaQuestaoAluno extends Record<`alternative${ProvaAlternative}`, string | null> {
+  sharedText?: { groupId: string; text: string } | null;
   id: string;
   statement: string;
   imagens: string[];
+  imagensAlternativas?: Partial<Record<ProvaAlternative, string[]>>;
 }
 
 export interface RespostaProva {

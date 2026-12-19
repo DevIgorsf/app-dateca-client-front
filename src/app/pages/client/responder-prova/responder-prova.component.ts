@@ -49,7 +49,7 @@ export class ResponderProvaComponent {
     inject(DestroyRef).onDestroy(() => this.cancelarRascunhoPendente());
     this.service.paraAluno(this.id).subscribe({
       next: prova => this.abrir(prova),
-      error: err => this.tratarIndisponivel(err.status),
+      error: err => this.tratarIndisponivel(err.status, err.error?.message),
     });
   }
 
@@ -63,7 +63,7 @@ export class ResponderProvaComponent {
       },
       error: err => {
         this.iniciando.set(false);
-        this.tratarIndisponivel(err.status);
+        this.tratarIndisponivel(err.status, err.error?.message);
       },
     });
   }
@@ -156,9 +156,9 @@ export class ResponderProvaComponent {
   }
 
   /** A prova não abre ou não aceita mais envio: talvez o aluno já tenha respondido (ou o tempo acabou). */
-  private tratarIndisponivel(status: number): void {
+  private tratarIndisponivel(status: number, mensagem?: string): void {
     if (status === 409) {
-      this.buscarResultado('Prova encerrada, ainda indisponível ou já respondida.');
+      this.buscarResultado(mensagem || 'Prova encerrada, ainda indisponível ou já respondida.');
     } else {
       this.erro.set('Não foi possível abrir esta prova.');
     }

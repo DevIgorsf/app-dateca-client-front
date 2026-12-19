@@ -66,7 +66,11 @@
           <label [attr.for]="'choice-' + option.letter + '-input'" class="choice" [class.choice--selected]="choice.value === option.letter">
             <mat-radio-button [id]="'choice-' + option.letter" [value]="option.letter" [aria-label]="option.letter + ' ' + option.text"></mat-radio-button>
             <span class="choice__letter">{{ option.letter }}</span>
-            <span class="choice__text">{{ option.text }}</span>
+            <span class="choice__text">{{ option.text }}
+              @for (image of option.images; track $index) {
+                <img class="choice__image" [src]="image" [alt]="'Figura da alternativa ' + option.letter" />
+              }
+            </span>
           </label>
         }
       </mat-radio-group>

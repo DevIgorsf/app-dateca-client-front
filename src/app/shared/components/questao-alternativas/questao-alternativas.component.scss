@@ -28,6 +28,9 @@ img { display: block; max-width: 100%; margin-bottom: 12px; }
   border-radius: 8px;
   cursor: pointer;
 
+  span { min-width: 0; }
+  img { margin: 8px 0 0; }
+
   &:has(input:checked) { background: #e5efff; color: #123566; }
 }
 
@@ -36,3 +39,11 @@ img { display: block; max-width: 100%; margin-bottom: 12px; }
 .questao__correcao { margin: 12px 0 0; }
 
 fieldset:disabled .alternativa { cursor: default; }
+
+.texto-base {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 4px solid var(--app-brand, #246fc1);
+  background: var(--app-surface, transparent);
+  p { margin: .5rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+}

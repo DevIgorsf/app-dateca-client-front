@@ -29,7 +29,11 @@
           @let wrong = !correct && answer.answer === option.letter;
           <div class="choice choice--disabled" [class.choice--correct]="correct" [class.choice--wrong]="wrong">
             <span class="choice__letter">{{ option.letter }}</span>
-            <span class="choice__text">{{ option.text }}</span>
+            <span class="choice__text">{{ option.text }}
+              @for (image of option.images; track $index) {
+                <img class="choice__image" [src]="image" [alt]="'Figura da alternativa ' + option.letter" />
+              }
+            </span>
             @if (correct) {
               <mat-icon class="choice__icon--correct" fontIcon="check_circle"></mat-icon>
             } @else if (wrong) {

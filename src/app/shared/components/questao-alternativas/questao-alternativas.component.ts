@@ -18,6 +18,12 @@ const LETRAS: ProvaAlternative[] = ['A', 'B', 'C', 'D', 'E'];
 })
 export class QuestaoAlternativasComponent {
   readonly questao = input.required<ProvaQuestaoAluno>();
+  readonly grupoAnterior = input<string | null>(null);
+  readonly pergunta = computed(() => {
+    const { statement, sharedText } = this.questao();
+    const prefixo = sharedText ? sharedText.text + '\n\n' : '';
+    return prefixo && statement.startsWith(prefixo) ? statement.slice(prefixo.length) : statement;
+  });
   readonly numero = input.required<number>();
   readonly escolha = input<ProvaAlternative | null | undefined>(null);
   readonly desabilitada = input(false);

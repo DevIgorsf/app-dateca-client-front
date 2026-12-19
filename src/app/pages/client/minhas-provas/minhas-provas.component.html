@@ -40,6 +40,7 @@
           <div class="provas-table__row">
             <span class="provas-table__titulo">
               {{ prova.titulo }}
+              @if (prova.historica) { <small class="provas-table__regras">Versão anterior</small> }
               @if (prova.duracaoMinutos || prova.gabaritoAoFinal) {
                 <small class="provas-table__regras">
                   @if (prova.duracaoMinutos) { {{ prova.duracaoMinutos }} min }
@@ -66,9 +67,9 @@
             </span>
             <span class="provas-table__acoes">
               @if (publicas) {
-                @if (prova.rankingDisponivel) {
+                @if (prova.rankingDisponivel || prova.historica) {
                   <a [routerLink]="['/client/provas/responder', prova.id]">
-                    {{ prova.status === 'Ativo' ? 'Participar' : 'Ranking' }}
+                    {{ prova.historica ? 'Ver tentativa' : prova.status === 'Ativo' ? 'Participar' : 'Ranking' }}
                   </a>
                 }
               } @else {
