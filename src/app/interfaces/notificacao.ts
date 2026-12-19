@@ -1,6 +1,7 @@
 export type TipoNotificacao =
   | 'PROVA_PUBLICADA'
   | 'PROVA_AGENDADA'
+  | 'PROVA_PRAZO'
   | 'PROVA_INICIADA'
   | 'AMIGO_SUPEROU_PROVA'
   | 'AMIGO_SUPEROU_SEMANA';

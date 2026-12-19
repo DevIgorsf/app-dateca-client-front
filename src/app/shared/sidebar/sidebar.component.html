@@ -42,6 +42,14 @@
       }
     </a>
 
+    @if ((usuario$ | async)?.role === 'STUDENT') {
+      <a class="sidebar__link" routerLink="/client/turmas" routerLinkActive="sidebar__link--active"
+         aria-label="Minhas turmas" [matTooltip]="collapsed ? 'Minhas turmas' : ''" matTooltipPosition="right">
+        <mat-icon aria-hidden="true" fontIcon="groups"></mat-icon>
+        @if (!collapsed) { <span>Minhas turmas</span> }
+      </a>
+    }
+
     <a
       class="sidebar__link"
       routerLink="/client/provas"

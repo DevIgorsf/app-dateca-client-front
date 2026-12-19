@@ -1,0 +1,40 @@
+<h1>Minhas turmas</h1>
+<form (ngSubmit)="entrar()">
+  <label>Código do convite
+    <input name="codigo" [(ngModel)]="codigo" placeholder="Cole o código enviado pelo professor" required [disabled]="ocupado()">
+  </label>
+  <button [disabled]="ocupado() || !codigo.trim()">Entrar na turma</button>
+</form>
+@if (erro()) { <p role="alert">{{ erro() }}</p> }
+<p role="status">{{ ocupado() ? 'Atualizando turmas…' : aviso() }}</p>
+@if (painel(); as dados) {
+  @for (t of dados.turmas; track t.id) {
+    <article>
+      <div><h3>{{ t.nome }} {{ t.ativa ? '' : '· Arquivada' }}</h3>{{ t.disciplina }} · {{ t.periodo }}</div>
+      <button class="secundario" [disabled]="ocupado()" (click)="saida = t; confirmar.showModal()">Sair da turma</button>
+    </article>
+  } @empty { <p>Você ainda não participa de nenhuma turma. Peça um convite ao professor.</p> }
+  <h2>Provas recebidas</h2>
+  @for (p of dados.provas; track p.provaId) {
+    <article>
+      <div>
+        <span>{{ p.turma }} · {{ situacoes[p.situacao] }}</span>
+        <h3>{{ p.titulo }}</h3>
+        @if (p.abertura) { A partir de {{ p.abertura | date:'dd/MM/yyyy' }} · }
+        @if (p.encerramento) { Até {{ p.encerramento | date:'dd/MM/yyyy' }} } @else { Sem prazo } · {{ p.minutos ? p.minutos + ' min' : 'Sem cronômetro' }}
+        <div>Uma tentativa · Gabarito {{ p.gabaritoAoFinal ? 'após o encerramento' : 'após a entrega' }}</div>
+      </div>
+      @if (p.situacao === 'ENTREGUE' || p.situacao === 'AUTOMATICO') {
+        <a [routerLink]="['/client/provas/responder', p.provaId]">Ver resultado</a>
+      } @else if (p.status === 'Ativo' && (p.situacao === 'CONVOCADO' || p.situacao === 'INICIADO')) {
+        <a [routerLink]="['/client/provas/responder', p.provaId]">{{ p.situacao === 'INICIADO' ? 'Continuar' : 'Responder' }}</a>
+      }
+    </article>
+  } @empty { <p>Quando o professor enviar uma prova para você, ela aparecerá aqui.</p> }
+} @else if (!ocupado()) { <button (click)="atualizar()">Tentar novamente</button> }
+<dialog #confirmar aria-labelledby="sair">
+  <h2 id="sair">Sair de {{ saida?.nome }}?</h2>
+  <p>Você deixará de receber novas provas desta turma. As provas já recebidas continuam disponíveis com os mesmos prazos.</p>
+  <button class="secundario" (click)="confirmar.close()">Cancelar</button>
+  <button (click)="confirmar.close(); sair()">Sair da turma</button>
+</dialog>

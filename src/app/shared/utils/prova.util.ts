@@ -12,7 +12,8 @@ export function provaStatusClass(status: ProvaStatus): string {
 export function provaVisibilidadeLabel(visibilidade: ProvaVisibilidade): string {
   switch (visibilidade) {
     case 'AMIGOS': return 'Somente amigos';
-    case 'GRUPO': return 'Grupo específico';
+    case 'TURMA': return 'Turma';
+      case 'GRUPO': return 'Grupo específico';
     default: return 'Todos os usuários';
   }
 }

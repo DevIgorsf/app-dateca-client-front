@@ -1,7 +1,7 @@
 import { PointsEnum } from './pointsEnum';
 
 export type ProvaStatus = 'Rascunho' | 'Agendado' | 'Ativo' | 'Encerrado';
-export type ProvaVisibilidade = 'TODOS' | 'AMIGOS' | 'GRUPO';
+export type ProvaVisibilidade = 'TODOS' | 'AMIGOS' | 'GRUPO' | 'TURMA';
 export type ProvaAlternative = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface ProvaQuestaoForm {
