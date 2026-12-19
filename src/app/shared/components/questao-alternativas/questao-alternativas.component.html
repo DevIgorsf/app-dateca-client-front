@@ -27,7 +27,8 @@
   @if (correcao(); as c) {
     <p class="questao__correcao">
       <strong>
-        @if (c.correta) { Acertou! }
+        @if (c.correta && !c.correctAnswer) { Questão anulada. Ponto concedido. }
+        @else if (c.correta) { Acertou! }
         @else if (!escolha()) { Em branco. Resposta correta: {{ c.correctAnswer }} }
         @else { Resposta correta: {{ c.correctAnswer }} }
       </strong>

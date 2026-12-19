@@ -48,6 +48,11 @@
         <mat-icon aria-hidden="true" fontIcon="groups"></mat-icon>
         @if (!collapsed) { <span>Minhas turmas</span> }
       </a>
+      <a class="sidebar__link" routerLink="/client/revisoes" routerLinkActive="sidebar__link--active"
+         aria-label="Correções" [matTooltip]="collapsed ? 'Correções' : ''" matTooltipPosition="right">
+        <mat-icon aria-hidden="true" fontIcon="fact_check"></mat-icon>
+        @if (!collapsed) { <span>Correções</span> }
+      </a>
     }
 
     <a

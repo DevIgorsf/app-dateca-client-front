@@ -21,7 +21,7 @@ import { environment } from 'src/environments/environment';
       <label>Descreva o erro
         <textarea rows="5" maxlength="1200" [(ngModel)]="descricao"></textarea>
       </label>
-      <p>Um novo envio substitui seu relato anterior sobre esta questão.</p>
+      <p>Um novo envio atualiza o relato. As decisões já publicadas ficam em Correções.</p>
       @if (erro()) { <p role="alert">Não foi possível enviar. Tente novamente.</p> }
       <button type="button" [disabled]="enviando()" (click)="modal.close()">Cancelar</button>
       <button type="button" [disabled]="enviando() || !descricao.trim()" (click)="enviar(modal)">Enviar relato</button>

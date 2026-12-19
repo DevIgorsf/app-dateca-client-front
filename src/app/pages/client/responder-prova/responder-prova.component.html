@@ -88,8 +88,8 @@
       <ol class="gabarito">
         @for (item of r.gabarito; track item.provaQuestaoId) {
           <li>
-            {{ item.correta ? 'Acertou' : 'Errou' }} ·
-            sua resposta: {{ item.respostaEscolhida ?? 'em branco' }} · correta: {{ item.correctAnswer }}
+            {{ !item.correctAnswer && item.correta ? 'Anulada · ponto concedido' : item.correta ? 'Acertou' : 'Errou' }} ·
+            sua resposta: {{ item.respostaEscolhida ?? 'em branco' }} @if (item.correctAnswer) { · correta: {{ item.correctAnswer }} }
             @if (item.comment) { <br><small style="white-space: pre-wrap">{{ item.comment }}</small> }
             <app-relato [questao]="item.provaQuestaoId" />
           </li>

@@ -15,6 +15,7 @@ export const INTERVALO_POLLING_MS = 60_000;
 const ICONES: Record<Notificacao['tipo'], string> = {
   PROVA_PUBLICADA: 'assignment',
   PROVA_PRAZO: 'schedule',
+  REVISAO_PUBLICADA: 'fact_check',
   PROVA_AGENDADA: 'event',
   PROVA_INICIADA: 'play_circle',
   AMIGO_SUPEROU_PROVA: 'emoji_events',

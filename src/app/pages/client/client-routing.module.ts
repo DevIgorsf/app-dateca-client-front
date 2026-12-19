@@ -33,6 +33,11 @@ const routes: Routes = [
     component: ClientComponent,
     children: [
       {
+        path: 'revisoes',
+        title: 'DATECA | Correções',
+        loadComponent: () => import('./revisoes/revisoes.component').then(m => m.RevisoesComponent),
+      },
+      {
         path: 'turmas',
         title: 'DATECA | Turmas',
         loadComponent: () => import('./turmas/turmas.component').then(m => m.TurmasComponent),
