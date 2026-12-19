@@ -61,6 +61,7 @@
           [desabilitada]="enviando() || !!resultado()"
           [correcao]="resultado()?.gabarito?.[i] ?? null"
           (marcar)="marcar(q.id, $event)" />
+        @if (resultado()?.gabaritoDisponivel) { <app-relato [questao]="q.id" /> }
       }
 
       @if (!resultado()) {
@@ -89,7 +90,8 @@
           <li>
             {{ item.correta ? 'Acertou' : 'Errou' }} ·
             sua resposta: {{ item.respostaEscolhida ?? 'em branco' }} · correta: {{ item.correctAnswer }}
-            @if (item.comment) { <br><small>{{ item.comment }}</small> }
+            @if (item.comment) { <br><small style="white-space: pre-wrap">{{ item.comment }}</small> }
+            <app-relato [questao]="item.provaQuestaoId" />
           </li>
         }
       </ol>

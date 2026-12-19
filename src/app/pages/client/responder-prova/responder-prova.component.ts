@@ -1,3 +1,4 @@
+import { RelatoComponent } from 'src/app/shared/components/relato.component';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -11,7 +12,7 @@ const ESPERA_RASCUNHO_MS = 1500;
 
 @Component({
   selector: 'app-responder-prova',
-  imports: [RouterLink, MatButtonModule, QuestaoAlternativasComponent],
+  imports: [RelatoComponent, RouterLink, MatButtonModule, QuestaoAlternativasComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './responder-prova.component.html',
   styleUrl: './responder-prova.component.scss',

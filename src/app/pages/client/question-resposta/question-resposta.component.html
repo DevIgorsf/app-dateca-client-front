@@ -23,6 +23,8 @@
         </div>
       }
       <p class="qpage__statement">{{ result.question.statement }}</p>
+      @if (answer.comment) { <p style="white-space: pre-wrap">{{ answer.comment }}</p> }
+      <app-relato [questao]="result.question.id" />
       <div class="qpage__choices">
         @for (option of options; track option.letter) {
           @let correct = answer.answerCorrect === option.letter;

@@ -12,6 +12,7 @@ export interface QuestionMultipleChoice {
 }
 
 export interface QuizAnswer {
+  comment?: string | null;
   answerCorrect: string;
   answer: string;
   result: boolean;

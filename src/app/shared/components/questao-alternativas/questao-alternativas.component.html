@@ -31,7 +31,7 @@
         @else if (!escolha()) { Em branco. Resposta correta: {{ c.correctAnswer }} }
         @else { Resposta correta: {{ c.correctAnswer }} }
       </strong>
-      @if (c.comment) { {{ c.comment }} }
+      @if (c.comment) { <span style="white-space: pre-wrap">{{ c.comment }}</span> }
     </p>
   }
 </fieldset>

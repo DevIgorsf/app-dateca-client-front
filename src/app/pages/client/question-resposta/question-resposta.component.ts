@@ -1,3 +1,4 @@
+import { RelatoComponent } from 'src/app/shared/components/relato.component';
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { alternatives } from 'src/app/interfaces/questionMultipleChoice';
 import { QuestionService } from 'src/app/service/question/question.service';
@@ -10,7 +11,7 @@ import { MatCard } from '@angular/material/card';
     templateUrl: './question-resposta.component.html',
     styleUrls: ['./question-resposta.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, MatIcon, MatCard]
+    imports: [RelatoComponent, RouterLink, MatIcon, MatCard]
 })
 export class QuestionRespostaComponent {
 
