@@ -1,11 +1,13 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { monitoramento, telemetria } from './app/service/telemetria';
+import { provideHttpClient, withInterceptors, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { AppComponent } from './app/app.component';
 import { AppRoutingModule } from './app/app-routing.module';
 import { AuthModule } from './app/service/auth/auth.module';
 
 import { environment } from './environments/environment';
+import { falhaInicial } from './app/service/telemetria';
 import { enableProdMode, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 
 if (environment.production) {
@@ -17,7 +19,7 @@ bootstrapApplication(AppComponent, {
     provideZoneChangeDetection(),
     provideAnimations(),
     importProvidersFrom(AppRoutingModule, AuthModule),
-    provideHttpClient(withXhr(), withInterceptorsFromDi()),
+    ...monitoramento, provideHttpClient(withXhr(), withInterceptors([telemetria]), withInterceptorsFromDi()),
   ],
 })
-  .catch(err => console.error(err));
+  .catch(err => { falhaInicial(); console.error(err); });
