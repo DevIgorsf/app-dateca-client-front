@@ -293,4 +293,16 @@ describe('Tentativa com falha de rede e retomada', () => {
     fixture.destroy();
     http.verify();
   }));
+
+  it('não conta nem envia se a prova chega depois de sair da tela', fakeAsync(() => {
+    entrar();
+    const carga = http.expectOne(api + '/questoes/aluno');
+    fixture.destroy();
+    carga.flush({
+      id: 'p1', titulo: 'Redes', questoes: [questao('q1')], totalQuestoes: 1, duracaoMinutos: 1,
+      tentativa: tentativa({ q1: 'A' }, 30),
+    });
+    tick(120_000);
+    http.verify();
+  }));
 });

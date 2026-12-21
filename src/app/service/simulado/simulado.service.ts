@@ -1,9 +1,10 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { ProvaAlternative } from 'src/app/interfaces/prova';
 import { OpcoesSimulado, Simulado, SimuladoForm, SimuladoResumo } from 'src/app/interfaces/simulado';
+import { SEM_AVISO_DE_REDE } from '../auth/auth.interceptor';
 import { paraRespostas } from '../prova/prova.service';
 
 const API = `${environment.ApiUrl}/simulado`;
@@ -30,8 +31,9 @@ export class SimuladoService {
     return this.http.get<Simulado>(`${API}/${id}`);
   }
 
-  salvarRascunho(id: string, escolhas: Record<string, ProvaAlternative>): Observable<{ rascunhoSalvoEm: string }> {
-    return this.http.put<{ rascunhoSalvoEm: string }>(`${API}/${id}/respostas`, { respostas: paraRespostas(escolhas) });
+  salvarRascunho(id: string, escolhas: Record<string, ProvaAlternative>, semAviso = false): Observable<{ rascunhoSalvoEm: string }> {
+    return this.http.put<{ rascunhoSalvoEm: string }>(`${API}/${id}/respostas`, { respostas: paraRespostas(escolhas) },
+      { context: new HttpContext().set(SEM_AVISO_DE_REDE, semAviso) });
   }
 
   finalizar(id: string, escolhas: Record<string, ProvaAlternative>): Observable<Simulado> {

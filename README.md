@@ -13,7 +13,7 @@ Turmas e a prova (abertura, retomada, rascunho e envio) já seguem essa organiza
 | infrastructure | Clientes HTTP | Fachadas e componentes |
 | domain | Tipos e regras puras | Angular, RxJS e as outras pastas |
 
-As regras ficam em `eslint.config.js`, e o CI executa `npm run lint`. O simulado, em `pages/client/simulados`, ainda não foi separado e repete parte da lógica da prova.
+As regras ficam em `eslint.config.js`, e o CI executa `npm run lint`. O simulado, em `pages/client/simulados`, ainda não foi separado, mas usa o mesmo rascunho automático e o mesmo cronômetro da prova.
 
 ## Ambiente local
 

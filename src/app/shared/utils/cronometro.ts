@@ -34,6 +34,8 @@ export class Cronometro {
 
   iniciar(prazo: string | null, agoraServidor: string): void {
     this.parar();
+    // Prazo que chega depois de sair da tela não pode contar nem disparar o envio.
+    if (this.destruido) return;
     if (!prazo) {
       this.restanteMs.set(null);
       return;
