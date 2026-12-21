@@ -1,5 +1,6 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { ProvaAluno, ProvaAlternative, ProvaRankingDTO, ResultadoProva, TentativaProva } from 'src/app/interfaces/prova';
+import { aoOcultarPagina } from 'src/app/shared/utils/ao-ocultar-pagina';
 import { Cronometro } from 'src/app/shared/utils/cronometro';
 import { Escolhas, escolhasSalvas } from '../domain/tentativa';
 import { TentativaCliente } from '../infrastructure/tentativa.cliente';
@@ -43,7 +44,9 @@ export class TentativaFachada {
   );
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.rascunho.sair());
+    const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(() => this.rascunho.sair());
+    aoOcultarPagina(destroyRef, () => this.rascunho.salvarAgora());
   }
 
   abrir(id: string): void {

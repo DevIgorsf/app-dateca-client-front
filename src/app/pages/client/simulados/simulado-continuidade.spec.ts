@@ -191,4 +191,18 @@ describe('Simulado com falha de rede e retomada', () => {
     expect(tela.erro()).toBe('Simulado não encontrado.');
     http.verify();
   });
+
+  it('salva na hora quando a página vai para segundo plano', fakeAsync(() => {
+    abrir();
+    tela.marcar('q1', 'A');
+    const visivel = spyOnProperty(document, 'visibilityState').and.returnValue('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
+    http.expectNone(api + 's1/respostas');
+    visivel.and.returnValue('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    const pedido = salvas();
+    expect(pedido.request.keepalive).toBeTrue();
+    pedido.flush(salvo());
+    encerrar();
+  }));
 });

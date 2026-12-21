@@ -15,6 +15,8 @@ Turmas e a prova (abertura, retomada, rascunho e envio) já seguem essa organiza
 
 As regras ficam em `eslint.config.js`, e o CI executa `npm run lint`. O simulado, em `pages/client/simulados`, ainda não foi separado, mas usa o mesmo rascunho automático e o mesmo cronômetro da prova.
 
+O rascunho também é salvo quando a página é fechada ou fica em segundo plano. Para isso, os pedidos com `keepalive` saem por `fetch`; os demais usam XMLHttpRequest, que informa o progresso do envio de arquivos (`src/app/service/keepalive.backend.ts`).
+
 ## Ambiente local
 
 Use Node.js 24.16 e npm. Inicie a API conforme o README de app-dateca-backend. O ambiente de desenvolvimento usa http://localhost:8080.

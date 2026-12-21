@@ -1,7 +1,8 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { monitoramento, telemetria } from './app/service/telemetria';
-import { provideHttpClient, withInterceptors, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { HttpBackend, provideHttpClient, withInterceptors, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { provideAnimations } from '@angular/platform-browser/animations';
+import { KeepaliveBackend } from './app/service/keepalive.backend';
 import { AppComponent } from './app/app.component';
 import { AppRoutingModule } from './app/app-routing.module';
 import { AuthModule } from './app/service/auth/auth.module';
@@ -20,6 +21,7 @@ bootstrapApplication(AppComponent, {
     provideAnimations(),
     importProvidersFrom(AppRoutingModule, AuthModule),
     ...monitoramento, provideHttpClient(withXhr(), withInterceptors([telemetria]), withInterceptorsFromDi()),
+    { provide: HttpBackend, useClass: KeepaliveBackend },
   ],
 })
   .catch(err => { falhaInicial(); console.error(err); });

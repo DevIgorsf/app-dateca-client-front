@@ -305,4 +305,47 @@ describe('Tentativa com falha de rede e retomada', () => {
     tick(120_000);
     http.verify();
   }));
+
+  it('salva na hora quando a página é fechada e não repete depois', fakeAsync(() => {
+    abrir();
+    tela.marcar('q1', 'A');
+    window.dispatchEvent(new Event('pagehide'));
+    const pedido = salvas();
+    expect(pedido.request.keepalive).toBeTrue();
+    pedido.flush(tentativa({ q1: 'A' }));
+    window.dispatchEvent(new Event('pagehide'));
+    tick(120_000);
+    fixture.destroy();
+    window.dispatchEvent(new Event('pagehide'));
+    http.verify();
+  }));
+
+  it('ao fechar com um rascunho em curso, manda as respostas mais novas no lugar dele', fakeAsync(() => {
+    abrir();
+    tela.marcar('q1', 'A');
+    tick(1500);
+    const emCurso = salvas();
+    tela.marcar('q2', 'B');
+    window.dispatchEvent(new Event('pagehide'));
+    expect(emCurso.cancelled).toBeTrue();
+    const pedido = http.match(r => r.method === 'PUT').find(p => !p.cancelled)!;
+    expect(pedido.request.body.respostas.length).toBe(2);
+    pedido.flush(tentativa({ q1: 'A', q2: 'B' }));
+    tick(120_000);
+    fixture.destroy();
+    http.verify();
+  }));
+
+  it('ao fechar durante o envio final, não manda rascunho: o envio já leva tudo', fakeAsync(() => {
+    abrir({ q1: 'A' });
+    tela.marcar('q2', 'B');
+    tela.enviar();
+    window.dispatchEvent(new Event('pagehide'));
+    http.expectNone(r => r.method === 'PUT');
+    const envio = http.expectOne(api + '/responder');
+    expect(envio.request.keepalive).toBeTrue();
+    envio.flush({ ...resultado, gabaritoDisponivel: false });
+    fixture.destroy();
+    http.verify();
+  }));
 });

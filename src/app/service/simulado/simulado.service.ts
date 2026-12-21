@@ -33,11 +33,12 @@ export class SimuladoService {
 
   salvarRascunho(id: string, escolhas: Record<string, ProvaAlternative>, semAviso = false): Observable<{ rascunhoSalvoEm: string }> {
     return this.http.put<{ rascunhoSalvoEm: string }>(`${API}/${id}/respostas`, { respostas: paraRespostas(escolhas) },
-      { context: new HttpContext().set(SEM_AVISO_DE_REDE, semAviso) });
+      { keepalive: true, context: new HttpContext().set(SEM_AVISO_DE_REDE, semAviso) });
   }
 
   finalizar(id: string, escolhas: Record<string, ProvaAlternative>): Observable<Simulado> {
-    return this.http.post<Simulado>(`${API}/${id}/finalizar`, { respostas: paraRespostas(escolhas) });
+    return this.http.post<Simulado>(`${API}/${id}/finalizar`, { respostas: paraRespostas(escolhas) },
+      { keepalive: true });
   }
 
   refazer(id: string): Observable<Simulado> {

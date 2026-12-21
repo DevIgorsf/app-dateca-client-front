@@ -26,12 +26,13 @@ export class TentativaCliente {
   /** Salva no servidor o que foi marcado; é o que vale se o tempo acabar. */
   salvarRascunho(id: string, escolhas: Escolhas, semAviso = false): Observable<TentativaProva> {
     return this.http.put<TentativaProva>(`${API}/prova/${id}/tentativa/respostas`, { respostas: paraRespostas(escolhas) },
-      { context: new HttpContext().set(SEM_AVISO_DE_REDE, semAviso) });
+      { keepalive: true, context: new HttpContext().set(SEM_AVISO_DE_REDE, semAviso) });
   }
 
   /** Questões sem resposta podem ficar de fora: contam como erro. */
   responder(id: string, escolhas: Escolhas): Observable<ResultadoProva> {
-    return this.http.post<ResultadoProva>(`${API}/prova/${id}/responder`, { respostas: paraRespostas(escolhas) });
+    return this.http.post<ResultadoProva>(`${API}/prova/${id}/responder`, { respostas: paraRespostas(escolhas) },
+      { keepalive: true });
   }
 
   /** Resultado da prova já respondida pelo aluno logado. */

@@ -6,6 +6,7 @@ import { ProvaAlternative } from 'src/app/interfaces/prova';
 import { Simulado } from 'src/app/interfaces/simulado';
 import { SimuladoService } from 'src/app/service/simulado/simulado.service';
 import { QuestaoAlternativasComponent } from 'src/app/shared/components/questao-alternativas/questao-alternativas.component';
+import { aoOcultarPagina } from 'src/app/shared/utils/ao-ocultar-pagina';
 import { Cronometro } from 'src/app/shared/utils/cronometro';
 
 /** Respostas de um simulado aberto. O rascunho dele pode terminar de salvar depois que a tela já mostra outro. */
@@ -54,6 +55,7 @@ export class SimuladoComponent {
       rota.unsubscribe();
       this.deixarTentativa();
     });
+    aoOcultarPagina(this.destroyRef, () => this.tentativa?.rascunho.salvarAgora());
   }
 
   marcar(id: string, letra: ProvaAlternative): void {

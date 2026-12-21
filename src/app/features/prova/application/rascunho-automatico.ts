@@ -1,5 +1,5 @@
 import type { HttpErrorResponse } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { esperaParaRepetir, falhaPassageira } from '../domain/tentativa';
 
 /** Espera entre a última marcação e o salvamento do rascunho no servidor. */
@@ -17,6 +17,7 @@ export class RascunhoAutomatico<T> {
   private pausado = false;
   private saiu = false;
   private falhas = 0;
+  private pedido: Subscription | null = null;
   private espera: ReturnType<typeof setTimeout> | null = null;
 
   /** @param salvar monta o pedido com as escolhas do momento; `repetindo` indica que o anterior falhou por rede */
@@ -50,6 +51,17 @@ export class RascunhoAutomatico<T> {
     this.programar(0);
   }
 
+  /**
+   * A página vai fechar ou ficar em segundo plano: salva já o que falta, sem esperar.
+   * O pedido em curso é abandonado porque este leva as mesmas respostas e as mais novas.
+   */
+  salvarAgora(): void {
+    if (!this.pendente || this.pausado) return;
+    this.cancelarEspera();
+    this.pedido?.unsubscribe();
+    this.executar();
+  }
+
   private programar(ms: number): void {
     this.cancelarEspera();
     if (!this.pendente || this.salvando || this.pausado) return;
@@ -64,7 +76,7 @@ export class RascunhoAutomatico<T> {
     this.espera = null;
     this.pendente = false;
     this.salvando = true;
-    this.salvar(this.falhas > 0).subscribe({
+    this.pedido = this.salvar(this.falhas > 0).subscribe({
       next: salvo => {
         this.salvando = false;
         this.falhas = 0;
