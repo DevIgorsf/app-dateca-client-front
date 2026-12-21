@@ -1,7 +1,7 @@
 <main class="simulados">
   <h1>Simulados</h1>
   <p class="simulados__intro">
-    Os filtros usam a classificação atual de provas encerradas ou já respondidas. Provas privadas de turma ficam de fora. Simulados não entram no ranking
+    As questões vêm das provas do banco oficial que já encerraram ou que você já respondeu. Simulados não entram no ranking
     e podem ser refeitos quantas vezes quiser.
   </p>
 
@@ -10,8 +10,8 @@
     @if (opcoes(); as o) {
       @if (o.disciplinas.length === 0) {
         <p class="novo__vazio">
-          Ainda não há questões liberadas para você treinar. Entram aqui as questões de provas que já
-          encerraram e das provas que você já respondeu. <a routerLink="/client/provas/disponiveis">Ver provas disponíveis</a>
+          Ainda não há questões liberadas para você treinar. Entram aqui as questões das provas do banco
+          oficial que já encerraram ou que você já respondeu. <a routerLink="/client/provas/disponiveis">Ver provas disponíveis</a>
         </p>
       } @else {
       <form (ngSubmit)="criar()">
