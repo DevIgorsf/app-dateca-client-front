@@ -60,13 +60,18 @@ export class UserService {
     clearTimeout(this.warning);
     clearTimeout(this.expiry);
     const remaining = this.expiresAt - Date.now();
-    this.warning = setTimeout(() => {
-      const alert = this.injector.get(MatSnackBar).open(
-        'Sua sessão expira em até 2 minutos.', 'Renovar', { duration: Math.max(1, this.expiresAt - Date.now()) }
-      );
-      alert.onAction().subscribe(() => void this.renew().catch(() => this.expire()));
-    }, Math.max(0, remaining - 120000));
+    this.warning = setTimeout(() => this.avisar(), Math.max(0, remaining - 120000));
     this.expiry = setTimeout(() => this.expire(), remaining);
+  }
+
+  private avisar() {
+    const alert = this.injector.get(MatSnackBar).open(
+      'Sua sessão expira em até 2 minutos.', 'Renovar', { duration: Math.max(1, this.expiresAt - Date.now()) }
+    );
+    alert.onAction().subscribe(() => void this.accessToken().then(() => {
+      // A renovação não chegou à API: oferece o botão de novo enquanto o token vale.
+      if (this.expiresAt - Date.now() <= 120000) this.avisar();
+    }).catch(() => undefined));
   }
 
   private expire() {

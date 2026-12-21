@@ -143,7 +143,8 @@ export interface ResultadoProva {
   pontuacao: number | null;
   gabarito: Array<{
     provaQuestaoId: string;
-    correctAnswer: ProvaAlternative;
+    /** null = questão anulada, com ponto concedido */
+    correctAnswer: ProvaAlternative | null;
     respostaEscolhida: ProvaAlternative | null;
     correta: boolean;
     comment: string | null;
