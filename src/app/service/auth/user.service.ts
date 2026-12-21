@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { environment } from 'src/environments/environment';
@@ -95,6 +95,9 @@ export class UserService {
     try {
       return await this.renew();
     } catch (error) {
+      // Queda de rede não encerra a sessão enquanto o token vale. O próximo pedido tenta renovar de novo.
+      const passageira = error instanceof HttpErrorResponse && (error.status === 0 || error.status >= 500);
+      if (passageira && this.expiresAt > Date.now() && this.tokenService.retornaToken() === token) return token;
       if (this.tokenService.retornaToken() === token) this.expire();
       throw error;
     }

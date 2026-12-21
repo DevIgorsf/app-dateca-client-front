@@ -2,9 +2,18 @@
 
 ## Arquitetura
 
-A referência comum está em `app-dateca-backend/docs/arquitetura/README.md`. Consulte as [convenções Angular](https://github.com/DevIgorsf/app-dateca-backend/blob/develop/docs/arquitetura/convencoes.md#angular) e o [roadmap AR8](https://github.com/DevIgorsf/app-dateca-backend/blob/develop/docs/roadmap/arquitetura.md).
+A referência comum está em `app-dateca-backend/docs/arquitetura/README.md`. Consulte as [convenções Angular](https://github.com/DevIgorsf/app-dateca-backend/blob/develop/docs/arquitetura/convencoes.md#angular) e o [roadmap da arquitetura](https://github.com/DevIgorsf/app-dateca-backend/blob/develop/docs/roadmap/arquitetura.md).
 
-Os primeiros fluxos são a consulta de turmas e a retomada de provas. Em novas extrações, agrupe por funcionalidade em `src/app/features`, separe o cliente HTTP da apresentação e preserve as rotas existentes. A API valida permissões e vínculos.
+Turmas e a prova (abertura, retomada, rascunho e envio) já seguem essa organização em `src/app/features`. Agrupe novas extrações do mesmo modo e preserve as rotas existentes. A API valida permissões, vínculos e prazos.
+
+| Pasta | Conteúdo | O lint recusa |
+|---|---|---|
+| presentation | Componentes | HttpClient, clientes HTTP e endereço da API |
+| application | Fachada fornecida pela tela, com o estado, e o rascunho automático | HttpClient e componentes |
+| infrastructure | Clientes HTTP | Fachadas e componentes |
+| domain | Tipos e regras puras | Angular, RxJS e as outras pastas |
+
+As regras ficam em `eslint.config.js`, e o CI executa `npm run lint`. O simulado, em `pages/client/simulados`, ainda não foi separado e repete parte da lógica da prova.
 
 ## Ambiente local
 
@@ -20,6 +29,7 @@ Abra http://localhost:4200. Os aplicativos usam portas distintas para permitir e
 ## Verificação
 
 ~~~bash
+npm run lint
 npm run build
 npx tsc --noEmit -p tsconfig.spec.json
 npm test -- --watch=false --browsers=ChromeHeadless

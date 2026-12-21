@@ -3,9 +3,7 @@ import { ProvaAluno, ProvaAlternative, ProvaRankingDTO, ResultadoProva, Tentativ
 import { Cronometro } from 'src/app/shared/utils/cronometro';
 import { Escolhas, escolhasSalvas } from '../domain/tentativa';
 import { TentativaCliente } from '../infrastructure/tentativa.cliente';
-
-/** Espera entre a última marcação e o salvamento do rascunho no servidor. */
-const ESPERA_RASCUNHO_MS = 1500;
+import { RascunhoAutomatico } from './rascunho-automatico';
 
 /**
  * Tentativa do aluno em uma prova: abertura, retomada, rascunho, envio único e resultado.
@@ -38,10 +36,14 @@ export class TentativaFachada {
     return restante !== null && restante <= 60_000;
   });
 
-  private esperaRascunho: ReturnType<typeof setTimeout> | null = null;
+  private readonly rascunho = new RascunhoAutomatico(
+    repetindo => this.cliente.salvarRascunho(this.id, this.escolhas(), repetindo),
+    tentativa => this.rascunhoSalvoEm.set(tentativa.rascunhoSalvoEm),
+    () => this.rascunhoSalvoEm.set(null),
+  );
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.cancelarRascunhoPendente());
+    inject(DestroyRef).onDestroy(() => this.rascunho.sair());
   }
 
   abrir(id: string): void {
@@ -71,7 +73,7 @@ export class TentativaFachada {
     if (this.resultado() || this.enviando()) return;
     this.escolhas.update(atual => ({ ...atual, [id]: letra }));
     this.confirmandoEnvio.set(false);
-    this.agendarRascunho();
+    if (this.prova()?.tentativa) this.rascunho.agendar();
   }
 
   /**
@@ -84,7 +86,7 @@ export class TentativaFachada {
       this.confirmandoEnvio.set(true);
       return;
     }
-    this.cancelarRascunhoPendente();
+    this.rascunho.pausar();
     this.cronometro.parar();
     this.confirmandoEnvio.set(false);
     this.enviando.set(true);
@@ -98,11 +100,16 @@ export class TentativaFachada {
         this.enviando.set(false);
         if (err.status === 409) {
           this.buscarResultado('Esta prova não aceita mais respostas.');
-        } else if (tempoEsgotado) {
+          return;
+        }
+        this.rascunho.retomar();
+        if (tempoEsgotado) {
           this.erro.set('O tempo acabou, mas o envio falhou. As respostas salvas serão enviadas pelo servidor; '
             + 'recarregue a página em alguns instantes para ver o resultado.');
         } else {
           this.erro.set('Não foi possível enviar. Confira sua conexão e tente novamente.');
+          // O tempo continuou no servidor. Se acabou durante a tentativa, isto já dispara o envio automático.
+          this.cronometro.retomar();
         }
       },
     });
@@ -123,26 +130,6 @@ export class TentativaFachada {
   private restaurar(tentativa: TentativaProva): void {
     this.escolhas.set(escolhasSalvas(tentativa));
     this.rascunhoSalvoEm.set(tentativa.rascunhoSalvoEm);
-  }
-
-  private agendarRascunho(): void {
-    if (!this.prova()?.tentativa) return;
-    this.cancelarRascunhoPendente();
-    this.esperaRascunho = setTimeout(() => {
-      this.esperaRascunho = null;
-      this.cliente.salvarRascunho(this.id, this.escolhas()).subscribe({
-        next: tentativa => this.rascunhoSalvoEm.set(tentativa.rascunhoSalvoEm),
-        // Sem efeito na prova: o envio manda as respostas de novo. Só o envio automático depende do rascunho.
-        error: () => this.rascunhoSalvoEm.set(null),
-      });
-    }, ESPERA_RASCUNHO_MS);
-  }
-
-  private cancelarRascunhoPendente(): void {
-    if (this.esperaRascunho !== null) {
-      clearTimeout(this.esperaRascunho);
-      this.esperaRascunho = null;
-    }
   }
 
   private mostrarResultado(resultado: ResultadoProva): void {

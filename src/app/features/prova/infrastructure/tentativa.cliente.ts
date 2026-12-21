@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { ProvaAluno, ProvaRankingDTO, ResultadoProva, TentativaProva } from 'src/app/interfaces/prova';
+import { SEM_AVISO_DE_REDE } from 'src/app/service/auth/auth.interceptor';
 import { ProvaService, paraRespostas } from 'src/app/service/prova/prova.service';
 import { Escolhas } from '../domain/tentativa';
 
@@ -23,8 +24,9 @@ export class TentativaCliente {
   }
 
   /** Salva no servidor o que foi marcado; é o que vale se o tempo acabar. */
-  salvarRascunho(id: string, escolhas: Escolhas): Observable<TentativaProva> {
-    return this.http.put<TentativaProva>(`${API}/prova/${id}/tentativa/respostas`, { respostas: paraRespostas(escolhas) });
+  salvarRascunho(id: string, escolhas: Escolhas, semAviso = false): Observable<TentativaProva> {
+    return this.http.put<TentativaProva>(`${API}/prova/${id}/tentativa/respostas`, { respostas: paraRespostas(escolhas) },
+      { context: new HttpContext().set(SEM_AVISO_DE_REDE, semAviso) });
   }
 
   /** Questões sem resposta podem ficar de fora: contam como erro. */

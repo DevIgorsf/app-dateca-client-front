@@ -23,9 +23,13 @@ export class Cronometro {
   private fimLocal = 0;
   private intervalo: ReturnType<typeof setInterval> | null = null;
   private avisosDados = new Set<number>();
+  private destruido = false;
 
   constructor(destroyRef: DestroyRef, private readonly aoZerar: () => void) {
-    destroyRef.onDestroy(() => this.parar());
+    destroyRef.onDestroy(() => {
+      this.destruido = true;
+      this.parar();
+    });
   }
 
   iniciar(prazo: string | null, agoraServidor: string): void {
@@ -37,16 +41,25 @@ export class Cronometro {
     const desvio = Date.parse(agoraServidor) - Date.now();
     this.fimLocal = Date.parse(prazo) - desvio;
     this.avisosDados = new Set(AVISOS_MS.filter(limite => this.fimLocal - Date.now() <= limite));
-    this.tick();
-    if (this.restanteMs() !== 0) {
-      this.intervalo = setInterval(() => this.tick(), 1000);
-    }
+    this.contar();
+  }
+
+  /** Volta a contar até o mesmo prazo depois de `parar`. Sem prazo ou com o tempo já esgotado, não faz nada. */
+  retomar(): void {
+    if (this.restanteMs() && this.intervalo === null && !this.destruido) this.contar();
   }
 
   parar(): void {
     if (this.intervalo !== null) {
       clearInterval(this.intervalo);
       this.intervalo = null;
+    }
+  }
+
+  private contar(): void {
+    this.tick();
+    if (this.restanteMs() !== 0) {
+      this.intervalo = setInterval(() => this.tick(), 1000);
     }
   }
 
