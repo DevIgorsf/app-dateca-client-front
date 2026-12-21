@@ -11,7 +11,7 @@ describe('SimuladoComponent', () => {
   const questao = {
     questao: { id: 'q1', statement: '2 + 2', alternativeA: '3', alternativeB: '4', imagens: [] },
     origem: 'Prova 1', topico: 'Aritmética', respostaEscolhida: 'A',
-    correctAnswer: null, correta: null, comment: null,
+    correctAnswer: null, correta: null, comment: null, gabaritoRetido: false,
   };
 
   beforeEach(() => {
@@ -30,7 +30,7 @@ describe('SimuladoComponent', () => {
     const http = TestBed.inject(HttpTestingController);
     const agora = new Date().toISOString();
     http.expectOne(api).flush({
-      id: 's1', disciplina: null, topico: null, duracaoMinutos: null, iniciadoEm: agora, prazo: null, agora,
+      id: 's1', filtros: [], duracaoMinutos: null, iniciadoEm: agora, prazo: null, agora,
       toleranciaSegundos: 30, rascunhoSalvoEm: agora, finalizado: false, finalizadoEm: null,
       envioAutomatico: false, acertos: null, totalQuestoes: 1, questoes: [questao],
     });

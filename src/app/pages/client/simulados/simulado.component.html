@@ -2,7 +2,7 @@
   <a routerLink="/client/simulados">← Simulados</a>
 
   @if (simulado(); as s) {
-    <h1>Simulado · {{ s.topico ?? s.disciplina ?? 'Todas as disciplinas' }}</h1>
+    <h1>Simulado · {{ s.filtros.join(' · ') || 'Banco inteiro' }}</h1>
 
     @if (s.finalizado) {
       <section class="resultado" role="status">
@@ -31,8 +31,11 @@
         [questao]="q.questao" [numero]="i + 1" [escolha]="escolhas()[q.questao.id]"
         [detalhe]="q.topico + ' · ' + q.origem"
         [desabilitada]="enviando() || s.finalizado"
-        [correcao]="s.finalizado ? q : null"
+        [correcao]="s.finalizado && !q.gabaritoRetido ? q : null"
         (marcar)="marcar(q.questao.id, $event)" />
+      @if (q.gabaritoRetido) {
+        <p class="aviso">Esta questão está em uma prova que você ainda vai entregar. O gabarito aparece aqui depois da entrega ou do encerramento.</p>
+      }
     }
 
     @if (!s.finalizado) {

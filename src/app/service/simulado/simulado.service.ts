@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { ProvaAlternative } from 'src/app/interfaces/prova';
-import { OpcoesSimulado, Simulado, SimuladoForm, SimuladoResumo } from 'src/app/interfaces/simulado';
+import { FiltroSimulado, OpcoesSimulado, Simulado, SimuladoForm, SimuladoResumo } from 'src/app/interfaces/simulado';
 import { SEM_AVISO_DE_REDE } from '../auth/auth.interceptor';
 import { paraRespostas } from '../prova/prova.service';
 
@@ -18,8 +18,9 @@ export class SimuladoService {
     return this.http.get<SimuladoResumo[]>(API);
   }
 
-  opcoes(disciplina: string | null): Observable<OpcoesSimulado> {
-    const params = disciplina ? new HttpParams().set('disciplina', disciplina) : undefined;
+  opcoes(filtro: FiltroSimulado): Observable<OpcoesSimulado> {
+    let params = new HttpParams();
+    for (const [nome, valor] of Object.entries(filtro)) if (valor) params = params.set(nome, valor);
     return this.http.get<OpcoesSimulado>(`${API}/opcoes`, { params });
   }
 

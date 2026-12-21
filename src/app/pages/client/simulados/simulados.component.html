@@ -1,37 +1,35 @@
 <main class="simulados">
   <h1>Simulados</h1>
   <p class="simulados__intro">
-    As questões vêm das provas do banco oficial que já encerraram ou que você já respondeu. Simulados não entram no ranking
-    e podem ser refeitos quantas vezes quiser.
+    Treine com todo o banco oficial. Questões de provas que você ainda vai entregar ficam de fora até a entrega ou o
+    encerramento. Simulados não entram no ranking e podem ser refeitos quantas vezes quiser.
   </p>
 
   <section class="novo" aria-labelledby="novo-titulo">
     <h2 id="novo-titulo">Novo simulado</h2>
     @if (opcoes(); as o) {
-      @if (o.disciplinas.length === 0) {
-        <p class="novo__vazio">
-          Ainda não há questões liberadas para você treinar. Entram aqui as questões das provas do banco
-          oficial que já encerraram ou que você já respondeu. <a routerLink="/client/provas/disponiveis">Ver provas disponíveis</a>
-        </p>
+      @if (o.questoesNoBanco === 0) {
+        <p class="novo__vazio">O banco oficial ainda não tem questões liberadas para treino.</p>
       } @else {
       <form (ngSubmit)="criar()">
         <div class="novo__campos">
+          @for (c of campos; track c.campo) {
+            <label>
+              {{ c.rotulo }}
+              <select [name]="c.campo" [(ngModel)]="filtro[c.campo]" (ngModelChange)="filtrar(c.campo)">
+                <option [ngValue]="null">{{ c.todas }}</option>
+                @for (item of opcoesDe(o, c.lista, filtro[c.campo]); track item.nome) {
+                  <option [ngValue]="item.nome">{{ item.nome }} ({{ item.questoes }})</option>
+                }
+              </select>
+            </label>
+          }
           <label>
-            Disciplina
-            <select name="disciplina" [(ngModel)]="disciplina" (ngModelChange)="trocarDisciplina()">
+            Situação
+            <select name="situacao" [(ngModel)]="filtro.situacao" (ngModelChange)="filtrar('situacao')">
               <option [ngValue]="null">Todas</option>
-              @for (d of o.disciplinas; track d.nome) {
-                <option [ngValue]="d.nome">{{ d.nome }} ({{ d.questoes }})</option>
-              }
-            </select>
-          </label>
-          <label>
-            Tópico
-            <select name="topico" [(ngModel)]="topico">
-              <option [ngValue]="null">Todos</option>
-              @for (t of o.topicos; track t.nome) {
-                <option [ngValue]="t.nome">{{ t.nome }} ({{ t.questoes }})</option>
-              }
+              <option ngValue="NAO_RESPONDIDAS">Não respondidas ({{ quantas(o, 'NAO_RESPONDIDAS') }})</option>
+              <option ngValue="ERRADAS">Erradas ({{ quantas(o, 'ERRADAS') }})</option>
             </select>
           </label>
           <label>
@@ -47,10 +45,18 @@
             </select>
           </label>
         </div>
-        <p class="novo__disponiveis">{{ o.questoesDisponiveis }} questões disponíveis para treino.</p>
-        <button mat-flat-button type="submit" [disabled]="criando() || o.questoesDisponiveis === 0">
+        <p class="novo__disponiveis" role="status">
+          @if (o.questoesDisponiveis === 0) {
+            Nenhuma questão com esses filtros.
+          } @else {
+            {{ o.questoesDisponiveis }} {{ o.questoesDisponiveis === 1 ? 'questão disponível' : 'questões disponíveis' }}.
+            @if (o.questoesDisponiveis > 1 && o.questoesDisponiveis < quantidade) { O simulado terá todas elas. }
+          }
+        </p>
+        <button mat-flat-button type="submit" [disabled]="criando() || consultando() || o.questoesDisponiveis === 0">
           {{ criando() ? 'Montando…' : 'Começar simulado' }}
         </button>
+        @if (filtrado) { <button mat-button type="button" (click)="limpar()">Limpar filtros</button> }
       </form>
       }
     } @else if (!erro()) {
@@ -71,7 +77,7 @@
             <li>
               <a [routerLink]="['/client/simulados', s.id]">
                 <span class="historico__titulo">
-                  {{ s.topico ?? s.disciplina ?? 'Todas as disciplinas' }} · {{ s.questoes }} questões
+                  {{ s.filtros.join(' · ') || 'Banco inteiro' }} · {{ s.questoes }} questões
                 </span>
                 <span class="historico__detalhe">
                   {{ s.iniciadoEm | date: 'dd/MM/yyyy HH:mm' }} ·
@@ -84,7 +90,7 @@
         </ul>
       } @else {
         <app-empty-state icon="timer" title="Nenhum simulado ainda"
-          description="Monte o primeiro acima. Ele usa questões das provas que você já pode treinar." />
+          description="Monte o primeiro acima, com todo o banco ou só com o que você quer treinar." />
       }
     }
   </section>

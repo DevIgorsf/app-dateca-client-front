@@ -5,16 +5,31 @@ export interface OpcaoSimulado {
   questoes: number;
 }
 
-/** GET /simulado/opcoes: contagens já sem questões repetidas entre provas. */
-export interface OpcoesSimulado {
-  questoesDisponiveis: number;
-  disciplinas: OpcaoSimulado[];
-  topicos: OpcaoSimulado[];
+export type SituacaoSimulado = 'NAO_RESPONDIDAS' | 'ERRADAS';
+
+/** Recorte do banco. null = sem filtro. */
+export interface FiltroSimulado {
+  disciplina: string | null;
+  especialidade: string | null;
+  assunto: string | null;
+  banca: string | null;
+  ano: string | null;
+  situacao: SituacaoSimulado | null;
 }
 
-export interface SimuladoForm {
-  disciplina: string | null;
-  topico: string | null;
+/** GET /simulado/opcoes: cada lista já considera os outros filtros. */
+export interface OpcoesSimulado {
+  questoesNoBanco: number;
+  questoesDisponiveis: number;
+  disciplinas: OpcaoSimulado[];
+  especialidades: OpcaoSimulado[];
+  assuntos: OpcaoSimulado[];
+  bancas: OpcaoSimulado[];
+  anos: OpcaoSimulado[];
+  situacoes: OpcaoSimulado[];
+}
+
+export interface SimuladoForm extends FiltroSimulado {
   quantidade: number;
   /** null = sem limite de tempo */
   duracaoMinutos: number | null;
@@ -30,12 +45,14 @@ export interface SimuladoQuestao {
   correctAnswer: ProvaAlternative | null;
   correta: boolean | null;
   comment: string | null;
+  /** A questão está em uma prova que o aluno ainda vai entregar. A correção aparece depois. */
+  gabaritoRetido: boolean;
 }
 
 export interface Simulado {
   id: string;
-  disciplina: string | null;
-  topico: string | null;
+  /** Recorte usado na montagem; vazio quando foi o banco inteiro. */
+  filtros: string[];
   duracaoMinutos: number | null;
   iniciadoEm: string;
   prazo: string | null;
@@ -52,8 +69,8 @@ export interface Simulado {
 
 export interface SimuladoResumo {
   id: string;
-  disciplina: string | null;
-  topico: string | null;
+  /** Recorte usado na montagem; vazio quando foi o banco inteiro. */
+  filtros: string[];
   duracaoMinutos: number | null;
   questoes: number;
   iniciadoEm: string;

@@ -35,14 +35,14 @@ describe('Simulado com falha de rede e retomada', () => {
   function simulado(id: string, respostas: Record<string, string> = {}, segundos: number | null = null, finalizado = false) {
     const agora = new Date().toISOString();
     return {
-      id, disciplina: null, topico: null, duracaoMinutos: segundos === null ? null : 1, iniciadoEm: agora, agora,
+      id, filtros: [], duracaoMinutos: segundos === null ? null : 1, iniciadoEm: agora, agora,
       prazo: segundos === null ? null : new Date(Date.parse(agora) + segundos * 1000).toISOString(),
       toleranciaSegundos: 30, rascunhoSalvoEm: null, finalizado, finalizadoEm: finalizado ? agora : null,
       envioAutomatico: false, acertos: finalizado ? 1 : null, totalQuestoes: 2,
       questoes: ['q1', 'q2'].map(q => ({
         questao: { id: q, statement: q, alternativeA: '3', alternativeB: '4', imagens: [] },
         origem: 'Prova 1', topico: 'Redes', respostaEscolhida: respostas[q] ?? null,
-        correctAnswer: null, correta: null, comment: null,
+        correctAnswer: null, correta: null, comment: null, gabaritoRetido: false,
       })),
     };
   }
