@@ -40,7 +40,7 @@ const routes: Routes = [
       {
         path: 'turmas',
         title: 'DATECA | Turmas',
-        loadComponent: () => import('./turmas/turmas.component').then(m => m.TurmasComponent),
+        loadComponent: () => import('../../features/turmas/presentation/turmas.component').then(m => m.TurmasComponent),
       },
       {
         path: 'dashboard',
@@ -107,7 +107,7 @@ const routes: Routes = [
       },
       {
         path: 'provas/responder/:id',
-        loadComponent: () => import('./responder-prova/responder-prova.component').then(m => m.ResponderProvaComponent),
+        loadComponent: () => import('../../features/prova/presentation/responder-prova.component').then(m => m.ResponderProvaComponent),
       },
       {
         path: 'provas/criar',

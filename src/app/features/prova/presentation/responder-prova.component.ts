@@ -1,0 +1,55 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { ProvaAlternative } from 'src/app/interfaces/prova';
+import { QuestaoAlternativasComponent } from 'src/app/shared/components/questao-alternativas/questao-alternativas.component';
+import { RelatoComponent } from 'src/app/shared/components/relato.component';
+import { formatarDataHoraLocal } from 'src/app/shared/utils/cronometro';
+import { TentativaFachada } from '../application/tentativa.fachada';
+
+@Component({
+  selector: 'app-responder-prova',
+  imports: [RelatoComponent, RouterLink, MatButtonModule, QuestaoAlternativasComponent],
+  providers: [TentativaFachada],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './responder-prova.component.html',
+  styleUrl: './responder-prova.component.scss',
+})
+export class ResponderProvaComponent {
+  private readonly tentativa = inject(TentativaFachada);
+  readonly prova = this.tentativa.prova;
+  readonly resultado = this.tentativa.resultado;
+  readonly ranking = this.tentativa.ranking;
+  readonly escolhas = this.tentativa.escolhas;
+  readonly enviando = this.tentativa.enviando;
+  readonly iniciando = this.tentativa.iniciando;
+  readonly confirmandoEnvio = this.tentativa.confirmandoEnvio;
+  readonly rascunhoSalvoEm = this.tentativa.rascunhoSalvoEm;
+  readonly erro = this.tentativa.erro;
+  readonly cronometro = this.tentativa.cronometro;
+  readonly aguardandoInicio = this.tentativa.aguardandoInicio;
+  readonly respondidas = this.tentativa.respondidas;
+  readonly emBranco = this.tentativa.emBranco;
+  readonly tempoCurto = this.tentativa.tempoCurto;
+  readonly formatarLiberacao = formatarDataHoraLocal;
+
+  constructor() {
+    this.tentativa.abrir(inject(ActivatedRoute).snapshot.paramMap.get('id')!);
+  }
+
+  iniciar(): void {
+    this.tentativa.iniciar();
+  }
+
+  marcar(id: string, letra: ProvaAlternative): void {
+    this.tentativa.marcar(id, letra);
+  }
+
+  enviar(): void {
+    this.tentativa.enviar();
+  }
+
+  cancelarEnvio(): void {
+    this.tentativa.cancelarEnvio();
+  }
+}

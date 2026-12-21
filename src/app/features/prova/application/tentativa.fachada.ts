@@ -1,36 +1,30 @@
-import { RelatoComponent } from 'src/app/shared/components/relato.component';
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { ProvaAluno, ProvaAlternative, ProvaRankingDTO, ResultadoProva, TentativaProva } from 'src/app/interfaces/prova';
-import { ProvaService } from 'src/app/service/prova/prova.service';
-import { QuestaoAlternativasComponent } from 'src/app/shared/components/questao-alternativas/questao-alternativas.component';
-import { Cronometro, formatarDataHoraLocal } from 'src/app/shared/utils/cronometro';
+import { Cronometro } from 'src/app/shared/utils/cronometro';
+import { Escolhas, escolhasSalvas } from '../domain/tentativa';
+import { TentativaCliente } from '../infrastructure/tentativa.cliente';
 
 /** Espera entre a última marcação e o salvamento do rascunho no servidor. */
 const ESPERA_RASCUNHO_MS = 1500;
 
-@Component({
-  selector: 'app-responder-prova',
-  imports: [RelatoComponent, RouterLink, MatButtonModule, QuestaoAlternativasComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './responder-prova.component.html',
-  styleUrl: './responder-prova.component.scss',
-})
-export class ResponderProvaComponent {
-  private readonly service = inject(ProvaService);
-  private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id')!;
+/**
+ * Tentativa do aluno em uma prova: abertura, retomada, rascunho, envio único e resultado.
+ * Fornecida pela tela. O servidor decide o prazo, a nota e se ainda aceita respostas.
+ */
+@Injectable()
+export class TentativaFachada {
+  private readonly cliente = inject(TentativaCliente);
+  private id = '';
   readonly prova = signal<ProvaAluno | null>(null);
   readonly resultado = signal<ResultadoProva | null>(null);
   readonly ranking = signal<ProvaRankingDTO[] | null>(null);
-  readonly escolhas = signal<Record<string, ProvaAlternative>>({});
+  readonly escolhas = signal<Escolhas>({});
   readonly enviando = signal(false);
   readonly iniciando = signal(false);
   readonly confirmandoEnvio = signal(false);
   readonly rascunhoSalvoEm = signal<string | null>(null);
   readonly erro = signal('');
   readonly cronometro = new Cronometro(inject(DestroyRef), () => this.enviar(true));
-  readonly formatarLiberacao = formatarDataHoraLocal;
 
   /** Prova com duração ainda não iniciada: mostra a capa com o botão de iniciar. */
   readonly aguardandoInicio = computed(() => {
@@ -48,8 +42,12 @@ export class ResponderProvaComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.cancelarRascunhoPendente());
-    this.service.paraAluno(this.id).subscribe({
-      next: prova => this.abrir(prova),
+  }
+
+  abrir(id: string): void {
+    this.id = id;
+    this.cliente.abrir(id).subscribe({
+      next: prova => this.mostrar(prova),
       error: err => this.tratarIndisponivel(err.status, err.error?.message),
     });
   }
@@ -57,10 +55,10 @@ export class ResponderProvaComponent {
   iniciar(): void {
     if (this.iniciando()) return;
     this.iniciando.set(true);
-    this.service.iniciar(this.id).subscribe({
+    this.cliente.iniciar(this.id).subscribe({
       next: prova => {
         this.iniciando.set(false);
-        this.abrir(prova);
+        this.mostrar(prova);
       },
       error: err => {
         this.iniciando.set(false);
@@ -91,7 +89,7 @@ export class ResponderProvaComponent {
     this.confirmandoEnvio.set(false);
     this.enviando.set(true);
     this.erro.set('');
-    this.service.responder(this.id, this.escolhas()).subscribe({
+    this.cliente.responder(this.id, this.escolhas()).subscribe({
       next: resultado => {
         this.enviando.set(false);
         this.mostrarResultado(resultado);
@@ -114,7 +112,7 @@ export class ResponderProvaComponent {
     this.confirmandoEnvio.set(false);
   }
 
-  private abrir(prova: ProvaAluno): void {
+  private mostrar(prova: ProvaAluno): void {
     this.prova.set(prova);
     if (prova.tentativa) {
       this.restaurar(prova.tentativa);
@@ -123,9 +121,7 @@ export class ResponderProvaComponent {
   }
 
   private restaurar(tentativa: TentativaProva): void {
-    const escolhas: Record<string, ProvaAlternative> = {};
-    tentativa.respostas.forEach(r => escolhas[r.provaQuestaoId] = r.respostaEscolhida);
-    this.escolhas.set(escolhas);
+    this.escolhas.set(escolhasSalvas(tentativa));
     this.rascunhoSalvoEm.set(tentativa.rascunhoSalvoEm);
   }
 
@@ -134,7 +130,7 @@ export class ResponderProvaComponent {
     this.cancelarRascunhoPendente();
     this.esperaRascunho = setTimeout(() => {
       this.esperaRascunho = null;
-      this.service.salvarRascunho(this.id, this.escolhas()).subscribe({
+      this.cliente.salvarRascunho(this.id, this.escolhas()).subscribe({
         next: tentativa => this.rascunhoSalvoEm.set(tentativa.rascunhoSalvoEm),
         // Sem efeito na prova: o envio manda as respostas de novo. Só o envio automático depende do rascunho.
         error: () => this.rascunhoSalvoEm.set(null),
@@ -167,7 +163,7 @@ export class ResponderProvaComponent {
 
   private buscarResultado(mensagemSemResultado: string): void {
     this.cronometro.parar();
-    this.service.resultado(this.id).subscribe({
+    this.cliente.resultado(this.id).subscribe({
       next: resultado => this.mostrarResultado(resultado),
       error: () => {
         this.prova.set(null);
@@ -178,7 +174,7 @@ export class ResponderProvaComponent {
   }
 
   private carregarRanking(): void {
-    this.service.getRankingProva(this.id).subscribe({
+    this.cliente.ranking(this.id).subscribe({
       next: ranking => this.ranking.set(ranking),
       error: () => this.erro.update(msg => (msg + ' Ranking indisponível.').trim()),
     });

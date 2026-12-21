@@ -15,7 +15,7 @@ const ESPERA_RASCUNHO_MS = 1500;
   imports: [RouterLink, MatButtonModule, QuestaoAlternativasComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './simulado.component.html',
-  styleUrl: '../responder-prova/responder-prova.component.scss',
+  styleUrl: '../../../features/prova/presentation/responder-prova.component.scss',
 })
 export class SimuladoComponent {
   private readonly service = inject(SimuladoService);

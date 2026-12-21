@@ -24,10 +24,8 @@
         @if (p.encerramento) { Até {{ p.encerramento | date:'dd/MM/yyyy' }} } @else { Sem prazo } · {{ p.minutos ? p.minutos + ' min' : 'Sem cronômetro' }}
         <div>Uma tentativa · Gabarito {{ p.gabaritoAoFinal ? 'após o encerramento' : 'após a entrega' }}</div>
       </div>
-      @if (p.situacao === 'ENTREGUE' || p.situacao === 'AUTOMATICO') {
-        <a [routerLink]="['/client/provas/responder', p.provaId]">Ver resultado</a>
-      } @else if (p.status === 'Ativo' && (p.situacao === 'CONVOCADO' || p.situacao === 'INICIADO')) {
-        <a [routerLink]="['/client/provas/responder', p.provaId]">{{ p.situacao === 'INICIADO' ? 'Continuar' : 'Responder' }}</a>
+      @if (acaoDaProva(p); as acao) {
+        <a [routerLink]="['/client/provas/responder', p.provaId]">{{ acao }}</a>
       }
     </article>
   } @empty { <p>Quando o professor enviar uma prova para você, ela aparecerá aqui.</p> }
