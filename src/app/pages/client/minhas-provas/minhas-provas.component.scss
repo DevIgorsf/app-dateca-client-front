@@ -17,7 +17,32 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 20px;
+}
+
+.desafio-rapido {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+  color: #3d4555;
+  font-size: .9rem;
+
+  button {
+    padding: 6px 12px;
+    border: 1px solid #c9d1de;
+    border-radius: 999px;
+    background: #fff;
+    color: #1f3b73;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { background: #eef3fb; }
+    &:disabled { opacity: .6; cursor: default; }
+  }
 }
 
 .minhas-provas__count {

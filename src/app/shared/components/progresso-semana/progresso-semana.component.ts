@@ -27,4 +27,22 @@ export class ProgressoSemanaComponent {
     if (!s.estudouHoje) return 'Estude hoje para não perder a sequência.';
     return 'Você já estudou hoje.';
   });
+
+  /** Folgas: a cada 7 dias estudados o aluno ganha uma, até 2, e um dia sem estudo gasta uma sozinho. */
+  readonly textoFolga = computed(() => {
+    const s = this.sequencia();
+    if (s.atual === 0) return null;
+    const folgas = s.folgas ?? 0;
+    const partes: string[] = [];
+    if (s.folgaUsadaEm) partes.push(`Uma folga cobriu ${diaEMes(s.folgaUsadaEm)}.`);
+    if (folgas > 0) partes.push(folgas === 1 ? '1 folga guardada.' : `${folgas} folgas guardadas.`);
+    else partes.push('A cada 7 dias estudados, você ganha uma folga.');
+    return partes.join(' ');
+  });
+}
+
+/** yyyy-MM-dd para dd/MM. */
+function diaEMes(dia: string): string {
+  const [, mes, d] = dia.split('-');
+  return `${d}/${mes}`;
 }

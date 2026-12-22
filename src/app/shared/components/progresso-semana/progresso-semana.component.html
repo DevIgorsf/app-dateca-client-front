@@ -10,6 +10,12 @@
         {{ textoSequencia() }}
         @if (sequencia().melhor > sequencia().atual) { Recorde: {{ sequencia().melhor }} dias. }
       </p>
+      @if (textoFolga(); as folga) {
+        <p class="sequencia__folga">
+          <mat-icon aria-hidden="true" fontIcon="shield"></mat-icon>
+          {{ folga }}
+        </p>
+      }
     </div>
   </div>
 

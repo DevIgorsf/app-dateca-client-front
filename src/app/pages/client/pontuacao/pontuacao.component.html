@@ -75,6 +75,23 @@
               {{ l.turma?.nome }}: pontos de {{ dia(r.inicio) }} a {{ dia(r.fim) }}, como no ranking do mês.
               Zera toda segunda-feira.
             </p>
+            @if (metaDaTurma(); as m) {
+              <div class="ranking__meta-turma">
+                <div class="ranking__meta-topo">
+                  <span id="meta-turma-rotulo">Meta da turma na semana</span>
+                  <span>
+                    {{ m.feitas }} de {{ m.questoes }} questões
+                    @if (m.feitas >= m.questoes) { · <strong>meta batida</strong> }
+                  </span>
+                </div>
+                <div class="ranking__meta-trilha" role="progressbar" aria-labelledby="meta-turma-rotulo"
+                  [attr.aria-valuenow]="m.feitas" aria-valuemin="0" [attr.aria-valuemax]="m.questoes"
+                  [attr.aria-valuetext]="m.feitas + ' de ' + m.questoes + ' questões'">
+                  <div class="ranking__meta-barra" [style.width.%]="percentualDaMeta()"></div>
+                </div>
+                <small>{{ m.definida ? 'Definida pelo professor.' : '30 questões por aluno, até o professor definir.' }} Todos da turma somam, mesmo quem saiu do ranking.</small>
+              </div>
+            }
             @if (r.voce; as me) {
               <app-my-position-card [position]="me.posicao" [points]="me.pontos" label="na liga da turma" />
             }

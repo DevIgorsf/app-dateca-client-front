@@ -90,6 +90,16 @@ export interface ProvaResumoDTO {
   desafio?: boolean;
   /** Preenchido quando a administração retirou a prova. */
   retiradaMotivo?: string | null;
+  /** Desafio rápido: questões sorteadas do banco, que o autor também responde. */
+  sorteada?: boolean;
+}
+
+/** Retorno de POST /prova/desafio-rapido. O tempo do autor já começou. */
+export interface DesafioRapidoCriado {
+  id: string;
+  questoes: number;
+  minutos: number;
+  encerramento: string;
 }
 
 /** Retorno de GET /prova/:id, POST /prova e PUT /prova/:id */

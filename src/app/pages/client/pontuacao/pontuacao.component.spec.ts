@@ -69,7 +69,12 @@ describe('PontuacaoComponent', () => {
     const ranking: RankingDePontos = { inicio: '2026-12-21', fim: '2026-12-27', linhas: [linha(1, 'Ana', 18, true)],
       voce: linha(1, 'Ana', 18, true) };
     responderTudo({ turmas, turma: turmas[0], ranking }, true);
+    const meta = http.expectOne(r => r.url === `${API}/progresso/liga/meta`);
+    expect(meta.request.params.get('turma')).toBe('t1');
+    meta.flush({ questoes: 60, definida: true, feitas: 15, alunos: 2, semanaInicio: '2026-12-21', semanaFim: '2026-12-27' });
     expect(entradas('ligaEntries').map(e => e.name)).toEqual(['Ana']);
+    expect(component['metaDaTurma']()?.feitas).toBe(15);
+    expect(component['percentualDaMeta']()).toBe(25);
     expect(fixture.nativeElement.querySelector('.ranking__oculto')?.textContent).toContain('só você vê a sua posição');
 
     component['trocarTurma']('t2');
@@ -77,6 +82,10 @@ describe('PontuacaoComponent', () => {
     expect(pedido.request.params.get('turma')).toBe('t2');
     pedido.flush({ turmas, turma: turmas[1], ranking: { ...ranking, linhas: [linha(1, 'Davi', 30), linha(2, 'Ana', 18, true)] } });
     expect(entradas('ligaEntries').map(e => e.name)).toEqual(['Davi', 'Ana']);
+    expect(component['metaDaTurma']()).toBeNull();
+    http.expectOne(r => r.url === `${API}/progresso/liga/meta` && r.params.get('turma') === 't2')
+      .flush('', { status: 500, statusText: 'Erro' });
+    expect(component['metaDaTurma']()).toBeNull();
     component['trocarTurma']('t2');
     http.verify();
   });

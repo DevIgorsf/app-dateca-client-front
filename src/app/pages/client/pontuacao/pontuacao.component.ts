@@ -11,7 +11,7 @@ import { RankingSkeletonComponent } from 'src/app/shared/components/ranking-skel
 import { EmptyStateComponent } from 'src/app/shared/components/empty-state/empty-state.component';
 import { MyPositionCardComponent } from 'src/app/shared/components/my-position-card/my-position-card.component';
 import { ProgressoService } from 'src/app/service/progresso/progresso.service';
-import { LigaDaTurma, RankingDePontos, RankingSemanal } from 'src/app/interfaces/progresso';
+import { LigaDaTurma, MetaDaTurma, RankingDePontos, RankingSemanal } from 'src/app/interfaces/progresso';
 import { getAvatarColor, getInitials } from 'src/app/shared/utils/avatar.util';
 
 const FRIENDS_PAGE_SIZE = 100;
@@ -56,6 +56,12 @@ export class PontuacaoComponent implements OnInit {
   protected liga = signal<LigaDaTurma | null>(null);
   protected ligaLoading = signal(true);
   protected ligaEntries = computed(() => entriesDePontos(this.liga()?.ranking?.linhas ?? []));
+  /** Meta coletiva da turma escolhida na liga. Some se não carregar: a liga continua. */
+  protected metaDaTurma = signal<MetaDaTurma | null>(null);
+  protected percentualDaMeta = computed(() => {
+    const meta = this.metaDaTurma();
+    return meta ? Math.min(100, Math.round((meta.feitas / meta.questoes) * 100)) : 0;
+  });
 
   /** Quem saiu dos rankings vê a própria posição, mas os outros não o veem. */
   protected rankingOculto = signal(false);
@@ -153,11 +159,23 @@ export class PontuacaoComponent implements OnInit {
       next: (liga) => {
         this.liga.set(liga);
         this.ligaLoading.set(false);
+        this.carregarMetaDaTurma(liga.turma?.id);
       },
       error: () => {
         this.liga.set(null);
         this.ligaLoading.set(false);
       },
+    });
+  }
+
+  private carregarMetaDaTurma(turma?: string): void {
+    this.metaDaTurma.set(null);
+    if (!turma) return;
+    this.progressoService.metaDaTurma(turma).subscribe({
+      next: (meta) => {
+        if (this.liga()?.turma?.id === turma) this.metaDaTurma.set(meta);
+      },
+      error: () => this.metaDaTurma.set(null),
     });
   }
 

@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { HttpParams } from '@angular/common/http';
-import { BancoParaProva, MotivoDenuncia, ProvaAlternative, ProvaDetalheDTO, ProvaForm, ProvaRankingDTO, ProvaResumoDTO } from 'src/app/interfaces/prova';
+import { BancoParaProva, DesafioRapidoCriado, MotivoDenuncia, ProvaAlternative, ProvaDetalheDTO, ProvaForm, ProvaRankingDTO, ProvaResumoDTO } from 'src/app/interfaces/prova';
 import { FiltroSimulado } from 'src/app/interfaces/simulado';
 
 const API = environment.ApiUrl;
@@ -53,6 +53,11 @@ export class ProvaService {
   /** Ranking da prova, ordenado pelo total de acertos. Só disponível quando `rankingDisponivel`. */
   getRankingProva(id: string): Observable<ProvaRankingDTO[]> {
     return this.http.get<ProvaRankingDTO[]>(`${API}/prova/${id}/ranking`);
+  }
+
+  /** Sorteia as questões do banco, publica para os amigos e já começa o tempo do autor. */
+  desafioRapido(questoes: 5 | 10): Observable<DesafioRapidoCriado> {
+    return this.http.post<DesafioRapidoCriado>(`${API}/prova/desafio-rapido`, { questoes });
   }
 
   criarProva(form: ProvaForm): Observable<ProvaDetalheDTO> {

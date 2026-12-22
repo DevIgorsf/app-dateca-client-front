@@ -5,6 +5,10 @@ export interface SequenciaEstudo {
   melhor: number;
   estudouHoje: boolean;
   ultimoDia: string | null;
+  /** Folgas guardadas: cada 7 dias estudados na sequência dão uma, até 2. Um dia sem estudo gasta uma sozinho. */
+  folgas?: number;
+  /** Último dia sem estudo que uma folga cobriu, nesta sequência. */
+  folgaUsadaEm?: string | null;
 }
 
 export interface MetaSemanal {
@@ -72,6 +76,18 @@ export interface RankingDePontos {
 export interface TurmaDaLiga {
   id: string;
   nome: string;
+}
+
+/** GET /progresso/liga/meta: meta semanal coletiva da turma, definida pelo professor ou 30 por aluno. */
+export interface MetaDaTurma {
+  questoes: number;
+  /** false enquanto vale o padrão. */
+  definida: boolean;
+  /** Questões respondidas pela turma nesta semana, sem revisões. */
+  feitas: number;
+  alunos: number;
+  semanaInicio: string;
+  semanaFim: string;
 }
 
 /** Sem turma, `turma` e `ranking` vêm nulos. */

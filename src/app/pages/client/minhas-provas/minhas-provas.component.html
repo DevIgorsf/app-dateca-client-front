@@ -10,6 +10,13 @@
     @if (!loading()) {
       <span class="minhas-provas__count">{{ provas().length }} prova{{ provas().length === 1 ? '' : 's' }}</span>
     }
+    @if (!publicas) {
+      <div class="desafio-rapido" role="group" aria-labelledby="desafio-rapido-rotulo">
+        <span id="desafio-rapido-rotulo">Desafio rápido com amigos</span>
+        <button type="button" (click)="desafioRapido(5)" [disabled]="criandoDesafio()">5 questões</button>
+        <button type="button" (click)="desafioRapido(10)" [disabled]="criandoDesafio()">10 questões</button>
+      </div>
+    }
     <a class="btn-criar" routerLink="/client/provas/criar">
       <mat-icon aria-hidden="false" fontIcon="add"></mat-icon>
       Criar Prova
@@ -42,6 +49,7 @@
               {{ prova.titulo }}
               @if (prova.historica) { <small class="provas-table__regras">Versão anterior</small> }
               @if (prova.desafio) { <small class="provas-table__regras">Desafio público</small> }
+              @if (prova.sorteada) { <small class="provas-table__regras">Desafio rápido: você também responde</small> }
               @if (prova.retiradaMotivo) { <small class="provas-table__retirada">Retirada pela administração: {{ prova.retiradaMotivo }}</small> }
               @if (prova.duracaoMinutos || prova.gabaritoAoFinal) {
                 <small class="provas-table__regras">
@@ -75,7 +83,10 @@
                   </a>
                 }
               } @else {
-              @if (prova.status !== 'Retirada') {
+              @if (prova.sorteada && prova.status !== 'Retirada') {
+                <a [routerLink]="['/client/provas/responder', prova.id]">Responder ou ver ranking</a>
+              }
+              @if (prova.status !== 'Retirada' && !prova.sorteada) {
               <a class="icon-btn" [routerLink]="['/client/provas/editar', prova.id]" aria-label="Editar" matTooltip="Editar">
                 <mat-icon aria-hidden="false" fontIcon="edit"></mat-icon>
               </a>

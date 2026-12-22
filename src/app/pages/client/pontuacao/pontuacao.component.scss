@@ -48,6 +48,36 @@
   }
 }
 .ranking__semana { color: #5b6475; margin: 0 0 16px; }
+
+.ranking__meta-turma {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #e3e7ee;
+  border-radius: 12px;
+
+  small { color: #5b6475; }
+}
+.ranking__meta-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-weight: 600;
+}
+.ranking__meta-trilha {
+  height: 10px;
+  border-radius: 999px;
+  background: #e8ecf3;
+  overflow: hidden;
+}
+.ranking__meta-barra {
+  height: 100%;
+  border-radius: inherit;
+  background: #2e7d32;
+  transition: width .3s ease;
+}
 .ranking__oculto {
   display: flex;
   align-items: center;

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { Conquista, LigaDaTurma, MetaSemanal, Progresso, RankingDePontos, RankingSemanal } from 'src/app/interfaces/progresso';
+import { Conquista, LigaDaTurma, MetaDaTurma, MetaSemanal, Progresso, RankingDePontos, RankingSemanal } from 'src/app/interfaces/progresso';
 
 const API = `${environment.ApiUrl}/progresso`;
 
@@ -34,5 +34,9 @@ export class ProgressoService {
   /** Sem turma, a API escolhe a primeira do aluno. */
   liga(turma?: string): Observable<LigaDaTurma> {
     return this.http.get<LigaDaTurma>(`${API}/liga`, { params: turma ? { turma } : {} });
+  }
+
+  metaDaTurma(turma: string): Observable<MetaDaTurma> {
+    return this.http.get<MetaDaTurma>(`${API}/liga/meta`, { params: { turma } });
   }
 }
