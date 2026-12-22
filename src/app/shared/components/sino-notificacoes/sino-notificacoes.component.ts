@@ -21,6 +21,7 @@ const ICONES: Record<Notificacao['tipo'], string> = {
   AMIGO_SUPEROU_PROVA: 'emoji_events',
   AMIGO_SUPEROU_SEMANA: 'leaderboard',
   PROVA_RETIRADA: 'report',
+  DUELO_CONVITE: 'sports_kabaddi',
 };
 
 /** "agora", "há 5 min", "há 3 h", "há 2 dias". */

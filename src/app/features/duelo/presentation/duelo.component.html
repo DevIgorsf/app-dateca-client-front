@@ -1,0 +1,138 @@
+<div class="duelo">
+  <div class="topo">
+    <a class="voltar" routerLink="/client/dashboard" aria-label="Voltar">←</a>
+    <h1>Duelo ao vivo</h1>
+  </div>
+
+  @if (fachada.erro()) { <p role="alert" class="erro">{{ fachada.erro() }}</p> }
+
+  @if (!fachada.carregado()) {
+    <p role="status">Carregando…</p>
+  } @else {
+    @if (fachada.duelo(); as d) {
+      @if (d.fase !== 'CONVITE' && d.fase !== 'RECUSADO' && d.fase !== 'CANCELADO' && d.fase !== 'EXPIRADO') {
+        <div class="placar" aria-label="Placar">
+          <div class="lado" [class.na-frente]="d.voce.pontos > d.oponente.pontos">
+            <span>Você</span><strong>{{ d.voce.pontos }}</strong><small>{{ d.voce.acertos }} {{ d.voce.acertos === 1 ? 'acerto' : 'acertos' }}</small>
+          </div>
+          <span class="x" aria-hidden="true">×</span>
+          <div class="lado" [class.na-frente]="d.oponente.pontos > d.voce.pontos">
+            <span>{{ d.oponente.nome }}</span><strong>{{ d.oponente.pontos }}</strong><small>{{ d.oponente.acertos }} {{ d.oponente.acertos === 1 ? 'acerto' : 'acertos' }}</small>
+          </div>
+        </div>
+      }
+
+      @switch (d.fase) {
+        @case ('CONVITE') {
+          <section class="cartao" role="status">
+            @if (d.souDesafiante) {
+              <h2>Esperando {{ d.oponente.nome }} aceitar</h2>
+              <p>{{ d.total }} questões, 20 segundos cada. O convite vale por mais {{ relogio(fachada.restanteMs() ?? 0) }}.</p>
+              <p class="dica">{{ d.oponente.nome }} recebeu um aviso no aplicativo. Se demorar, mande uma mensagem.</p>
+              <button type="button" class="secundario" (click)="fachada.cancelar()" [disabled]="fachada.enviando()">Cancelar convite</button>
+            } @else {
+              <h2>{{ d.oponente.nome }} chamou você para um duelo</h2>
+              <p>{{ d.total }} questões, 20 segundos cada. Quem acertar mais rápido faz mais pontos.</p>
+              <p class="dica">O convite vale por mais {{ relogio(fachada.restanteMs() ?? 0) }}.</p>
+              <div class="acoes">
+                <button type="button" (click)="fachada.aceitar()" [disabled]="fachada.enviando()">Aceitar e começar</button>
+                <button type="button" class="secundario" (click)="fachada.recusar()" [disabled]="fachada.enviando()">Recusar</button>
+              </div>
+            }
+          </section>
+        }
+        @case ('CONTAGEM') {
+          <section class="cartao contagem" role="status">
+            <p>O duelo começa em</p>
+            <strong>{{ segundos() }}</strong>
+          </section>
+        }
+        @case ('ENCERRADO') {
+          <section class="cartao final" role="status">
+            <h2>{{ d.resultado === 'VITORIA' ? 'Você venceu!' : d.resultado === 'DERROTA' ? d.oponente.nome + ' venceu' : 'Empate' }}</h2>
+            <p>{{ d.voce.pontos }} × {{ d.oponente.pontos }} pontos · {{ d.voce.acertos }} de {{ d.total }} acertos seus</p>
+            <p class="dica">Contra {{ d.oponente.nome }}: {{ d.confronto.vitorias }} {{ d.confronto.vitorias === 1 ? 'vitória' : 'vitórias' }},
+              {{ d.confronto.derrotas }} {{ d.confronto.derrotas === 1 ? 'derrota' : 'derrotas' }} e
+              {{ d.confronto.empates }} {{ d.confronto.empates === 1 ? 'empate' : 'empates' }}.</p>
+            <p class="dica">As respostas também contam no seu estudo: desempenho, caderno de erros e sequência.</p>
+            <div class="acoes">
+              <button type="button" (click)="revanche()" [disabled]="fachada.enviando()">Revanche</button>
+              <button type="button" class="secundario" (click)="fachada.novo()">Duelar com outro amigo</button>
+            </div>
+          </section>
+        }
+        @case ('RECUSADO') { <p class="aviso" role="status">{{ d.souDesafiante ? d.oponente.nome + ' recusou o duelo.' : 'Você recusou o duelo.' }}</p> }
+        @case ('CANCELADO') { <p class="aviso" role="status">{{ d.souDesafiante ? 'Você cancelou o convite.' : d.oponente.nome + ' cancelou o convite.' }}</p> }
+        @case ('EXPIRADO') { <p class="aviso" role="status">O convite expirou antes de {{ d.souDesafiante ? d.oponente.nome + ' aceitar' : 'você aceitar' }}.</p> }
+        @default {
+          @if (d.questao; as q) {
+            <section class="cartao questao" [attr.aria-label]="'Questão ' + d.numero + ' de ' + d.total">
+              <div class="cabeca">
+                <span>Questão {{ d.numero }} de {{ d.total }}</span>
+                @if (d.fase === 'PERGUNTA') { <span class="tempo" aria-live="off">{{ segundos() }} s</span> }
+              </div>
+              @if (d.fase === 'PERGUNTA') {
+                <div class="trilha" aria-hidden="true"><div class="barra" [style.width.%]="barra()"></div></div>
+              }
+              @for (imagem of imagens(); track $index) { <img [src]="imagem" alt="Imagem da questão" /> }
+              <p class="enunciado">{{ q.statement }}</p>
+              <div class="alternativas">
+                @for (opcao of opcoes(); track opcao.letter) {
+                  <button type="button" class="alternativa"
+                    [class.escolhida]="d.minhaResposta === opcao.letter"
+                    [class.certa]="d.fase === 'RESULTADO' && d.gabarito === opcao.letter"
+                    [class.errada]="d.fase === 'RESULTADO' && d.minhaResposta === opcao.letter && d.gabarito !== opcao.letter"
+                    [disabled]="d.fase !== 'PERGUNTA' || !!d.minhaResposta || fachada.enviando()"
+                    (click)="fachada.responder(opcao.letter)">
+                    <span class="letra">{{ opcao.letter }}</span>
+                    <span>{{ opcao.text }}
+                      @for (imagem of opcao.images; track $index) { <img [src]="imagem" [alt]="'Figura da alternativa ' + opcao.letter" /> }
+                    </span>
+                  </button>
+                }
+              </div>
+              <p class="situacao" role="status">
+                @if (d.fase === 'PERGUNTA') {
+                  {{ d.minhaResposta ? 'Resposta enviada. ' : '' }}{{ d.oponenteRespondeu ? d.oponente.nome + ' já respondeu.' : d.oponente.nome + ' ainda está pensando.' }}
+                } @else {
+                  {{ d.acertei ? 'Você acertou!' : d.minhaResposta ? 'Você errou.' : 'Você não respondeu a tempo.' }}
+                  {{ d.oponente.nome }} {{ d.oponenteAcertou ? 'acertou' : 'errou' }}. A próxima já vem.
+                }
+              </p>
+            </section>
+          } @else {
+            <p class="aviso" role="status">Esta questão saiu do banco. O duelo segue na próxima.</p>
+          }
+        }
+      }
+    }
+
+    @if (escolhendo()) {
+      <section class="cartao escolha" aria-labelledby="titulo-escolha">
+        <h2 id="titulo-escolha">Chamar um amigo</h2>
+        <p>Vocês respondem as mesmas questões do banco ao mesmo tempo, com 20 segundos cada. Quem acerta mais rápido faz mais pontos: de 1000 a 500 por acerto.</p>
+        <div class="tamanhos" role="group" aria-label="Quantidade de questões">
+          @for (t of tamanhos; track t) {
+            <button type="button" class="tamanho" [class.ativo]="tamanho() === t" [attr.aria-pressed]="tamanho() === t" (click)="tamanho.set(t)">{{ t }} questões</button>
+          }
+        </div>
+        @if (fachada.amigos(); as amigos) {
+          @if (amigos.length) {
+            <ul class="amigos">
+              @for (amigo of amigos; track amigo.id) {
+                <li>
+                  <span>{{ amigo.name }}</span>
+                  <button type="button" (click)="fachada.desafiar(amigo.id, tamanho())" [disabled]="fachada.enviando()">Duelar</button>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p>Você ainda não tem amigos no DATECA. <a routerLink="/client/adicionar">Encontrar amigos</a></p>
+          }
+        } @else {
+          <p role="status">Carregando seus amigos…</p>
+        }
+      </section>
+    }
+  }
+</div>

@@ -48,6 +48,11 @@ const routes: Routes = [
         loadComponent: () => import('../../features/ao-vivo/presentation/aula-ao-vivo.component').then(m => m.AulaAoVivoComponent),
       },
       {
+        path: 'duelo',
+        title: 'DATECA | Duelo ao vivo',
+        loadComponent: () => import('../../features/duelo/presentation/duelo.component').then(m => m.DueloComponent),
+      },
+      {
         path: 'turmas',
         title: 'DATECA | Turmas',
         loadComponent: () => import('../../features/turmas/presentation/turmas.component').then(m => m.TurmasComponent),

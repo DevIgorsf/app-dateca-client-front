@@ -11,6 +11,7 @@ import { MatCard, MatCardContent } from '@angular/material/card';
 import { PesquisaPilotoComponent } from 'src/app/features/plano/presentation/pesquisa-piloto.component';
 import { InstituicaoDaContaComponent } from 'src/app/features/instituicao/presentation/instituicao-da-conta.component';
 import { AvisoAoVivoComponent } from 'src/app/features/ao-vivo/presentation/aviso-ao-vivo.component';
+import { AvisoDueloComponent } from 'src/app/features/duelo/presentation/aviso-duelo.component';
 import { QuestaoDoDiaComponent } from 'src/app/features/questao-do-dia/presentation/questao-do-dia.component';
 
 @Component({
@@ -18,7 +19,7 @@ import { QuestaoDoDiaComponent } from 'src/app/features/questao-do-dia/presentat
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, MatIcon, ProgressoSemanaComponent, MatCard, MatCardContent, PesquisaPilotoComponent, InstituicaoDaContaComponent, QuestaoDoDiaComponent, AvisoAoVivoComponent]
+    imports: [RouterLink, MatIcon, ProgressoSemanaComponent, MatCard, MatCardContent, PesquisaPilotoComponent, InstituicaoDaContaComponent, QuestaoDoDiaComponent, AvisoAoVivoComponent, AvisoDueloComponent]
 })
 export class DashboardComponent implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);

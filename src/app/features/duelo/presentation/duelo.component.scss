@@ -1,0 +1,43 @@
+:host { display:block }
+.duelo { max-width:760px; margin:0 auto; padding:clamp(1rem,3vw,2rem); overflow-wrap:anywhere }
+.topo { display:flex; align-items:center; gap:.75rem; margin-bottom:1rem }
+.topo h1 { margin:0; font-size:1.6rem }
+.voltar { text-decoration:none; font-size:1.4rem; color:inherit }
+.cartao { padding:1.1rem 1.25rem; border:1px solid #8999b555; border-radius:16px; margin-bottom:1rem }
+.cartao h2 { margin:0 0 .4rem; font-size:1.2rem }
+p { margin:.25rem 0 }
+.dica { opacity:.75; font-size:.9rem }
+.erro { color:#b3261e; font-weight:600 }
+.aviso { padding:.75rem 1rem; border-radius:12px; background:#8999b522 }
+button { padding:.55rem 1.1rem; border-radius:10px; border:1px solid #498ef8; background:#498ef8; color:#fff; font:inherit; cursor:pointer }
+button.secundario { background:none; color:inherit; border-color:#8999b588 }
+button:disabled { opacity:.55; cursor:default }
+.acoes { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.75rem }
+.placar { display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:1rem }
+.lado { display:flex; flex-direction:column; align-items:center; min-width:7rem; padding:.6rem 1rem; border-radius:14px; border:1px solid #8999b555 }
+.lado strong { font-size:1.6rem }
+.lado small { opacity:.75 }
+.lado.na-frente { border-color:#2fa36b; background:#2fa36b14 }
+.x { font-size:1.4rem; opacity:.6 }
+.contagem { text-align:center }
+.contagem strong { display:block; font-size:3.5rem; line-height:1.1 }
+.cabeca { display:flex; justify-content:space-between; font-weight:600; margin-bottom:.5rem }
+.tempo { font-variant-numeric:tabular-nums }
+.trilha { height:6px; border-radius:999px; background:#8999b533; overflow:hidden; margin-bottom:.75rem }
+.barra { height:100%; background:#498ef8; transition:width .25s linear }
+.enunciado { white-space:pre-line; margin:.5rem 0 .75rem }
+img { display:block; max-width:100%; max-height:320px; margin:.5rem 0; border-radius:8px }
+.alternativas { display:grid; gap:.45rem }
+.alternativa { display:flex; gap:.6rem; align-items:flex-start; text-align:left; background:none; color:inherit; border:1px solid #8999b555 }
+.alternativa:disabled { opacity:1 }
+.alternativa.escolhida { border-color:#498ef8; background:#498ef81a }
+.alternativa.certa { border-color:#2fa36b; background:#2fa36b1f }
+.alternativa.errada { border-color:#b3261e; background:#b3261e14 }
+.letra { font-weight:700 }
+.situacao { margin-top:.75rem; font-weight:600 }
+.final h2 { font-size:1.5rem }
+.tamanhos { display:inline-flex; gap:.25rem; padding:.25rem; border-radius:999px; background:#8999b522; margin:.75rem 0 }
+.tamanho { background:none; color:inherit; border:0; border-radius:999px; padding:.35rem 1rem }
+.tamanho.ativo { background:#498ef8; color:#fff }
+.amigos { list-style:none; margin:0; padding:0; display:grid; gap:.5rem }
+.amigos li { display:flex; justify-content:space-between; align-items:center; gap:.75rem; padding:.55rem .8rem; border:1px solid #8999b555; border-radius:12px }
