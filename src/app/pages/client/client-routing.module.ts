@@ -38,6 +38,11 @@ const routes: Routes = [
         loadComponent: () => import('./revisoes/revisoes.component').then(m => m.RevisoesComponent),
       },
       {
+        path: 'plano',
+        title: 'DATECA | Meu plano',
+        loadComponent: () => import('../../features/plano/presentation/meu-plano.component').then(m => m.MeuPlanoComponent),
+      },
+      {
         path: 'turmas',
         title: 'DATECA | Turmas',
         loadComponent: () => import('../../features/turmas/presentation/turmas.component').then(m => m.TurmasComponent),

@@ -53,6 +53,11 @@
         <mat-icon aria-hidden="true" fontIcon="fact_check"></mat-icon>
         @if (!collapsed) { <span>Correções</span> }
       </a>
+      <a class="sidebar__link" routerLink="/client/plano" routerLinkActive="sidebar__link--active"
+         aria-label="Meu plano" [matTooltip]="collapsed ? 'Meu plano' : ''" matTooltipPosition="right">
+        <mat-icon aria-hidden="true" fontIcon="workspace_premium"></mat-icon>
+        @if (!collapsed) { <span>Meu plano</span> }
+      </a>
     }
 
     <a

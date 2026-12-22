@@ -1,0 +1,60 @@
+export type Modo = 'LIVRE' | 'LIMITADO' | 'BLOQUEADO';
+export type Janela = 'DIA' | 'MES' | 'TOTAL';
+
+export interface RecursoDoPlano {
+  recurso: string;
+  rotulo: string;
+  janela: Janela;
+  modo: Modo;
+  limite: number | null;
+  consumo: number;
+  renovaEm: string | null;
+  excedido: boolean;
+  origem: { nome: string; tipo: 'GRATUITO' | 'LEGADO' | 'MANUAL'; fim: string | null };
+}
+
+export interface LiberacaoDoPlano {
+  id: number;
+  nomePlano: string;
+  tipo: 'LEGADO' | 'MANUAL';
+  situacao: 'VIGENTE' | 'AGENDADA' | 'ENCERRADA' | 'REVOGADA';
+  inicio: string;
+  fim: string | null;
+}
+
+/** Resposta de GET /acessos/me. O contrato é conferido em ContratosDosAplicativosTest, na API. */
+export interface MeuPlano {
+  publico: 'ALUNO' | 'PROFESSOR';
+  observacao: boolean;
+  recursos: RecursoDoPlano[];
+  segmentos: { id: number; nome: string }[];
+  concessoes: LiberacaoDoPlano[];
+}
+
+const PERIODO: Record<Janela, string> = { DIA: 'por dia', MES: 'por mês', TOTAL: 'no total' };
+
+export function limite(r: RecursoDoPlano): string {
+  if (r.modo === 'LIVRE') return 'Sem limite';
+  if (r.modo === 'BLOQUEADO') return 'Não incluído';
+  return `Até ${r.limite} ${PERIODO[r.janela]}`;
+}
+
+/** Fração usada do limite, de 0 a 100. Nula quando não há limite. */
+export function uso(r: RecursoDoPlano): number | null {
+  if (r.modo === 'LIVRE') return null;
+  if (r.modo === 'BLOQUEADO' || !r.limite) return 100;
+  return Math.min(100, Math.round(100 * r.consumo / r.limite));
+}
+
+/** Último dia de acesso, porque o fim gravado é exclusivo. */
+export function ultimoDia(fim: string | null): string {
+  if (!fim) return 'sem prazo';
+  return new Date(new Date(fim).getTime() - 1).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+}
+
+/** Planos que valem agora, com o gratuito sempre presente. */
+export function vigentes(plano: MeuPlano): string[] {
+  const liberados = plano.concessoes.filter(c => c.situacao === 'VIGENTE').map(c =>
+    c.tipo === 'LEGADO' ? `${c.nomePlano}, por ter conta anterior aos planos` : `${c.nomePlano}, até ${ultimoDia(c.fim)}`);
+  return ['Gratuito', ...liberados];
+}
