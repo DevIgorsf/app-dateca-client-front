@@ -41,11 +41,12 @@ describe('InstituicaoDaContaComponent', () => {
     expect(tela.textContent).toContain('29/12/2026');
     botao(tela, 'Aceitar').click();
     http.expectOne({ method: 'POST', url: API + '/4/aceitar' }).flush({
-      participacao: { instituicao: 3, nome: 'Hospital Escola', papel: 'ALUNO', desde: '2026-12-22T12:00:00Z' }, convites: [],
+      participacao: { instituicao: 3, nome: 'Hospital Escola', papel: 'ALUNO', desde: '2026-12-22T12:00:00Z', acessoAte: '2027-01-20' }, convites: [],
     });
     await estabilizar(fixture);
     expect(tela.querySelector('[role=status]')?.textContent).toContain('Você agora participa de Hospital Escola.');
     expect(tela.textContent).toContain('Você participa de Hospital Escola como aluno desde 22/12/2026.');
+    expect(tela.textContent).toContain('Sua vaga libera o banco de questões do contrato, sem limite, até 20/01/2027.');
   });
 
   it('mostra o motivo quando o convite não pode mais ser aceito', async () => {
@@ -60,8 +61,9 @@ describe('InstituicaoDaContaComponent', () => {
   });
 
   it('sai da instituição só depois de confirmar', async () => {
-    http.expectOne(API).flush({ participacao: { instituicao: 3, nome: 'Hospital Escola', papel: 'ALUNO', desde: '2026-12-02T12:00:00Z' }, convites: [] });
+    http.expectOne(API).flush({ participacao: { instituicao: 3, nome: 'Hospital Escola', papel: 'ALUNO', desde: '2026-12-02T12:00:00Z', acessoAte: null }, convites: [] });
     await estabilizar(fixture);
+    expect(tela.textContent).toContain('sem contrato vigente: por enquanto, a vaga não libera o banco de questões.');
     botao(tela, 'Sair da instituição').click();
     await estabilizar(fixture);
     expect(tela.textContent).toContain('Ao sair, você libera a vaga.');

@@ -10,7 +10,7 @@ export interface RecursoDoPlano {
   consumo: number;
   renovaEm: string | null;
   excedido: boolean;
-  origem: { nome: string; tipo: 'GRATUITO' | 'LEGADO' | 'MANUAL'; fim: string | null };
+  origem: { nome: string; tipo: 'GRATUITO' | 'LEGADO' | 'MANUAL' | 'INSTITUICAO'; fim: string | null };
 }
 
 export interface LiberacaoDoPlano {
@@ -29,6 +29,8 @@ export interface MeuPlano {
   recursos: RecursoDoPlano[];
   segmentos: { id: number; nome: string }[];
   concessoes: LiberacaoDoPlano[];
+  /** Vaga numa instituição. Sem contrato vigente, não dá acesso. O fim é exclusivo. */
+  instituicao?: { id: number; nome: string; vigente: boolean; fim: string | null } | null;
 }
 
 const PERIODO: Record<Janela, string> = { DIA: 'por dia', MES: 'por mês', TOTAL: 'no total' };
@@ -52,11 +54,12 @@ export function ultimoDia(fim: string | null): string {
   return new Date(new Date(fim).getTime() - 1).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 }
 
-/** Planos que valem agora, com o gratuito sempre presente. */
+/** Planos que valem agora, com o gratuito sempre presente e a vaga da instituição por último. */
 export function vigentes(plano: MeuPlano): string[] {
   const liberados = plano.concessoes.filter(c => c.situacao === 'VIGENTE').map(c =>
     c.tipo === 'LEGADO' ? `${c.nomePlano}, por ter conta anterior aos planos` : `${c.nomePlano}, até ${ultimoDia(c.fim)}`);
-  return ['Gratuito', ...liberados];
+  const vaga = plano.instituicao?.vigente ? [`Vaga em ${plano.instituicao.nome}, sem limite até ${ultimoDia(plano.instituicao.fim)}`] : [];
+  return ['Gratuito', ...liberados, ...vaga];
 }
 
 export interface FaixaPesquisa {

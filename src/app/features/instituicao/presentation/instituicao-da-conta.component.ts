@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { InstituicaoFachada } from '../application/instituicao.fachada';
-import { PAPEIS } from '../domain/instituicao';
+import { PAPEIS, textoDoAcesso } from '../domain/instituicao';
 
 /** Convites de instituição e a participação atual, no início. Some quando não há nenhum dos dois. */
 @Component({
@@ -18,6 +18,7 @@ import { PAPEIS } from '../domain/instituicao';
           @if (instituicao.erro()) { <p role="alert">{{ instituicao.erro() }}</p> }
           @if (m.participacao; as p) {
             <p>Você participa de <strong>{{ p.nome }}</strong> como {{ papeis[p.papel] }} desde {{ p.desde | date:'dd/MM/yyyy' }}.</p>
+            @if (acesso(p); as texto) { <p>{{ texto }}</p> }
             @if (!saindo()) {
               <button type="button" class="secundario" [disabled]="instituicao.ocupado()" (click)="saindo.set(true)">Sair da instituição</button>
             } @else {
@@ -59,6 +60,7 @@ import { PAPEIS } from '../domain/instituicao';
 export class InstituicaoDaContaComponent {
   readonly instituicao = inject(InstituicaoFachada);
   readonly papeis = PAPEIS;
+  readonly acesso = textoDoAcesso;
   readonly saindo = signal(false);
 
   constructor() {

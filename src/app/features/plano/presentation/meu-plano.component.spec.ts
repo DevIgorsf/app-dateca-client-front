@@ -7,6 +7,7 @@ import { MeuPlanoComponent } from './meu-plano.component';
 
 const plano: MeuPlano = {
   publico: 'ALUNO', observacao: true, segmentos: [{ id: 1, nome: 'Medicina' }],
+  instituicao: { id: 3, nome: 'Hospital Escola', vigente: true, fim: '2027-03-01T03:00:00Z' },
   concessoes: [
     { id: 2, nomePlano: 'Piloto', tipo: 'MANUAL', situacao: 'VIGENTE', inicio: '2026-12-21T12:00:00Z', fim: '2027-01-21T03:00:00Z' },
     { id: 1, nomePlano: 'Antigo', tipo: 'MANUAL', situacao: 'REVOGADA', inicio: '2026-11-01T12:00:00Z', fim: '2026-12-01T03:00:00Z' },
@@ -36,7 +37,8 @@ describe('MeuPlanoComponent', () => {
   it('mostra os planos vigentes, os segmentos e o uso', () => {
     http.expectOne(environment.ApiUrl + '/acessos/me').flush(plano);
     fixture.detectChanges();
-    expect([...tela.querySelectorAll('li')].map(l => l.textContent)).toEqual(['Gratuito', 'Piloto, até 20/01/2027']);
+    expect([...tela.querySelectorAll('li')].map(l => l.textContent)).toEqual(['Gratuito', 'Piloto, até 20/01/2027',
+      'Vaga em Hospital Escola, sem limite até 28/02/2027']);
     expect(tela.textContent).toContain('Medicina');
     expect(tela.textContent).toContain('5 · Até 4 por mês');
     expect(tela.textContent).toContain('30 · Sem limite');
