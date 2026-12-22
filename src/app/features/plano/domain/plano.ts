@@ -58,3 +58,17 @@ export function vigentes(plano: MeuPlano): string[] {
     c.tipo === 'LEGADO' ? `${c.nomePlano}, por ter conta anterior aos planos` : `${c.nomePlano}, até ${ultimoDia(c.fim)}`);
   return ['Gratuito', ...liberados];
 }
+
+export interface FaixaPesquisa {
+  id: number;
+  ordem: number;
+  rotulo: string;
+}
+
+/** Pesquisa de disposição a pagar, feita uma vez a quem está no piloto há pelo menos 7 dias. */
+export interface PesquisaPiloto {
+  pendente: boolean;
+  faixas: FaixaPesquisa[];
+}
+
+export const COMENTARIO_MAXIMO = 500;
