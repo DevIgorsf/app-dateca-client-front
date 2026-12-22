@@ -41,6 +41,8 @@
             <span class="provas-table__titulo">
               {{ prova.titulo }}
               @if (prova.historica) { <small class="provas-table__regras">Versão anterior</small> }
+              @if (prova.desafio) { <small class="provas-table__regras">Desafio público</small> }
+              @if (prova.retiradaMotivo) { <small class="provas-table__retirada">Retirada pela administração: {{ prova.retiradaMotivo }}</small> }
               @if (prova.duracaoMinutos || prova.gabaritoAoFinal) {
                 <small class="provas-table__regras">
                   @if (prova.duracaoMinutos) { {{ prova.duracaoMinutos }} min }
@@ -73,9 +75,11 @@
                   </a>
                 }
               } @else {
+              @if (prova.status !== 'Retirada') {
               <a class="icon-btn" [routerLink]="['/client/provas/editar', prova.id]" aria-label="Editar" matTooltip="Editar">
                 <mat-icon aria-hidden="false" fontIcon="edit"></mat-icon>
               </a>
+              }
               <a class="icon-btn" [class.icon-btn--disabled]="!podeVisualizar(prova)"
                 [routerLink]="podeVisualizar(prova) ? ['/client/provas/visualizar', prova.id] : null"
                 aria-label="Visualizar" matTooltip="Visualizar">

@@ -20,6 +20,7 @@ const ICONES: Record<Notificacao['tipo'], string> = {
   PROVA_INICIADA: 'play_circle',
   AMIGO_SUPEROU_PROVA: 'emoji_events',
   AMIGO_SUPEROU_SEMANA: 'leaderboard',
+  PROVA_RETIRADA: 'report',
 };
 
 /** "agora", "há 5 min", "há 3 h", "há 2 dias". */

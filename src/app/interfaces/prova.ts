@@ -1,6 +1,7 @@
 import { PointsEnum } from './pointsEnum';
+import type { OpcoesSimulado } from './simulado';
 
-export type ProvaStatus = 'Rascunho' | 'Agendado' | 'Ativo' | 'Encerrado';
+export type ProvaStatus = 'Rascunho' | 'Agendado' | 'Ativo' | 'Encerrado' | 'Retirada';
 export type ProvaVisibilidade = 'TODOS' | 'AMIGOS' | 'GRUPO' | 'TURMA';
 export type ProvaAlternative = 'A' | 'B' | 'C' | 'D' | 'E';
 
@@ -11,14 +12,39 @@ export interface ProvaQuestaoForm {
   alternativeC: string;
   alternativeD: string;
   alternativeE: string;
-  correctAnswer: ProvaAlternative | '';
+  correctAnswer: ProvaAlternative | '' | null;
   comment: string | null;
+  /** Questão do banco oficial. O servidor copia o conteúdo e o gabarito; os outros campos são ignorados. */
+  bancoId?: string | null;
 }
 
+/** Na questão do banco, o gabarito e o comentário vêm nulos: nem o autor os vê. */
 export interface ProvaQuestaoDTO extends ProvaQuestaoForm {
   id: string;
   ordem: number;
 }
+
+/** Questão do banco oficial para montar a prova, sem o gabarito. GET /prova/banco */
+export interface QuestaoDoBanco {
+  id: string;
+  enunciado: string;
+  alternativas: (string | null)[];
+  banca: string | null;
+  ano: number | null;
+  disciplina: string;
+  especialidade: string | null;
+  assunto: string | null;
+}
+
+export interface BancoParaProva {
+  total: number;
+  pagina: number;
+  tamanho: number;
+  itens: QuestaoDoBanco[];
+  opcoes: OpcoesSimulado;
+}
+
+export type MotivoDenuncia = 'OFENSIVO' | 'ERRADA' | 'COPIA' | 'PROPAGANDA' | 'OUTRO';
 
 /** Body de POST /prova e PUT /prova/:id */
 export interface ProvaForm {
@@ -60,6 +86,10 @@ export interface ProvaResumoDTO {
   criadaEm: string;
   duracaoMinutos: number | null;
   gabaritoAoFinal: boolean;
+  /** Prova de aluno aberta a todos: só questões do banco, mesmo tempo e uma tentativa. */
+  desafio?: boolean;
+  /** Preenchido quando a administração retirou a prova. */
+  retiradaMotivo?: string | null;
 }
 
 /** Retorno de GET /prova/:id, POST /prova e PUT /prova/:id */
@@ -131,6 +161,9 @@ export interface ProvaAluno {
   /** Quando o gabarito do modo prova é liberado (horário de Brasília, sem fuso). */
   gabaritoLiberadoEm: string | null;
   tentativa: TentativaProva | null;
+  /** Criada por um aluno: pode ser denunciada. */
+  deAluno?: boolean;
+  desafio?: boolean;
 }
 
 /**

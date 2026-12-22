@@ -1,10 +1,14 @@
 import { ChangeDetectionStrategy, Component, OnInit, signal, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Subject, catchError, of, switchMap, tap } from 'rxjs';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { PointsEnum } from 'src/app/interfaces/pointsEnum';
-import { ProvaDetalheDTO, ProvaForm, ProvaQuestaoForm, ProvaVisibilidade, novaQuestaoVazia } from 'src/app/interfaces/prova';
+import { BancoParaProva, ProvaDetalheDTO, ProvaForm, ProvaQuestaoForm, ProvaVisibilidade, QuestaoDoBanco, novaQuestaoVazia } from 'src/app/interfaces/prova';
+import { FiltroSimulado, OpcaoSimulado } from 'src/app/interfaces/simulado';
 import { DISCIPLINAS, ProvaService } from 'src/app/service/prova/prova.service';
 import { formatarDataBr } from 'src/app/shared/utils/date.util';
 import { provaVisibilidadeLabel } from 'src/app/shared/utils/prova.util';
@@ -13,6 +17,26 @@ const ALTERNATIVAS: Array<'A' | 'B' | 'C' | 'D' | 'E'> = ['A', 'B', 'C', 'D', 'E
 const MAX_CAPA_BYTES = 5 * 1024 * 1024;
 /** Mesmo limite do servidor (Prova.DURACAO_MAXIMA_MINUTOS). */
 const DURACAO_MAXIMA = 600;
+
+/** Recorte do banco na montagem. A situação do simulado não se aplica aqui. */
+type FiltroBanco = Omit<FiltroSimulado, 'situacao'>;
+type CampoBanco = keyof FiltroBanco;
+const FILTRO_VAZIO: FiltroBanco = { disciplina: null, especialidade: null, assunto: null, banca: null, ano: null };
+/** Quem depende de quem: trocar a área limpa especialidade e assunto. */
+const DEPENDENTES: Partial<Record<CampoBanco, CampoBanco[]>> = {
+  disciplina: ['especialidade', 'assunto'], especialidade: ['assunto'],
+};
+
+/** O que aparece no cartão de uma questão do banco. */
+interface ResumoDoBanco {
+  enunciado: string;
+  alternativas: (string | null)[];
+  origem: string;
+}
+
+function origemDe(q: Pick<QuestaoDoBanco, 'banca' | 'ano'>): string {
+  return [q.banca, q.ano].filter(v => v !== null && v !== '').join(' · ') || 'Banco DATECA';
+}
 
 @Component({
   selector: 'app-criar-prova',
@@ -46,6 +70,24 @@ export class CriarProvaComponent implements OnInit {
 
   private existente?: ProvaDetalheDTO;
 
+  /** Questões do banco já escolhidas, para mostrar o cartão sem consultar de novo. */
+  readonly doBanco = signal<Record<string, ResumoDoBanco>>({});
+  readonly bancoAberto = signal(false);
+  readonly bancoCarregando = signal(false);
+  readonly bancoErro = signal<string | null>(null);
+  readonly bancoResultado = signal<BancoParaProva | null>(null);
+  readonly bancoItens = signal<QuestaoDoBanco[]>([]);
+  bancoFiltro: FiltroBanco = { ...FILTRO_VAZIO };
+  bancoTexto = '';
+  readonly camposBanco: Array<{ campo: CampoBanco; rotulo: string; lista: 'disciplinas' | 'especialidades' | 'assuntos' | 'bancas' | 'anos' }> = [
+    { campo: 'disciplina', rotulo: 'Área', lista: 'disciplinas' },
+    { campo: 'especialidade', rotulo: 'Especialidade', lista: 'especialidades' },
+    { campo: 'assunto', rotulo: 'Assunto', lista: 'assuntos' },
+    { campo: 'banca', rotulo: 'Banca', lista: 'bancas' },
+    { campo: 'ano', rotulo: 'Ano', lista: 'anos' },
+  ];
+  private readonly consultas = new Subject<number>();
+
   constructor() {
     this.informacoesForm = this.fb.group({
       titulo: ['', Validators.required],
@@ -61,9 +103,27 @@ export class CriarProvaComponent implements OnInit {
       horaAbertura: [''],
       dataEncerramento: [''],
       maxParticipantes: [null],
-      visibilidade: ['TODOS' as ProvaVisibilidade, Validators.required],
+      visibilidade: ['AMIGOS' as ProvaVisibilidade, Validators.required],
       duracaoMinutos: [null as number | null, [Validators.min(1), Validators.max(DURACAO_MAXIMA)]],
       gabaritoAoFinal: [false],
+    });
+
+    // O desafio público sempre usa o modo prova: o gabarito só sai no encerramento.
+    this.configuracaoForm.get('visibilidade')!.valueChanges.pipe(takeUntilDestroyed()).subscribe(v => {
+      const modo = this.configuracaoForm.get('gabaritoAoFinal')!;
+      if (v === 'TODOS') { modo.setValue(true); modo.disable({ emitEvent: false }); } else { modo.enable({ emitEvent: false }); }
+    });
+
+    this.consultas.pipe(
+      tap(() => { this.bancoCarregando.set(true); this.bancoErro.set(null); }),
+      switchMap(pagina => this.provaService.banco(this.bancoFiltro, this.bancoTexto, pagina).pipe(
+        catchError(() => of(null)))),
+      takeUntilDestroyed(),
+    ).subscribe(resultado => {
+      this.bancoCarregando.set(false);
+      if (!resultado) { this.bancoErro.set('Não foi possível consultar o banco. Tente novamente.'); return; }
+      this.bancoItens.set(resultado.pagina === 0 ? resultado.itens : [...this.bancoItens(), ...resultado.itens]);
+      this.bancoResultado.set(resultado);
     });
   }
 
@@ -93,7 +153,75 @@ export class CriarProvaComponent implements OnInit {
       alternativeE: [q.alternativeE],
       correctAnswer: [q.correctAnswer],
       comment: [q.comment],
+      bancoId: [q.bancoId ?? null],
     });
+  }
+
+  ehDoBanco(index: number): boolean {
+    return !!this.questoesArray[index].get('bancoId')?.value;
+  }
+
+  resumoDoBanco(index: number): ResumoDoBanco | undefined {
+    return this.doBanco()[this.questoesArray[index].get('bancoId')?.value];
+  }
+
+  get questoesDoBanco(): number {
+    return this.questoesArray.filter(q => !!q.get('bancoId')?.value).length;
+  }
+
+  get questoesDigitadas(): number {
+    return this.questoesPreenchidas - this.questoesDoBanco;
+  }
+
+  jaEscolhida(id: string): boolean {
+    return this.questoesArray.some(q => q.get('bancoId')?.value === id);
+  }
+
+  abrirBanco(): void {
+    this.bancoAberto.set(true);
+    if (!this.bancoResultado()) this.consultas.next(0);
+  }
+
+  filtrarBanco(campo: CampoBanco, valor: string): void {
+    this.bancoFiltro = { ...this.bancoFiltro, [campo]: valor || null };
+    for (const dependente of DEPENDENTES[campo] ?? []) this.bancoFiltro[dependente] = null;
+    this.consultas.next(0);
+  }
+
+  buscarNoBanco(texto: string): void {
+    this.bancoTexto = texto;
+    this.consultas.next(0);
+  }
+
+  limparBanco(): void {
+    this.bancoFiltro = { ...FILTRO_VAZIO };
+    this.bancoTexto = '';
+    this.consultas.next(0);
+  }
+
+  maisDoBanco(): void {
+    const atual = this.bancoResultado();
+    if (atual) this.consultas.next(atual.pagina + 1);
+  }
+
+  get bancoTemMais(): boolean {
+    const atual = this.bancoResultado();
+    return !!atual && this.bancoItens().length < atual.total;
+  }
+
+  /** A opção escolhida continua na lista mesmo quando os outros filtros a zeram. */
+  opcoesDoBanco(campo: CampoBanco, lista: 'disciplinas' | 'especialidades' | 'assuntos' | 'bancas' | 'anos'): OpcaoSimulado[] {
+    const opcoes = this.bancoResultado()?.opcoes[lista] ?? [];
+    const escolhida = this.bancoFiltro[campo];
+    return escolhida && !opcoes.some(o => o.nome === escolhida) ? [{ nome: escolhida, questoes: 0 }, ...opcoes] : opcoes;
+  }
+
+  adicionarDoBanco(q: QuestaoDoBanco): void {
+    if (this.jaEscolhida(q.id)) return;
+    this.doBanco.set({ ...this.doBanco(), [q.id]: { enunciado: q.enunciado, alternativas: q.alternativas, origem: origemDe(q) } });
+    const grupo = this.criarQuestaoGroup({ ...novaQuestaoVazia(), bancoId: q.id });
+    const vazia = this.questoesArray.findIndex(g => !g.get('bancoId')?.value && !(g.get('statement')?.value ?? '').trim());
+    if (vazia >= 0) this.questoesForm.setControl(vazia, grupo); else this.questoesForm.push(grupo);
   }
 
   private preencherFormulario(prova: ProvaDetalheDTO): void {
@@ -105,6 +233,15 @@ export class CriarProvaComponent implements OnInit {
     });
 
     this.questoesForm.clear();
+    const doBanco: Record<string, ResumoDoBanco> = {};
+    for (const q of prova.questoes) {
+      if (q.bancoId) doBanco[q.bancoId] = {
+        enunciado: q.statement,
+        alternativas: [q.alternativeA, q.alternativeB, q.alternativeC, q.alternativeD, q.alternativeE],
+        origem: 'Banco DATECA',
+      };
+    }
+    this.doBanco.set(doBanco);
     if (prova.questoes.length === 0) {
       this.questoesForm.push(this.criarQuestaoGroup());
     } else {
@@ -130,7 +267,7 @@ export class CriarProvaComponent implements OnInit {
   }
 
   get questoesPreenchidas(): number {
-    return this.questoesArray.filter((q) => (q.get('statement')?.value ?? '').trim().length > 0).length;
+    return this.questoesArray.filter((q) => !!q.get('bancoId')?.value || (q.get('statement')?.value ?? '').trim().length > 0).length;
   }
 
   alternativeControl(index: number, letra: string): FormControl {
@@ -205,7 +342,17 @@ export class CriarProvaComponent implements OnInit {
   }
 
   get step3Valido(): boolean {
-    return this.datasValidas && this.duracaoValida && this.modoProvaValido;
+    return this.datasValidas && this.duracaoValida && this.modoProvaValido && this.desafioValido;
+  }
+
+  get desafio(): boolean {
+    return this.configuracaoForm.get('visibilidade')?.value === 'TODOS';
+  }
+
+  /** O desafio público tem as mesmas condições para todos: só o banco, tempo definido e encerramento. */
+  get desafioValido(): boolean {
+    const c = this.configuracaoForm;
+    return !this.desafio || (this.questoesDigitadas === 0 && !!c.get('duracaoMinutos')?.value && !!c.get('dataEncerramento')?.value);
   }
 
   get datasValidas(): boolean {
@@ -233,6 +380,7 @@ export class CriarProvaComponent implements OnInit {
 
   private questaoCompleta(q: FormGroup): boolean {
     const v = q.value;
+    if (v.bancoId) return true;
     return !!(v.statement?.trim() && v.alternativeA?.trim() && v.alternativeB?.trim()
       && v.alternativeC?.trim() && v.alternativeD?.trim() && v.alternativeE?.trim() && v.correctAnswer);
   }
@@ -290,10 +438,11 @@ export class CriarProvaComponent implements OnInit {
     this.saving.set(true);
     this.erroSalvar.set(null);
     const info = this.informacoesForm.value;
-    const config = this.configuracaoForm.value;
+    const config = this.configuracaoForm.getRawValue();
     const questoes: ProvaQuestaoForm[] = this.questoesArray
       .map((q) => q.value as ProvaQuestaoForm)
-      .filter((q) => q.statement.trim().length > 0);
+      .filter((q) => !!q.bancoId || q.statement.trim().length > 0)
+      .map((q) => q.bancoId ? { ...novaQuestaoVazia(), correctAnswer: null, comment: null, bancoId: q.bancoId } : q);
 
     const form: ProvaForm = {
       titulo: info.titulo,
@@ -321,9 +470,10 @@ export class CriarProvaComponent implements OnInit {
         this.saving.set(false);
         this.router.navigate(['/client/provas']);
       },
-      error: () => {
+      error: (e: HttpErrorResponse) => {
         this.saving.set(false);
-        this.erroSalvar.set('Não foi possível salvar a prova. Tente novamente.');
+        const mensagem = e.status >= 400 && e.status < 500 ? e.error?.message : null;
+        this.erroSalvar.set(mensagem || 'Não foi possível salvar a prova. Tente novamente.');
       }
     });
   }

@@ -96,7 +96,7 @@
 
     @for (q of p.questoes; track q.id ?? $index; let i = $index) {
       <mat-card class="question-view">
-        <div class="question-view__header">Questão {{ i + 1 }}</div>
+        <div class="question-view__header">Questão {{ i + 1 }}{{ q.bancoId ? ' · do banco' : '' }}</div>
         <p class="question-view__statement">{{ q.statement }}</p>
 
         @for (par of [['A', q.alternativeA], ['B', q.alternativeB], ['C', q.alternativeC], ['D', q.alternativeD], ['E', q.alternativeE]]; track par[0]) {
@@ -109,6 +109,9 @@
           </div>
         }
 
+        @if (q.bancoId) {
+          <p class="question-view__comment">O gabarito fica com o banco e só aparece para os participantes.</p>
+        }
         @if (q.comment) {
           <p class="question-view__comment">
             <strong>Comentário:</strong> {{ q.comment }}

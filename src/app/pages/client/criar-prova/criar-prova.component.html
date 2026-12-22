@@ -96,7 +96,27 @@
           <span class="section-badge">{{ questoesPreenchidas }} questões</span>
         </div>
 
+        <p class="field-hint">Digite suas questões ou escolha do banco DATECA. Questões digitadas só aparecem nas suas provas.</p>
+
         @for (q of questoesArray; track q; let i = $index) {
+          @if (ehDoBanco(i)) {
+            <div class="question-card question-card--banco">
+              <div class="question-card__header">
+                <span>Questão {{ i + 1 }} · do banco</span>
+                <button type="button" class="question-card__remove" (click)="removerQuestao(i)" aria-label="Remover questão">
+                  <mat-icon aria-hidden="false" fontIcon="close"></mat-icon>
+                </button>
+              </div>
+              @if (resumoDoBanco(i); as r) {
+                <small class="banco-origem">{{ r.origem }}</small>
+                <p class="banco-enunciado">{{ r.enunciado }}</p>
+                <ol class="banco-alternativas" type="A">
+                  @for (alt of r.alternativas; track $index) { @if (alt) { <li>{{ alt }}</li> } }
+                </ol>
+              }
+              <small class="field-hint">O gabarito fica com o banco e só aparece para os participantes.</small>
+            </div>
+          } @else {
           <div class="question-card">
             <div class="question-card__header">
               <span>Questão {{ i + 1 }}</span>
@@ -118,12 +138,68 @@
             <label for="comentario-{{ i }}" class="field-label">Comentário da resposta</label>
             <textarea id="comentario-{{ i }}" class="field-textarea field-textarea--sm" [formControl]="commentControl(i)" placeholder="Explique a resposta correta..."></textarea>
           </div>
+          }
         }
 
-        <button type="button" class="add-question-btn" (click)="adicionarQuestao()">
-          <mat-icon aria-hidden="false" fontIcon="add"></mat-icon>
-          Adicionar Questão
-        </button>
+        <div class="add-question-row">
+          <button type="button" class="add-question-btn" (click)="adicionarQuestao()">
+            <mat-icon aria-hidden="false" fontIcon="add"></mat-icon>
+            Digitar questão
+          </button>
+          <button type="button" class="add-question-btn" (click)="abrirBanco()" [attr.aria-expanded]="bancoAberto()">
+            <mat-icon aria-hidden="false" fontIcon="library_books"></mat-icon>
+            Escolher do banco
+          </button>
+        </div>
+
+        @if (bancoAberto()) {
+          <section class="banco" aria-labelledby="banco-titulo">
+            <h3 id="banco-titulo" class="banco__titulo">Banco DATECA</h3>
+            <div class="banco__filtros">
+              <label class="banco__campo banco__campo--texto">
+                <span class="field-label">Buscar no enunciado</span>
+                <input #texto class="field-input" type="search" [value]="bancoTexto" placeholder="Ex.: insuficiência cardíaca"
+                  (keydown.enter)="buscarNoBanco(texto.value)">
+              </label>
+              <button type="button" class="banco__buscar" (click)="buscarNoBanco(texto.value)">Buscar</button>
+              @for (c of camposBanco; track c.campo) {
+                <label class="banco__campo">
+                  <span class="field-label">{{ c.rotulo }}</span>
+                  <select class="field-input" [value]="bancoFiltro[c.campo] ?? ''" (change)="filtrarBanco(c.campo, $any($event.target).value)">
+                    <option value="">Todas</option>
+                    @for (o of opcoesDoBanco(c.campo, c.lista); track o.nome) {
+                      <option [value]="o.nome" [selected]="o.nome === bancoFiltro[c.campo]">{{ o.nome }} ({{ o.questoes }})</option>
+                    }
+                  </select>
+                </label>
+              }
+            </div>
+            <p class="banco__status" role="status">
+              @if (bancoCarregando()) { Consultando o banco… }
+              @else if (bancoResultado(); as r) {
+                {{ r.total }} {{ r.total === 1 ? 'questão encontrada' : 'questões encontradas' }}.
+                @if (r.total === 0) { <button type="button" class="link-btn" (click)="limparBanco()">Limpar filtros</button> }
+              }
+            </p>
+            @if (bancoErro()) { <p class="field-error" role="alert">{{ bancoErro() }}</p> }
+            <ul class="banco__lista">
+              @for (item of bancoItens(); track item.id) {
+                <li class="banco__item">
+                  <div>
+                    <small class="banco-origem">{{ item.banca || 'Banco DATECA' }}{{ item.ano ? ' · ' + item.ano : '' }} · {{ item.especialidade || item.disciplina }}{{ item.assunto ? ' · ' + item.assunto : '' }}</small>
+                    <p class="banco-enunciado banco-enunciado--curto">{{ item.enunciado }}</p>
+                  </div>
+                  <button type="button" class="banco__adicionar" [disabled]="jaEscolhida(item.id)" (click)="adicionarDoBanco(item)">
+                    {{ jaEscolhida(item.id) ? 'Adicionada' : 'Adicionar' }}
+                  </button>
+                </li>
+              }
+            </ul>
+            @if (bancoTemMais) {
+              <button type="button" class="add-question-btn" [disabled]="bancoCarregando()" (click)="maisDoBanco()">Mostrar mais</button>
+            }
+          </section>
+        }
       </div>
     }
 
@@ -169,13 +245,13 @@
           <div class="field-col">
             <span class="field-label">Gabarito</span>
             <label class="modo-prova">
-              <input type="checkbox" formControlName="gabaritoAoFinal">
+              <input type="checkbox" formControlName="gabaritoAoFinal" aria-describedby="modoProvaAjuda">
               <span>
                 <strong>Modo prova</strong>
-                <small>Nota, gabarito e ranking só aparecem depois do encerramento.</small>
+                <small id="modoProvaAjuda">{{ desafio ? 'Obrigatório no desafio público.' : 'Nota, gabarito e ranking só aparecem depois do encerramento.' }}</small>
               </span>
             </label>
-            @if (!modoProvaValido) {
+            @if (!modoProvaValido && !desafio) {
               <div class="field-error">O modo prova precisa de uma data de encerramento.</div>
             }
           </div>
@@ -183,35 +259,36 @@
 
         <span class="field-label">Quem pode participar</span>
         <div class="visibility-options">
-          <button type="button" class="visibility-card" [class.visibility-card--active]="configuracaoForm.get('visibilidade')?.value === 'TODOS'"
-            (click)="configuracaoForm.patchValue({visibilidade: 'TODOS'})">
-            <span class="visibility-card__radio"></span>
-            <span class="visibility-card__text">
-              <strong>Todos os usuários</strong>
-              <small>Qualquer pessoa na plataforma pode participar.</small>
-            </span>
-          </button>
           <button type="button" class="visibility-card" [class.visibility-card--active]="configuracaoForm.get('visibilidade')?.value === 'AMIGOS'"
+            [attr.aria-pressed]="configuracaoForm.get('visibilidade')?.value === 'AMIGOS'"
             (click)="configuracaoForm.patchValue({visibilidade: 'AMIGOS'})">
             <span class="visibility-card__radio"></span>
             <span class="visibility-card__text">
               <strong>Somente amigos</strong>
-              <small>Apenas seus amigos têm acesso.</small>
+              <small>Para estudar com colegas. Aceita questões digitadas e do banco.</small>
             </span>
           </button>
-          <button type="button" class="visibility-card" [class.visibility-card--active]="configuracaoForm.get('visibilidade')?.value === 'GRUPO'"
-            (click)="configuracaoForm.patchValue({visibilidade: 'GRUPO'})">
+          <button type="button" class="visibility-card" [class.visibility-card--active]="desafio"
+            [attr.aria-pressed]="desafio"
+            (click)="configuracaoForm.patchValue({visibilidade: 'TODOS'})">
             <span class="visibility-card__radio"></span>
             <span class="visibility-card__text">
-              <strong>Grupo específico</strong>
-              <small>Apenas membros de um grupo selecionado.</small>
+              <strong>Desafio público</strong>
+              <small>Qualquer pessoa da plataforma participa. Só questões do banco, o mesmo tempo para todos e uma tentativa.</small>
             </span>
           </button>
         </div>
-        @if (configuracaoForm.get('visibilidade')?.value === 'GRUPO') {
-          <div class="field-hint">
-            Criação de grupos em breve — por enquanto a prova ficará visível para todos os usuários.
-          </div>
+        @if (desafio) {
+          <ul class="desafio-regras">
+            <li [class.desafio-regras--falta]="questoesDigitadas > 0">
+              {{ questoesDigitadas > 0 ? 'Remova ' + (questoesDigitadas === 1 ? 'a questão digitada' : 'as ' + questoesDigitadas + ' questões digitadas') + ' ou escolha Somente amigos.' : 'Todas as questões são do banco.' }}
+            </li>
+            <li [class.desafio-regras--falta]="!configuracaoForm.get('duracaoMinutos')?.value">Defina o tempo para responder.</li>
+            <li [class.desafio-regras--falta]="!configuracaoForm.get('dataEncerramento')?.value">Defina a data de encerramento. O gabarito e o ranking saem depois dela.</li>
+          </ul>
+          <p class="field-hint">Você não participa do próprio desafio. Os pontos não contam no ranking geral.</p>
+        } @else {
+          <p class="field-hint">Os pontos desta prova não contam no ranking geral.</p>
         }
       </form>
     }
@@ -234,7 +311,7 @@
         </div>
         <div class="summary-row">
           <span class="summary-label">Questões</span>
-          <span class="summary-value">{{ questoesPreenchidas }} questões</span>
+          <span class="summary-value">{{ questoesPreenchidas }} questões{{ questoesDoBanco ? ' (' + questoesDoBanco + ' do banco)' : '' }}</span>
         </div>
         <div class="summary-row">
           <span class="summary-label">Abertura</span>

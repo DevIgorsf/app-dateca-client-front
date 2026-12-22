@@ -2,11 +2,18 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { ProvaAlternative, ProvaDetalheDTO, ProvaForm, ProvaRankingDTO, ProvaResumoDTO } from 'src/app/interfaces/prova';
+import { HttpParams } from '@angular/common/http';
+import { BancoParaProva, MotivoDenuncia, ProvaAlternative, ProvaDetalheDTO, ProvaForm, ProvaRankingDTO, ProvaResumoDTO } from 'src/app/interfaces/prova';
+import { FiltroSimulado } from 'src/app/interfaces/simulado';
 
 const API = environment.ApiUrl;
 
 export const DISCIPLINAS = [
+  'Clínica médica',
+  'Cirurgia',
+  'Pediatria',
+  'Ginecologia e obstetrícia',
+  'Medicina preventiva e social',
   'Matemática',
   'Física',
   'Química',
@@ -58,5 +65,19 @@ export class ProvaService {
 
   excluirProva(id: string): Observable<void> {
     return this.http.delete<void>(`${API}/prova/${id}`);
+  }
+
+  /** Banco oficial para montar a prova, sem o gabarito. Só os filtros preenchidos vão na consulta. */
+  banco(filtro: Partial<FiltroSimulado>, texto: string, pagina: number): Observable<BancoParaProva> {
+    let params = new HttpParams().set('pagina', pagina);
+    for (const [campo, valor] of Object.entries(filtro)) {
+      if (valor !== null && valor !== undefined && valor !== '') params = params.set(campo, String(valor));
+    }
+    if (texto.trim()) params = params.set('texto', texto.trim());
+    return this.http.get<BancoParaProva>(`${API}/prova/banco`, { params });
+  }
+
+  denunciar(id: string, motivo: MotivoDenuncia, detalhe: string): Observable<void> {
+    return this.http.post<void>(`${API}/prova/${id}/denuncia`, { motivo, detalhe: detalhe.trim() || null });
   }
 }

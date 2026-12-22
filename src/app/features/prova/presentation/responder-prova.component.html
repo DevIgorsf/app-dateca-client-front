@@ -4,6 +4,9 @@
   @if (prova(); as p) {
     <h1>{{ p.titulo }}</h1>
     @if (p.descricao) { <p class="descricao">{{ p.descricao }}</p> }
+    @if (p.desafio) {
+      <p class="desafio">Desafio público criado por um aluno: o mesmo tempo para todos, uma tentativa e gabarito no encerramento. Não soma pontos no ranking geral.</p>
+    }
   }
 
   @if (resultado(); as r) {
@@ -101,6 +104,8 @@
   }
 
   @if (erro()) { <p role="alert">{{ erro() }}</p> }
+
+  @if (prova()?.deAluno) { <app-denuncia-prova [prova]="prova()!.id" /> }
 
   @if (ranking(); as lista) {
     <h2>Ranking da prova</h2>

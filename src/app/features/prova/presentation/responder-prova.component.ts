@@ -6,10 +6,11 @@ import { QuestaoAlternativasComponent } from 'src/app/shared/components/questao-
 import { RelatoComponent } from 'src/app/shared/components/relato.component';
 import { formatarDataHoraLocal } from 'src/app/shared/utils/cronometro';
 import { TentativaFachada } from '../application/tentativa.fachada';
+import { DenunciaProvaComponent } from './denuncia-prova.component';
 
 @Component({
   selector: 'app-responder-prova',
-  imports: [RelatoComponent, RouterLink, MatButtonModule, QuestaoAlternativasComponent],
+  imports: [RelatoComponent, RouterLink, MatButtonModule, QuestaoAlternativasComponent, DenunciaProvaComponent],
   providers: [TentativaFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './responder-prova.component.html',

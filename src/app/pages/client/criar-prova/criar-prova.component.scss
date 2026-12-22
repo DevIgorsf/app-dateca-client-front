@@ -604,3 +604,141 @@
     outline-offset: 2px;
   }
 }
+
+.add-question-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.question-card--banco {
+  background: #f8fbff;
+  border-color: #b6d4ff;
+}
+
+.banco-origem {
+  display: block;
+  color: #4b5563;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.banco-enunciado {
+  margin: 0 0 8px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.banco-enunciado--curto {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.banco-alternativas {
+  margin: 0 0 8px;
+  padding-left: 24px;
+
+  li { padding: 2px 0; overflow-wrap: anywhere; }
+}
+
+.banco {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.banco__titulo {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.banco__filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.banco__campo {
+  display: block;
+  min-width: 0;
+
+  .field-input { width: 100%; }
+}
+
+.banco__campo--texto {
+  grid-column: span 2;
+}
+
+.banco__buscar,
+.banco__adicionar {
+  border: 1px solid rgb(0, 119, 255);
+  border-radius: 10px;
+  background: #fff;
+  color: rgb(0, 119, 255);
+  font-weight: 700;
+  padding: 10px 16px;
+  cursor: pointer;
+
+  &:disabled {
+    border-color: #d0d5dd;
+    color: #6b7280;
+    cursor: default;
+  }
+}
+
+.banco__status {
+  margin: 16px 0 8px;
+  color: #4b5563;
+}
+
+.banco__lista {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.banco__item {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  > div { min-width: 0; }
+  .banco__adicionar { flex-shrink: 0; }
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  color: rgb(0, 119, 255);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.desafio-regras {
+  margin: 12px 0 4px;
+  padding-left: 20px;
+  color: #1f7a4d;
+
+  li { padding: 2px 0; }
+}
+
+.desafio-regras--falta {
+  color: #b45309;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .banco__campo--texto { grid-column: auto; }
+  .banco__item { flex-direction: column; }
+}

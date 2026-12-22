@@ -6,14 +6,14 @@ export function provaStatusClass(status: ProvaStatus): string {
     case 'Agendado': return 'badge--agendado';
     case 'Ativo': return 'badge--ativo';
     case 'Encerrado': return 'badge--encerrado';
+    case 'Retirada': return 'badge--retirada';
   }
 }
 
 export function provaVisibilidadeLabel(visibilidade: ProvaVisibilidade): string {
   switch (visibilidade) {
-    case 'AMIGOS': return 'Somente amigos';
+    case 'AMIGOS': case 'GRUPO': return 'Somente amigos';
     case 'TURMA': return 'Turma';
-      case 'GRUPO': return 'Grupo específico';
-    default: return 'Todos os usuários';
+    default: return 'Desafio público';
   }
 }
