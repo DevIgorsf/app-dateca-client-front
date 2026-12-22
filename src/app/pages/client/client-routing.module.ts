@@ -43,6 +43,11 @@ const routes: Routes = [
         loadComponent: () => import('../../features/plano/presentation/meu-plano.component').then(m => m.MeuPlanoComponent),
       },
       {
+        path: 'ao-vivo',
+        title: 'DATECA | Aula ao vivo',
+        loadComponent: () => import('../../features/ao-vivo/presentation/aula-ao-vivo.component').then(m => m.AulaAoVivoComponent),
+      },
+      {
         path: 'turmas',
         title: 'DATECA | Turmas',
         loadComponent: () => import('../../features/turmas/presentation/turmas.component').then(m => m.TurmasComponent),
