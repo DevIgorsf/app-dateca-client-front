@@ -1,3 +1,4 @@
+import { EMAIL_DO_CONVITE } from 'src/app/features/instituicao/domain/instituicao';
 import { ChangeDetectorRef, Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CadastroService } from 'src/app/service/cadastro/cadastro.service';
@@ -43,6 +44,9 @@ export class SignupComponent {
       phone: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]]
     });
+    // Veio do link de um convite: a conta nova precisa do mesmo e-mail para receber o convite.
+    const doConvite = sessionStorage.getItem(EMAIL_DO_CONVITE);
+    if (doConvite) this.alunoForm.patchValue({ email: doConvite });
   }
 
   onSubmit() {
@@ -51,7 +55,10 @@ export class SignupComponent {
     if (!this.enviando && this.alunoForm.valid) {
       this.enviando = true;
       this.cadastroService.cadastrar(this.alunoForm.value).subscribe({
-        next: () => this.router.navigate(['/login']),
+        next: () => {
+          sessionStorage.removeItem(EMAIL_DO_CONVITE);
+          void this.router.navigate(['/login']);
+        },
         error: (error) => {
           this.changeDetector.markForCheck();
           this.enviando = false;
