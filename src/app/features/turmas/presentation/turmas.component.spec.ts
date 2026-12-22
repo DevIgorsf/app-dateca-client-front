@@ -89,6 +89,17 @@ describe('TurmasComponent', () => {
     expect(tela.querySelectorAll('article').length).toBe(1);
   });
 
+  it('mostra a instituição da turma e a recusa de quem não tem vaga nela', async () => {
+    painel().flush({ turmas: [{ ...turma, nomeDaInstituicao: 'Hospital Escola' }], provas: [] });
+    await mostrar();
+    expect(tela.querySelector('article')?.textContent).toContain('Redes · 2026/2 · Hospital Escola');
+    await entrar(convite);
+    http.expectOne(api + '/entrar').flush({ message: 'Esta turma é de Hospital Escola e só aceita alunos com vaga nela e contrato vigente.' },
+      { status: 409, statusText: 'Conflict' });
+    await mostrar();
+    expect(tela.querySelector('[role=alert]')?.textContent).toContain('só aceita alunos com vaga nela');
+  });
+
   it('sai da turma depois de confirmar', async () => {
     await abrir();
     botao('Sair da turma').click();

@@ -10,7 +10,7 @@
 @if (painel(); as dados) {
   @for (t of dados.turmas; track t.id) {
     <article>
-      <div><h3>{{ t.nome }} {{ t.ativa ? '' : '· Arquivada' }}</h3>{{ t.disciplina }} · {{ t.periodo }}</div>
+      <div><h3>{{ t.nome }} {{ t.ativa ? '' : '· Arquivada' }}</h3>{{ t.disciplina }} · {{ t.periodo }}@if (t.nomeDaInstituicao) { · {{ t.nomeDaInstituicao }} }</div>
       <button class="secundario" [disabled]="ocupado()" (click)="saida = t; confirmar.showModal()">Sair da turma</button>
     </article>
   } @empty { <p>Você ainda não participa de nenhuma turma. Peça um convite ao professor.</p> }

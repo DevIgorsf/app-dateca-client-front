@@ -4,6 +4,8 @@ export interface Turma {
   periodo: string;
   disciplina: string;
   ativa: boolean;
+  /** Nome da instituição dona da turma. Nulo ou ausente na turma do próprio professor. */
+  nomeDaInstituicao?: string | null;
 }
 
 export const SITUACOES = {
