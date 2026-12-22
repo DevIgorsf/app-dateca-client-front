@@ -12,6 +12,7 @@ import { EmptyStateComponent } from 'src/app/shared/components/empty-state/empty
 import { MyPositionCardComponent } from 'src/app/shared/components/my-position-card/my-position-card.component';
 import { ProgressoService } from 'src/app/service/progresso/progresso.service';
 import { LigaDaTurma, MetaDaTurma, RankingDePontos, RankingSemanal } from 'src/app/interfaces/progresso';
+import { PlacarDasFaculdadesComponent } from 'src/app/features/faculdade/presentation/placar-das-faculdades.component';
 import { getAvatarColor, getInitials } from 'src/app/shared/utils/avatar.util';
 
 const FRIENDS_PAGE_SIZE = 100;
@@ -25,7 +26,8 @@ const FRIENDS_PAGE_SIZE = 100;
     RankingListComponent,
     RankingSkeletonComponent,
     EmptyStateComponent,
-    MyPositionCardComponent
+    MyPositionCardComponent,
+    PlacarDasFaculdadesComponent
 ],
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './pontuacao.component.html',

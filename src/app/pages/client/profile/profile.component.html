@@ -121,6 +121,101 @@
         </p>
       </section>
     }
+
+    @if (!faculdade.indisponivel() && faculdade.carregada()) {
+      <section class="faculdade" aria-labelledby="faculdade-title">
+        <header>
+          <mat-icon>school</mat-icon>
+          <h2 id="faculdade-title">Faculdade</h2>
+        </header>
+        <p>Onde você estuda ou se formou. Seus pontos somam para ela no placar faculdade contra faculdade.</p>
+        @if (faculdade.escolha(); as f) {
+          @if (!trocandoFaculdade()) {
+            <div class="atual">
+              <strong>{{ f.nome }}</strong>
+              @if (detalhe(f)) { <span>{{ detalhe(f) }}</span> }
+              @if (!f.aprovada) { <em class="analise">Em análise</em> }
+            </div>
+            @if (!f.aprovada) {
+              <p>A equipe do DATECA confere a sugestão antes de ela entrar no placar.</p>
+            }
+            <div class="acoes">
+              <button type="button" class="retry" (click)="trocandoFaculdade.set(true)" [disabled]="faculdade.salvando()">Trocar</button>
+              <button type="button" class="link" (click)="faculdade.remover()" [disabled]="faculdade.salvando()">Remover</button>
+            </div>
+          }
+        }
+        @if (!faculdade.escolha() || trocandoFaculdade()) {
+          <form class="busca" role="search" (ngSubmit)="faculdade.buscar(busca.value)">
+            <label for="busca-faculdade">Buscar faculdade</label>
+            <div class="linha">
+              <input id="busca-faculdade" class="form-item" #busca name="busca" autocomplete="off"
+                placeholder="Nome, sigla ou cidade">
+              <button type="submit" class="retry" [disabled]="faculdade.buscando()">
+                {{ faculdade.buscando() ? 'Buscando…' : 'Buscar' }}
+              </button>
+            </div>
+          </form>
+          @if (faculdade.resultados(); as lista) {
+            @if (lista.length) {
+              <ul class="resultados" aria-label="Faculdades encontradas">
+                @for (opcao of lista; track opcao.id) {
+                  <li>
+                    <span><strong>{{ opcao.nome }}</strong>
+                      @if (detalhe(opcao)) { <span>{{ detalhe(opcao) }}</span> }</span>
+                    <button type="button" class="retry" (click)="escolherFaculdade(opcao)" [disabled]="faculdade.salvando()">Escolher</button>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p role="status">Nenhuma faculdade encontrada.</p>
+            }
+          }
+          @if (!sugerindo()) {
+            <button type="button" class="link" (click)="sugerindo.set(true)">Não encontrou? Sugira sua faculdade</button>
+          } @else {
+            <form [formGroup]="sugestao" (ngSubmit)="sugerirFaculdade()" aria-label="Sugerir faculdade">
+              <div>
+                <label for="sugestao-nome">Nome da faculdade</label>
+                <input id="sugestao-nome" class="form-item" formControlName="nome" maxlength="160"
+                  placeholder="Nome completo, sem abreviar" required>
+                @if (sugestao.controls.nome.touched && sugestao.controls.nome.invalid) {
+                  <small role="alert">Informe o nome da faculdade.</small>
+                }
+              </div>
+              <div class="pair">
+                <div>
+                  <label for="sugestao-sigla">Sigla</label>
+                  <input id="sugestao-sigla" class="form-item" formControlName="sigla" maxlength="30" placeholder="Opcional">
+                </div>
+                <div>
+                  <label for="sugestao-uf">UF</label>
+                  <select id="sugestao-uf" class="form-item" formControlName="uf">
+                    <option value="">—</option>
+                    @for (uf of ufs; track uf) { <option [value]="uf">{{ uf }}</option> }
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="sugestao-cidade">Cidade</label>
+                <input id="sugestao-cidade" class="form-item" formControlName="cidade" maxlength="80" placeholder="Opcional">
+              </div>
+              <footer>
+                <button type="button" class="link" (click)="sugerindo.set(false)">Cancelar</button>
+                <button type="submit" class="login-button" [disabled]="faculdade.salvando()">
+                  {{ faculdade.salvando() ? 'Enviando…' : 'Enviar sugestão' }}
+                </button>
+              </footer>
+            </form>
+          }
+          @if (trocandoFaculdade()) {
+            <button type="button" class="link" (click)="trocandoFaculdade.set(false)">Manter a faculdade atual</button>
+          }
+        }
+        @if (faculdade.erro()) { <p role="alert" class="erro">{{ faculdade.erro() }}</p> }
+        @if (faculdade.aviso()) { <p role="status" class="aviso">{{ faculdade.aviso() }}</p> }
+      </section>
+    }
   </div>
 </main>
 </div>

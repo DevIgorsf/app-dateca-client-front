@@ -1,6 +1,6 @@
 import { UserService } from 'src/app/service/auth/user.service';
 import { Router } from '@angular/router';
-import { ChangeDetectorRef, ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, ChangeDetectionStrategy, Component, OnInit, effect, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ThemeService } from 'src/app/shared/auth-layout/theme.service';
 import { finalize } from 'rxjs';
@@ -9,13 +9,16 @@ import { NotificationService } from 'src/app/service/notification.service';
 import { StudentService } from 'src/app/service/student/student.service';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { FaculdadeDoPerfilFachada } from 'src/app/features/faculdade/application/faculdade-do-perfil.fachada';
+import { Faculdade, UFS, detalheDaFaculdade } from 'src/app/features/faculdade/domain/faculdade';
 
 @Component({
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [MatIcon, FormsModule, ReactiveFormsModule, RouterLink]
+    imports: [MatIcon, FormsModule, ReactiveFormsModule, RouterLink],
+    providers: [FaculdadeDoPerfilFachada]
 })
 export class ProfileComponent implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);
@@ -55,8 +58,41 @@ export class ProfileComponent implements OnInit {
   aparecer: boolean | null = null;
   mudandoRanking = false;
 
+  readonly faculdade = inject(FaculdadeDoPerfilFachada);
+  readonly trocandoFaculdade = signal(false);
+  readonly sugerindo = signal(false);
+  readonly ufs = UFS;
+  readonly detalhe = detalheDaFaculdade;
+  readonly sugestao = this.fb.group({
+    nome: ['', [Validators.required, Validators.pattern(/\S.*\S.*\S/), Validators.maxLength(160)]],
+    sigla: ['', Validators.maxLength(30)],
+    cidade: ['', Validators.maxLength(80)],
+    uf: [''],
+  });
+
+  constructor() {
+    // Depois de escolher, sugerir ou remover, a seção volta a mostrar a faculdade salva.
+    effect(() => {
+      this.faculdade.escolha();
+      this.trocandoFaculdade.set(false);
+      this.sugerindo.set(false);
+    });
+  }
+
   ngOnInit() {
     this.carregar();
+    this.faculdade.carregar();
+  }
+
+  escolherFaculdade(opcao: Faculdade) {
+    this.faculdade.escolher(opcao);
+  }
+
+  sugerirFaculdade() {
+    this.sugestao.markAllAsTouched();
+    if (this.sugestao.invalid || this.faculdade.salvando()) return;
+    const { nome, sigla, cidade, uf } = this.sugestao.getRawValue();
+    this.faculdade.sugerir({ nome: nome.trim(), sigla: sigla.trim() || null, cidade: cidade.trim() || null, uf: uf || null });
   }
 
   carregar() {

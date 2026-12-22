@@ -178,6 +178,29 @@ button:focus-visible { outline: 2px solid var(--app-brand); outline-offset: 2px;
   background: color-mix(in srgb, var(--app-accent-violet) 14%, transparent);
 }
 
+.faculdade {
+  gap: 0.875rem;
+
+  header { margin-bottom: 0.5rem; }
+  .atual { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; color: var(--app-text); }
+  .atual span, .resultados span span { color: var(--app-text-muted); font-size: 0.9rem; }
+  .analise { font-style: normal; font-size: 0.8rem; padding: 0.125rem 0.5rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--app-accent-violet) 14%, transparent); color: var(--app-accent-violet); }
+  .acoes, .linha { display: flex; gap: 0.75rem; align-items: center; }
+  .linha input { flex: 1; min-width: 0; }
+  .retry { margin-top: 0; }
+  .link { align-self: flex-start; padding: 0; color: var(--app-brand-strong); background: none; border: 0;
+    font: inherit; font-weight: 500; text-decoration: underline; }
+  .resultados { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .resultados li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+    padding: 0.625rem 0.75rem; border: 1px solid var(--app-border); border-radius: var(--app-radius-sm); }
+  .resultados li > span { display: flex; flex-direction: column; }
+  .erro { color: var(--app-danger); }
+  .aviso { color: var(--app-text); }
+  footer { gap: 1rem; }
+  button:disabled { opacity: 0.6; cursor: default; }
+}
+
 .toggle {
   display: flex;
   align-items: center;

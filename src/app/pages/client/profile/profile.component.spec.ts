@@ -26,6 +26,29 @@ describe('ProfileComponent', () => {
 
   afterEach(() => http.verify());
 
+  const ufpe = { id: 7, nome: 'Universidade Federal de Pernambuco', sigla: 'UFPE', cidade: 'Recife', uf: 'PE', aprovada: true };
+
+  async function estabilizar() {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  function semFaculdade() {
+    http.expectOne(`${API}/aluno/faculdade`).flush({ faculdade: null });
+  }
+
+  function botao(texto: string) {
+    return [...fixture.nativeElement.querySelectorAll('.faculdade button') as NodeListOf<HTMLButtonElement>]
+      .find(b => b.textContent?.includes(texto)) as HTMLButtonElement;
+  }
+
+  function digitar(seletor: string, valor: string) {
+    const campo = fixture.nativeElement.querySelector(seletor) as HTMLInputElement | HTMLSelectElement;
+    campo.value = valor;
+    campo.dispatchEvent(new Event(campo instanceof HTMLSelectElement ? 'change' : 'input'));
+  }
+
   function perfil(rankingOculto: boolean) {
     http.expectOne(`${API}/aluno/perfil`).flush({
       id: 1, registrationNumber: 123, name: 'Ana', phone: '1', email: 'ana@example.org', semester: 1, rankingOculto,
@@ -36,11 +59,13 @@ describe('ProfileComponent', () => {
 
   it('should create', () => {
     http.expectOne(`${API}/aluno/perfil`).flush(null);
+    semFaculdade();
     expect(component).toBeTruthy();
   });
 
   it('sai dos rankings e explica o que muda', () => {
     const caixa = perfil(false);
+    semFaculdade();
     expect(caixa.checked).toBeTrue();
     caixa.click();
     fixture.detectChanges();
@@ -54,6 +79,7 @@ describe('ProfileComponent', () => {
 
   it('volta a caixa quando a gravação falha', () => {
     const caixa = perfil(true);
+    semFaculdade();
     expect(caixa.checked).toBeFalse();
     caixa.click();
     fixture.detectChanges();
@@ -61,5 +87,63 @@ describe('ProfileComponent', () => {
     fixture.detectChanges();
     expect(caixa.checked).toBeFalse();
     expect(component.aparecer).toBeFalse();
+  });
+
+  it('escolhe a faculdade pela busca e pode trocar', async () => {
+    perfil(false);
+    semFaculdade();
+    await estabilizar();
+    digitar('#busca-faculdade', 'recife');
+    (fixture.nativeElement.querySelector('form.busca') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    const busca = http.expectOne(r => r.url === `${API}/faculdades`);
+    expect(busca.request.params.get('busca')).toBe('recife');
+    busca.flush([ufpe]);
+    await estabilizar();
+    expect(fixture.nativeElement.querySelector('.resultados').textContent).toContain('UFPE · Recife/PE');
+    botao('Escolher').click();
+    const pedido = http.expectOne({ method: 'PUT', url: `${API}/aluno/faculdade` });
+    expect(pedido.request.body).toEqual({ faculdade: 7 });
+    pedido.flush({ faculdade: ufpe });
+    await estabilizar();
+    const secao = fixture.nativeElement.querySelector('.faculdade') as HTMLElement;
+    expect(secao.querySelector('.atual')?.textContent).toContain('Universidade Federal de Pernambuco');
+    expect(secao.textContent).not.toContain('Em análise');
+    expect(secao.querySelector('#busca-faculdade')).toBeNull();
+    expect(secao.querySelector('[role=status]')?.textContent).toContain('Faculdade salva.');
+    botao('Trocar').click();
+    await estabilizar();
+    expect(secao.querySelector('#busca-faculdade')).not.toBeNull();
+  });
+
+  it('sugere a faculdade que não está no catálogo', async () => {
+    perfil(false);
+    semFaculdade();
+    await estabilizar();
+    botao('Sugira sua faculdade').click();
+    await estabilizar();
+    botao('Enviar sugestão').click();
+    await estabilizar();
+    expect(fixture.nativeElement.querySelector('.faculdade [role=alert]')?.textContent).toContain('Informe o nome');
+    digitar('#sugestao-nome', '  Faculdade Nova de Natal ');
+    digitar('#sugestao-uf', 'RN');
+    botao('Enviar sugestão').click();
+    const pedido = http.expectOne({ method: 'PUT', url: `${API}/aluno/faculdade` });
+    expect(pedido.request.body).toEqual({ sugestao: { nome: 'Faculdade Nova de Natal', sigla: null, cidade: null, uf: 'RN' } });
+    pedido.flush({ faculdade: { id: 9, nome: 'Faculdade Nova de Natal', sigla: null, cidade: null, uf: 'RN', aprovada: false } });
+    await estabilizar();
+    const secao = fixture.nativeElement.querySelector('.faculdade') as HTMLElement;
+    expect(secao.querySelector('.atual')?.textContent).toContain('Em análise');
+    expect(secao.querySelector('[role=status]')?.textContent).toContain('quando a equipe do DATECA aprovar');
+    expect(secao.querySelector('#sugestao-nome')).toBeNull();
+  });
+
+  it('remove a faculdade do perfil', async () => {
+    perfil(false);
+    http.expectOne(`${API}/aluno/faculdade`).flush({ faculdade: ufpe });
+    await estabilizar();
+    botao('Remover').click();
+    http.expectOne({ method: 'DELETE', url: `${API}/aluno/faculdade` }).flush({ faculdade: null });
+    await estabilizar();
+    expect(fixture.nativeElement.querySelector('#busca-faculdade')).not.toBeNull();
   });
 });
