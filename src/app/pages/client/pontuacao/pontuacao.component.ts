@@ -5,13 +5,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { StudentService } from 'src/app/service/student/student.service';
 import { FriendDTO, FriendshipService } from 'src/app/service/friendship/friendship.service';
-import { buildRankingEntries, RankingEntry, RankingResponse } from 'src/app/shared/utils/ranking.util';
+import { buildRankingEntries, entriesDePontos, RankingEntry, RankingResponse } from 'src/app/shared/utils/ranking.util';
 import { RankingListComponent } from 'src/app/shared/components/ranking-list/ranking-list.component';
 import { RankingSkeletonComponent } from 'src/app/shared/components/ranking-skeleton/ranking-skeleton.component';
 import { EmptyStateComponent } from 'src/app/shared/components/empty-state/empty-state.component';
 import { MyPositionCardComponent } from 'src/app/shared/components/my-position-card/my-position-card.component';
 import { ProgressoService } from 'src/app/service/progresso/progresso.service';
-import { RankingSemanal } from 'src/app/interfaces/progresso';
+import { LigaDaTurma, RankingDePontos, RankingSemanal } from 'src/app/interfaces/progresso';
 import { getAvatarColor, getInitials } from 'src/app/shared/utils/avatar.util';
 
 const FRIENDS_PAGE_SIZE = 100;
@@ -45,9 +45,20 @@ export class PontuacaoComponent implements OnInit {
   protected semanaEntries = signal<RankingEntry[]>([]);
   protected semanaLoading = signal(true);
   protected semana = signal<RankingSemanal | null>(null);
-  /** Professores e administradores não têm ranking semanal (só alunos). */
+  /** Professores e administradores não têm ranking semanal, do mês nem liga (só alunos). */
   protected semanaOculta = signal(false);
   protected mySemanaEntry = computed(() => this.semanaEntries().find((entry) => entry.isCurrentUser) ?? null);
+
+  protected mes = signal<RankingDePontos | null>(null);
+  protected mesLoading = signal(true);
+  protected mesEntries = computed(() => entriesDePontos(this.mes()?.linhas ?? []));
+
+  protected liga = signal<LigaDaTurma | null>(null);
+  protected ligaLoading = signal(true);
+  protected ligaEntries = computed(() => entriesDePontos(this.liga()?.ranking?.linhas ?? []));
+
+  /** Quem saiu dos rankings vê a própria posição, mas os outros não o veem. */
+  protected rankingOculto = signal(false);
 
   protected myGeralEntry = computed(() => this.geralEntries().find((entry) => entry.isCurrentUser) ?? null);
   protected myAmigosEntry = computed(() => this.amigosEntries().find((entry) => entry.isCurrentUser) ?? null);
@@ -78,6 +89,16 @@ export class PontuacaoComponent implements OnInit {
       },
     });
 
+    this.progressoService.rankingMensal().subscribe({
+      next: (ranking) => {
+        this.mes.set(ranking);
+        this.mesLoading.set(false);
+      },
+      error: () => this.mesLoading.set(false),
+    });
+
+    this.carregarLiga();
+
     this.studentService.getRanking().subscribe({
       next: (response) => {
         this.rawGeralRanking = response || [];
@@ -93,6 +114,7 @@ export class PontuacaoComponent implements OnInit {
       next: (student) => {
         this.currentStudentName = student?.name;
         this.currentStudentPoints = student?.points ?? 0;
+        this.rankingOculto.set(!!student?.rankingOculto);
         this.studentLoaded = true;
         this.refreshGeralEntries();
         this.refreshAmigosEntries();
@@ -115,10 +137,28 @@ export class PontuacaoComponent implements OnInit {
     });
   }
 
+  protected trocarTurma(turma: string): void {
+    if (turma && turma !== this.liga()?.turma?.id) this.carregarLiga(turma);
+  }
+
   /** "2026-12-14" → "14/12". */
   protected dia(valor: string): string {
     const [, mes, d] = valor.split('-');
     return `${d}/${mes}`;
+  }
+
+  private carregarLiga(turma?: string): void {
+    this.ligaLoading.set(true);
+    this.progressoService.liga(turma).subscribe({
+      next: (liga) => {
+        this.liga.set(liga);
+        this.ligaLoading.set(false);
+      },
+      error: () => {
+        this.liga.set(null);
+        this.ligaLoading.set(false);
+      },
+    });
   }
 
   private refreshGeralEntries(): void {
@@ -131,11 +171,12 @@ export class PontuacaoComponent implements OnInit {
     }
 
     const combined = [
-      ...this.rawFriends.map((friend) => ({ name: friend.name, points: friend.points })),
-      ...(this.currentStudentName ? [{ name: this.currentStudentName, points: this.currentStudentPoints }] : []),
+      ...this.rawFriends.filter((friend) => friend.apareceNoRanking !== false)
+        .map((friend) => ({ name: friend.name, points: friend.points, voce: false })),
+      ...(this.currentStudentName ? [{ name: this.currentStudentName, points: this.currentStudentPoints, voce: true }] : []),
     ].sort((a, b) => b.points - a.points);
 
-    this.amigosEntries.set(buildRankingEntries(combined.map((entry) => ({ student: entry })), this.currentStudentName));
+    this.amigosEntries.set(buildRankingEntries(combined.map((entry) => ({ student: entry }))));
     this.amigosLoading.set(false);
   }
 }

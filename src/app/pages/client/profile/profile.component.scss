@@ -172,3 +172,18 @@ button:focus-visible { outline: 2px solid var(--app-brand); outline-offset: 2px;
   header { gap: 0.625rem; }
   header h2 { font-size: 1.125rem; }
 }
+
+.privacy header mat-icon {
+  color: var(--app-accent-violet);
+  background: color-mix(in srgb, var(--app-accent-violet) 14%, transparent);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+
+  input { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--app-brand); }
+}

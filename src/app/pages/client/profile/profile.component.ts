@@ -51,6 +51,9 @@ export class ProfileComponent implements OnInit {
   carregando = true;
   salvando = false;
   alterando = false;
+  /** Se o aluno aparece nos rankings para os outros; null até carregar o perfil. */
+  aparecer: boolean | null = null;
+  mudandoRanking = false;
 
   ngOnInit() {
     this.carregar();
@@ -64,6 +67,7 @@ export class ProfileComponent implements OnInit {
       })).subscribe({
       next: perfil => {
         if (perfil?.registrationNumber != null) this.preencher(perfil);
+        if (perfil) this.aparecer = !perfil.rankingOculto;
       },
       error: () => this.perfil = undefined
     });
@@ -88,6 +92,23 @@ export class ProfileComponent implements OnInit {
           this.feedback.success('Dados atualizados.');
         },
         error: () => this.feedback.error('Não foi possível salvar os dados. Tente novamente.')
+      });
+  }
+
+  mudarRanking(aparecer: boolean) {
+    if (this.mudandoRanking || aparecer === this.aparecer) return;
+    // A caixa já mudou na tela; se a gravação falhar, volta ao valor anterior.
+    this.mudandoRanking = true;
+    this.aparecer = aparecer;
+    this.service.aparecerNoRanking(aparecer).pipe(finalize(() => {
+        this.mudandoRanking = false;
+        this.changeDetector.markForCheck();
+      })).subscribe({
+        next: () => this.feedback.success(aparecer ? 'Você voltou aos rankings.' : 'Você saiu dos rankings.'),
+        error: () => {
+          this.aparecer = !aparecer;
+          this.feedback.error('Não foi possível mudar sua participação nos rankings. Tente novamente.');
+        }
       });
   }
 

@@ -38,6 +38,8 @@ export interface FriendDTO {
   name: string;
   points: number;
   friendSince: string;
+  /** Falso quando o amigo saiu dos rankings. */
+  apareceNoRanking?: boolean;
 }
 
 export interface UserSearchDTO {

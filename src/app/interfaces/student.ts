@@ -6,4 +6,6 @@ export interface Student {
   email: string;
   points?: number;
   semester: number;
+  /** Verdadeiro quando o aluno saiu dos rankings: só ele vê a própria posição. */
+  rankingOculto?: boolean;
 }

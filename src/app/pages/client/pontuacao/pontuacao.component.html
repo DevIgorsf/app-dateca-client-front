@@ -6,6 +6,13 @@
     <h1 class="ranking__title">Ranking</h1>
   </div>
 
+  @if (rankingOculto()) {
+    <p class="ranking__oculto" role="status">
+      <mat-icon aria-hidden="true" fontIcon="visibility_off"></mat-icon>
+      Você saiu dos rankings: só você vê a sua posição. Para voltar, use <a routerLink="/client/perfil">Meu perfil</a>.
+    </p>
+  }
+
   <mat-tab-group class="ranking__tabs" animationDuration="200ms">
     <mat-tab label="🌍 Ranking Geral">
       <div class="ranking__tab-panel">
@@ -19,6 +26,73 @@
         }
       </div>
     </mat-tab>
+
+    @if (!semanaOculta()) {
+    <mat-tab label="🗓️ Mês">
+      <div class="ranking__tab-panel">
+        @if (mesLoading()) {
+          <app-ranking-skeleton />
+        } @else if (mes(); as m) {
+          <p class="ranking__semana">
+            Pontos de {{ dia(m.inicio) }} a {{ dia(m.fim) }}. Recomeça todo dia 1.
+          </p>
+          <details class="ranking__regras">
+            <summary>Como os pontos são contados</summary>
+            <ul>
+              <li>10 por acerto e 3 por erro na primeira vez que você responde uma questão, em provas, simulados e quiz.</li>
+              <li>4 por revisão certa e 1 por revisão errada no caderno de erros.</li>
+              <li>5 por dia com pelo menos uma questão respondida.</li>
+              <li>Responder de novo a mesma questão não soma. Provas criadas por alunos não contam.</li>
+            </ul>
+          </details>
+          @if (m.voce; as me) {
+            <app-my-position-card [position]="me.posicao" [points]="me.pontos" label="no ranking do mês" />
+          }
+          <app-ranking-list [entries]="mesEntries()" emptyMessage="Ninguém pontuou neste mês ainda." />
+        } @else {
+          <p role="alert">Não foi possível carregar o ranking do mês.</p>
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="🏫 Liga da turma">
+      <div class="ranking__tab-panel">
+        @if (ligaLoading() && !liga()) {
+          <app-ranking-skeleton />
+        } @else if (liga(); as l) {
+          @if (l.ranking; as r) {
+            @if (l.turmas.length > 1) {
+              <label class="ranking__turma">
+                Turma
+                <select #turma (change)="trocarTurma(turma.value)" [disabled]="ligaLoading()">
+                  @for (t of l.turmas; track t.id) {
+                    <option [value]="t.id" [selected]="t.id === l.turma?.id">{{ t.nome }}</option>
+                  }
+                </select>
+              </label>
+            }
+            <p class="ranking__semana">
+              {{ l.turma?.nome }}: pontos de {{ dia(r.inicio) }} a {{ dia(r.fim) }}, como no ranking do mês.
+              Zera toda segunda-feira.
+            </p>
+            @if (r.voce; as me) {
+              <app-my-position-card [position]="me.posicao" [points]="me.pontos" label="na liga da turma" />
+            }
+            <app-ranking-list [entries]="ligaEntries()" emptyMessage="Ninguém da turma pontuou nesta semana ainda." />
+          } @else {
+            <app-empty-state
+              icon="school"
+              title="Você ainda não está em uma turma."
+              description="Entre na turma pelo convite do professor para disputar a liga semanal com os colegas."
+              actionLabel="Minhas turmas"
+              actionLink="/client/turmas" />
+          }
+        } @else {
+          <p role="alert">Não foi possível carregar a liga da turma.</p>
+        }
+      </div>
+    </mat-tab>
+    }
 
     <mat-tab label="👥 Ranking dos Amigos">
       <div class="ranking__tab-panel">

@@ -10,13 +10,14 @@ import { ProgressoSemanaComponent } from '../../../shared/components/progresso-s
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { PesquisaPilotoComponent } from 'src/app/features/plano/presentation/pesquisa-piloto.component';
 import { InstituicaoDaContaComponent } from 'src/app/features/instituicao/presentation/instituicao-da-conta.component';
+import { QuestaoDoDiaComponent } from 'src/app/features/questao-do-dia/presentation/questao-do-dia.component';
 
 @Component({
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, MatIcon, ProgressoSemanaComponent, MatCard, MatCardContent, PesquisaPilotoComponent, InstituicaoDaContaComponent]
+    imports: [RouterLink, MatIcon, ProgressoSemanaComponent, MatCard, MatCardContent, PesquisaPilotoComponent, InstituicaoDaContaComponent, QuestaoDoDiaComponent]
 })
 export class DashboardComponent implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);

@@ -102,6 +102,25 @@
         </footer>
       </form>
     </section>
+
+    @if (aparecer !== null) {
+      <section class="privacy" aria-labelledby="privacy-title">
+        <header>
+          <mat-icon>leaderboard</mat-icon>
+          <h2 id="privacy-title">Rankings</h2>
+        </header>
+        <label class="toggle">
+          <input type="checkbox" [checked]="aparecer" [disabled]="mudandoRanking"
+            (change)="mudarRanking(aparecerNoRanking.checked)" #aparecerNoRanking>
+          Aparecer nos rankings
+        </label>
+        <p>
+          {{ aparecer
+            ? 'Seu nome e seus pontos aparecem para os outros alunos no ranking geral, do mês, da liga da turma, dos amigos e das provas.'
+            : 'Você não aparece para os outros alunos. Continua vendo a sua posição, e seus amigos não recebem aviso quando você os supera.' }}
+        </p>
+      </section>
+    }
   </div>
 </main>
 </div>

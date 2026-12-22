@@ -38,6 +38,11 @@ export class StudentService {
     );
   }
 
+  /** Entrar ou sair dos rankings. Quem sai continua vendo a própria posição. */
+  aparecerNoRanking(aparecer: boolean) {
+    return this.http.put<void>(`${API}/aluno/ranking`, { aparecer });
+  }
+
   updatePassword(password: string) {
     // A API identifica a conta pelo usuário autenticado.
     return this.http.post<void>(`${API}/professor/updatePassword`, password);
