@@ -1,8 +1,14 @@
-// Service worker só para as notificações no celular (Web Push). Não intercepta requisições nem guarda páginas.
-// O servidor envia {titulo, mensagem, link, categoria, tag}; o link é uma rota do próprio app.
+// Service worker do app: o do Angular (cache do app instalado, ver ngsw-config.json) mais as notificações no celular.
+// O ngsw-worker.js só existe no build de produção; em desenvolvimento ficam só as notificações.
+try {
+  importScripts('./ngsw-worker.js');
+} catch {
+  self.addEventListener('install', () => self.skipWaiting());
+  self.addEventListener('activate', evento => evento.waitUntil(self.clients.claim()));
+}
 
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', evento => evento.waitUntil(self.clients.claim()));
+// Notificações (Web Push). O servidor envia {titulo, mensagem, link, categoria, tag}; o link é uma rota do próprio app.
+// O worker do Angular também ouve push e clique, mas só age com o formato dele ({notification: ...}), então não duplica.
 
 self.addEventListener('push', evento => {
   let dados = {};
@@ -16,7 +22,8 @@ self.addEventListener('push', evento => {
   evento.waitUntil(self.registration.showNotification(dados.titulo || 'DATECA', {
     body: dados.mensagem || '',
     tag: dados.tag || undefined,
-    icon: '/favicon.ico',
+    icon: '/assets/icons/icon-192.png',
+    badge: '/assets/icons/icon-96.png',
     data: { link },
   }));
 });

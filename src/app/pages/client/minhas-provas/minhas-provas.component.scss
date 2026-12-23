@@ -238,6 +238,40 @@
   .minhas-provas {
     margin: 16px;
   }
+
+  // No celular cada prova vira um cartão: título em cima, dados em duas colunas com rótulo, ações embaixo.
+  .provas-table {
+    min-width: 0;
+  }
+
+  .provas-table__head {
+    display: none;
+  }
+
+  .provas-table__row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+    padding: 16px;
+  }
+
+  .provas-table__titulo, .provas-table__acoes {
+    grid-column: 1 / -1;
+  }
+
+  .provas-table__acoes {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  [data-rotulo]::before {
+    content: attr(data-rotulo);
+    display: block;
+    color: #9aa0a6;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
 }
 
 .provas-table__regras {

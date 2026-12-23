@@ -28,7 +28,8 @@
             "assets": [
               { "glob": "pdf.worker.min.mjs", "input": "node_modules/pdfjs-dist/legacy/build", "output": "assets/pdf" },
               "src/favicon.ico",
-              "src/sw-push.js",
+              "src/sw-app.js",
+              "src/manifest.webmanifest",
               "src/assets"
             ],
             "styles": [
@@ -57,7 +58,9 @@
                   "maximumError": "10kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": true,
+              "ngswConfigPath": "ngsw-config.json"
             },
             "development": {
               "buildOptimizer": false,

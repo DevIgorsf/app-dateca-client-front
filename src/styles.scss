@@ -209,3 +209,8 @@ h6 {
   width: 360px;
   max-width: calc(100vw - 32px);
 }
+
+// Imagens (enunciados, alternativas) nunca passam da largura da tela no celular.
+img {
+  max-width: 100%;
+}

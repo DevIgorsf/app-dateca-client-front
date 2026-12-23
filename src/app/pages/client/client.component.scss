@@ -1,6 +1,7 @@
 .app-shell {
   display: flex;
   height: 100vh;
+  height: 100dvh; // no celular, desconta a barra de endereço
 }
 
 .app-shell__main {

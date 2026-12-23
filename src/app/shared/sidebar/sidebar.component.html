@@ -1,4 +1,7 @@
-<aside class="sidebar" [class.sidebar--collapsed]="collapsed">
+@if (celular && !collapsed) {
+  <div class="sidebar__fundo" (click)="toggle()" aria-hidden="true"></div>
+}
+<aside class="sidebar" [class.sidebar--collapsed]="collapsed" [class.sidebar--gaveta]="celular">
   <div class="sidebar__brand">
     <a class="sidebar__brand-link" routerLink="/client/dashboard">
       <img class="sidebar__logo" src="assets/images/DATECA.png" alt="DATECA">
@@ -184,6 +187,20 @@
   </nav>
 
   <div class="sidebar__footer">
+    @if (instalacao.modo() !== 'nenhum') {
+      <button
+        type="button"
+        class="sidebar__link sidebar__instalar"
+        (click)="instalar()"
+        aria-label="Instalar app"
+        [matTooltip]="collapsed ? 'Instalar app' : ''"
+        matTooltipPosition="right">
+        <mat-icon aria-hidden="true" fontIcon="install_mobile"></mat-icon>
+        @if (!collapsed) {
+          <span>Instalar app</span>
+        }
+      </button>
+    }
     <button
       type="button"
       class="sidebar__link sidebar__logout"

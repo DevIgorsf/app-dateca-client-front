@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { InscricaoDoNavegador, chaveEmBytes } from '../domain/avisos';
 
-/** Service worker só de push, servido na raiz do app (ver angular.json). Não guarda páginas em cache. */
-export const SERVICE_WORKER = '/sw-push.js';
+/** Service worker do app (cache do app instalado e push), servido na raiz (ver angular.json e src/sw-app.js). */
+export const SERVICE_WORKER = '/sw-app.js';
 
 /** As APIs de push do navegador: permissão, service worker e inscrição. */
 @Injectable({ providedIn: 'root' })

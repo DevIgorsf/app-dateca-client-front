@@ -140,3 +140,31 @@
   background: rgba(255, 59, 48, .15);
   color: #ff6b6b;
 }
+
+.sidebar__instalar {
+  color: #fff;
+}
+
+// Celular: o menu fechado é uma faixa de ícones; aberto, fica por cima da página com um fundo escuro.
+.sidebar__fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, .45);
+}
+
+:host:has(.sidebar--gaveta) {
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.sidebar--gaveta:not(.sidebar--collapsed) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1000;
+  height: 100dvh;
+  max-width: 85vw;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, .35);
+}

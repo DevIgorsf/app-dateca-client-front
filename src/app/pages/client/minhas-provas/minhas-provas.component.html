@@ -60,13 +60,13 @@
                 </small>
               }
             </span>
-            <span>
+            <span data-rotulo="Status">
               <span class="badge" [class]="statusClass(prova.status)">{{ prova.status }}</span>
             </span>
-            <span>{{ prova.participantes > 0 ? prova.participantes : '—' }}</span>
-            <span>{{ formatarData(prova.dataAbertura) }}</span>
-            <span>{{ formatarData(prova.dataEncerramento) }}</span>
-            <span>
+            <span data-rotulo="Participantes">{{ prova.participantes > 0 ? prova.participantes : '—' }}</span>
+            <span data-rotulo="Abertura">{{ formatarData(prova.dataAbertura) }}</span>
+            <span data-rotulo="Encerramento">{{ formatarData(prova.dataEncerramento) }}</span>
+            <span data-rotulo="Ranking">
               @if (prova.rankingDisponivel) {
                 <span class="ranking-tag">
                   <mat-icon aria-hidden="false" fontIcon="check_circle"></mat-icon>
