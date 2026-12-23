@@ -12,7 +12,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     canMatch: [LoginGuard],
-    title: 'Dateca | Simulados e questões',
+    title: 'DATECA | Simulados e caderno de erros',
     loadComponent: () => import('./pages/landing/landing.component').then(m => m.LandingComponent)
   },
   {

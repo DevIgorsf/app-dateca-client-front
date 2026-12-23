@@ -1,37 +1,44 @@
-<header id="inicio">
-  <div class="wrap row-flex">
+<header tabindex="-1" id="inicio" (keydown.escape)="menu.set(false); trigger.focus()">
+  <div class="wrap bar">
     <a class="brand" href="#inicio" aria-label="Dateca, início">
       <svg width="34" height="34" viewBox="0 0 32 32" fill="#599aff" aria-hidden="true">
-        <path d="M16 1 32 9 16 17 0 9ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z"/>
-      </svg> DATECA
+        <path d="M16 1 32 9 16 17 0 9ZM0 16l4-2 12 6 12-6 4 2-16 8ZM0 23l4-2 12 6 12-6 4 2-16 8Z" />
+      </svg>
+      DATECA
     </a>
-    <nav aria-label="Navegação principal">
-      <a href="#recursos">Recursos</a>
-      <a href="#quiz">Quiz de demonstração</a>
-      <a href="#duvidas">Dúvidas</a>
+    <nav id="links" [class.open]="menu()" aria-label="Principal">
+      <a href="#recursos" (click)="menu.set(false)">Recursos</a
+      ><a href="#como-funciona" (click)="menu.set(false)">Como funciona</a
+      ><a href="#diferenciais" (click)="menu.set(false)">Diferenciais</a
+      ><a href="#app" (click)="menu.set(false)">App</a
+      ><a href="#duvidas" (click)="menu.set(false)">Dúvidas</a>
     </nav>
-    <a class="button" routerLink="/login">Entrar</a>
+    <a routerLink="/login">Entrar</a><a class="cta" routerLink="/cadastro">Criar minha conta</a>
+    <button #trigger aria-controls="links" [attr.aria-expanded]="menu()" (click)="menu.set(!menu())">
+      Menu
+    </button>
   </div>
 </header>
 <main>
   <section class="hero">
     <div class="wrap split">
       <div>
-        <span class="label">Dateca para alunos</span>
-        <h1>Treine por tópico.<br><span>Saiba o que revisar.</span></h1>
-        <p>Monte simulados por tópico, refaça as questões que errou e veja como seus acertos evoluem a cada semana.</p>
+        <small>Para estudantes</small>
+        <h1>Errou uma questão?<br /><em>Saiba quando revisar.</em></h1>
+        <p>
+          Treine com simulados por tópico. A DATECA reúne as questões que você errou e mostra quando é hora de
+          tentar de novo.
+        </p>
         <div class="actions">
-          <a class="button primary" routerLink="/cadastro">Criar minha conta <span aria-hidden="true">→</span></a>
-          <a class="button" href="#quiz">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M10 7.5 17 12l-7 4.5z" fill="currentColor"/>
-            </svg>Testar o quiz
-          </a>
+          <a class="cta" routerLink="/cadastro">Criar minha conta →</a> <a href="#demo">Testar o quiz ↓</a>
+          <a href="#app">Instalar no celular ↓</a>
         </div>
       </div>
       <section class="panel" aria-label="Exemplo de uma semana de estudos">
-        <div class="row-flex"><h2>Minha semana</h2><small>Dados de exemplo</small></div>
+        <div class="row-flex">
+          <h2>Minha semana</h2>
+          <small>Dados de exemplo</small>
+        </div>
         <div class="row-flex goal">
           <div class="ring" aria-hidden="true">75%</div>
           <div>Meta semanal<b>30 de 40 questões</b></div>
@@ -39,63 +46,139 @@
         <div class="row-flex legend"><span>Respondidas</span><span>Acertos</span></div>
         <div class="chart">
           @for (item of semana; track item.dia) {
-            <div class="day" role="img" [attr.aria-label]="item.dia + ', ' + item.respostas + ' respostas, ' + item.acertos + ' acertos'">
+            <div
+              class="day"
+              role="img"
+              [attr.aria-label]="
+                item.dia + ', ' + item.respostas + ' respostas, ' + item.acertos + ' acertos'
+              "
+            >
               <div class="column">
                 @if (item.respostas) {
                   <div [style.height.%]="item.respostas * 12.5"></div>
                   <div [style.height.%]="item.acertos * 12.5"></div>
                 }
               </div>
-              {{item.dia}}
+              {{ item.dia }}
             </div>
           }
         </div>
         <div class="streak">
           <svg width="30" height="34" viewBox="0 0 32 36" aria-hidden="true">
-            <path fill="#ff9346" d="M15 1c1 10-9 11-8 19-2-1-3-4-3-6C-3 27 8 35 16 35c14 0 19-15 10-25 0 4-1 5-3 6C24 10 21 5 15 1Z"/>
-            <path fill="#ffe189" d="M16 34c-7 0-9-8-4-13 0 3 1 4 2 4 2-2 4-6 3-9 10 9 6 18-1 18Z"/>
+            <path
+              fill="#ff9346"
+              d="M15 1c1 10-9 11-8 19-2-1-3-4-3-6C-3 27 8 35 16 35c14 0 19-15 10-25 0 4-1 5-3 6C24 10 21 5 15 1Z"
+            />
+            <path fill="#ffe189" d="M16 34c-7 0-9-8-4-13 0 3 1 4 2 4 2-2 4-6 3-9 10 9 6 18-1 18Z" />
           </svg>
           <div><b>5 dias seguidos</b>Sequência de estudo</div>
         </div>
       </section>
     </div>
   </section>
-  <section id="recursos" class="wrap block">
-    <span class="label">Recursos</span>
-    <h2>Do primeiro simulado à revisão</h2>
-    <div class="cards">
-      <article>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 3v6m10 0v6m-10 0v6"/></svg>
-        <h3>Simulados por tópico</h3>
-        <p>Escolha a disciplina, o tópico, o número de questões e o tempo. Repita o treino sem afetar o ranking.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h14v18H6a2 2 0 0 1 0-4h14M4 19V5a2 2 0 0 1 2-2m4 7 2 2 4-5"/></svg>
-        <h3>Caderno de erros</h3>
-        <p>As questões que você erra voltam para revisão. A cada acerto, o intervalo até a próxima tentativa aumenta.</p>
-      </article>
-      <article>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l5-6 3 3 6-8m-5 0h5v5"/></svg>
-        <h3>Evolução semanal</h3>
-        <p>Compare sua taxa de acertos por tópico, defina uma meta de questões e desbloqueie conquistas ao estudar.</p>
-      </article>
+  <section class="wrap block" id="recursos">
+    <small>Recursos</small>
+    <h2>Você terminou o simulado. O que estudar amanhã?</h2>
+    <div class="compare"><b>Sem a DATECA</b><b>Com a DATECA</b></div>
+    <div class="compare">
+      <strong>Escolher exercícios ao acaso</strong
+      ><span>Filtre o banco por tópico e monte um simulado sobre o assunto que quer dominar.</span>
+    </div>
+    <div class="compare">
+      <strong>Anotar cada erro à mão</strong
+      ><span
+        >O caderno reúne erros de quizzes, provas e simulados. A mesma questão aparece uma vez, mesmo que você
+        erre de novo.</span
+      >
+    </div>
+    <div class="compare">
+      <strong>Olhar só a nota final</strong
+      ><span>Compare os acertos por tópico ao longo das semanas para decidir o que estudar a seguir.</span>
     </div>
   </section>
-  <section id="quiz" class="wrap block split">
+  <section class="band" id="diferenciais">
+    <div class="wrap split block">
+      <div>
+        <small>Diferenciais</small>
+        <h2>Quanto mais você acerta, maior o intervalo.</h2>
+        <p>
+          Errou hoje? A questão volta amanhã. A cada acerto, o caderno espaça a próxima tentativa. Você
+          pratica o que ainda precisa fixar sem organizar lembretes.
+        </p>
+        <strong>1 dia → 3 dias → 7 dias → 15 dias</strong>
+      </div>
+      <div id="demo"><small>Demonstração · Dados de exemplo</small><app-quiz-demo /></div>
+    </div>
+  </section>
+  <section class="wrap block" id="como-funciona">
+    <small>Como funciona</small>
+    <h2>Seu primeiro treino na DATECA</h2>
+    <ol>
+      <li>Crie sua conta</li>
+      <li>Escolha um tópico</li>
+      <li>Faça um simulado</li>
+      <li>Revise seus erros</li>
+    </ol>
+    <a href="#demo">Responder três questões ↑</a>
+  </section>
+  <section class="wrap block split" id="app">
     <div>
-      <span class="label">Quiz de demonstração</span>
-      <h2>Que tal testar agora?</h2>
-      <p>Responda a três questões de matemática e confira a explicação de cada resposta. Você pode praticar sem cadastro.</p>
+      <small>App</small>
+      <h2>Leve a DATECA no celular.</h2>
+      <p>
+        Instale o app na tela inicial: abre em tela cheia, sem barra do navegador, e avisa quando sai a
+        questão do dia ou um amigo te desafia. Não precisa de loja de aplicativos.
+      </p>
+      @if (instalacao.modo() === 'navegador') {
+        <button type="button" class="cta" (click)="instalar()">Instalar app</button>
+      }
     </div>
-    <app-quiz-demo />
+    <div class="passos">
+      <div [class.destaque]="instalacao.modo() === 'ios'">
+        <b>iPhone</b>
+        <p>No Safari, toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.</p>
+      </div>
+      <div [class.destaque]="instalacao.modo() === 'navegador'">
+        <b>Android</b>
+        <p>No Chrome, toque em <strong>Instalar app</strong> aqui ou no menu <strong>⋮</strong> do navegador.</p>
+      </div>
+    </div>
   </section>
-  <section id="duvidas" class="wrap block">
+  <section class="wrap block split" id="duvidas">
     <h2>Perguntas frequentes</h2>
-    <details><summary>De onde vêm as questões dos simulados?</summary><p>Do banco oficial, formado por provas importadas e revisadas pela administração. Você filtra por área, especialidade, assunto, banca, ano e pelas questões que ainda não respondeu ou errou.</p></details>
-    <details><summary>O que conta para a meta semanal?</summary><p>Cada questão respondida em provas, simulados, quizzes e revisões conta para a meta, mesmo quando você erra. A semana vai de segunda a domingo.</p></details>
-    <details><summary>Como estudar com meus amigos?</summary><p>Adicione seus amigos e compare os acertos no ranking semanal. Você também pode criar uma prova do zero ou importar um PDF e liberar a prova só para amigos.</p></details>
-    <details><summary>Como fico sabendo quando sai uma prova?</summary><p>O sino de notificações avisa quando há uma prova nova ou quando um amigo passa você no ranking.</p></details>
-    <a class="button primary" routerLink="/cadastro">Começar a estudar</a>
+    <div>
+      <details>
+        <summary>Preciso de uma turma para começar?</summary>
+        <p>
+          Você pode se cadastrar e montar seus próprios simulados. As avaliações da turma ficam disponíveis
+          quando o professor as aplica.
+        </p>
+      </details>
+      <details>
+        <summary>E se eu interromper uma prova?</summary>
+        <p>
+          Você pode retomar uma tentativa em andamento dentro do prazo. O tempo da prova continua contando.
+        </p>
+      </details>
+      <details>
+        <summary>Posso estudar pelo celular?</summary>
+        <p>
+          Sim. Acesse pelo navegador do celular ou <a href="#app">instale o app na tela inicial</a> para abrir
+          direto e receber os avisos.
+        </p>
+      </details>
+      <details>
+        <summary>Quando uma questão sai do caderno?</summary>
+        <p>Depois de quatro acertos seguidos na revisão. Se errar, a questão volta ao primeiro intervalo.</p>
+      </details>
+    </div>
+  </section>
+  <section class="end block">
+    <h2>Comece pela primeira questão.</h2>
+    <a class="cta" routerLink="/cadastro">Criar minha conta →</a>
   </section>
 </main>
-<footer class="wrap row-flex"><a href="#inicio">Voltar ao início ↑</a><a routerLink="/login">Entrar na Dateca</a></footer>
+<footer class="wrap bar">
+  <a href="#inicio">DATECA ↑</a><a href="#recursos">Recursos</a><a href="#app">Instalar app</a><a routerLink="/login">Entrar</a
+  ><a href="https://app-dateca-admin-front.vercel.app">Sou professor ↗</a>
+</footer>

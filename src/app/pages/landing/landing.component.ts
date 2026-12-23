@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { QuizDemoComponent } from './quiz-demo.component';
+import { InstalacaoNavegador } from '../../features/app-instalado/infrastructure/instalacao.navegador';
 
 @Component({
   selector: 'app-landing',
@@ -19,4 +20,10 @@ export class LandingComponent {
     { dia: 'Sáb', respostas: 0, acertos: 0 },
     { dia: 'Dom', respostas: 0, acertos: 0 },
   ];
+  readonly menu = signal(false);
+  readonly instalacao = inject(InstalacaoNavegador);
+
+  instalar(): void {
+    void this.instalacao.instalar();
+  }
 }
