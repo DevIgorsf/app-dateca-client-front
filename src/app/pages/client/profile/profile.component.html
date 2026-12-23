@@ -216,6 +216,14 @@
         @if (faculdade.aviso()) { <p role="status" class="aviso">{{ faculdade.aviso() }}</p> }
       </section>
     }
+
+    <section class="avisos" aria-labelledby="avisos-title">
+      <header>
+        <mat-icon>notifications</mat-icon>
+        <h2 id="avisos-title">Notificações</h2>
+      </header>
+      <app-avisos-do-perfil />
+    </section>
   </div>
 </main>
 </div>

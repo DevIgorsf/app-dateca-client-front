@@ -24,7 +24,11 @@ describe('ProfileComponent', () => {
     fixture.detectChanges();
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    // A seção de notificações tem teste próprio.
+    http.match(r => r.url.startsWith(`${API}/notificacoes`));
+    http.verify();
+  });
 
   const ufpe = { id: 7, nome: 'Universidade Federal de Pernambuco', sigla: 'UFPE', cidade: 'Recife', uf: 'PE', aprovada: true };
 

@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserService } from 'src/app/service/auth/user.service';
+import { PushNavegador } from 'src/app/features/avisos/infrastructure/push.navegador';
 import { StudentService } from 'src/app/service/student/student.service';
 import { SinoNotificacoesComponent } from '../components/sino-notificacoes/sino-notificacoes.component';
 import { MatButton } from '@angular/material/button';
@@ -18,6 +19,7 @@ import { AsyncPipe } from '@angular/common';
 export class NavbarComponent implements OnInit {
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
+  private readonly push = inject(PushNavegador);
   private readonly studentService = inject(StudentService);
 
   user$ = this.userService.retornaUsuario();
@@ -35,6 +37,8 @@ export class NavbarComponent implements OnInit {
   }
 
   logout() {
+    // Quem sai num aparelho compartilhado deixa de receber os avisos nele.
+    void this.push.cancelar().catch(() => undefined);
     this.userService.logout();
     this.router.navigate(['']);
   }

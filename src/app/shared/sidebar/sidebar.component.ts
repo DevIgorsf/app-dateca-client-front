@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { UserService } from 'src/app/service/auth/user.service';
+import { PushNavegador } from 'src/app/features/avisos/infrastructure/push.navegador';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MatIcon } from '@angular/material/icon';
 import { AsyncPipe } from '@angular/common';
@@ -17,6 +18,7 @@ const STORAGE_KEY = 'sidebar_collapsed';
 export class SidebarComponent implements OnInit {
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
+  private readonly push = inject(PushNavegador);
 
   collapsed = false;
   readonly usuario$ = this.userService.retornaUsuario();
@@ -31,6 +33,8 @@ export class SidebarComponent implements OnInit {
   }
 
   logout(): void {
+    // Quem sai num aparelho compartilhado deixa de receber os avisos nele.
+    void this.push.cancelar().catch(() => undefined);
     this.userService.logout();
     this.router.navigate(['']);
   }
