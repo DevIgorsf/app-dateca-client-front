@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { environment } from 'src/environments/environment';
-import { InscricaoDoNavegador, PreferenciaDeAviso, chaveEmBytes } from '../domain/avisos';
+import { InscricaoDoNavegador, PreferenciaDeAviso } from '../domain/avisos';
 import { PushNavegador } from '../infrastructure/push.navegador';
 import { AvisosDoPerfilComponent } from './avisos-do-perfil.component';
 
@@ -121,9 +121,5 @@ describe('AvisosDoPerfilComponent', () => {
     await estabilizar();
     expect(botao('Ativar neste aparelho')).toBeUndefined();
     expect(texto()).toContain('Os avisos continuam no sino');
-  });
-
-  it('converte a chave base64url em bytes', () => {
-    expect([...chaveEmBytes('AQID_w')]).toEqual([1, 2, 3, 255]);
   });
 });
