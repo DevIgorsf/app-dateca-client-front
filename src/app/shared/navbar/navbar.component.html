@@ -7,7 +7,7 @@
     </a>
     @if (user$ | async; as user) {
       <div class="navbar__acoes">
-      @if (user.role === 'STUDENT') {
+      @if (user.role === 'STUDENT' || user.role === 'ADMIN') {
         <app-sino-notificacoes />
       }
       <div class="dropdown">

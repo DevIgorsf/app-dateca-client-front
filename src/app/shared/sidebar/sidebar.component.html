@@ -45,7 +45,7 @@
       }
     </a>
 
-    @if ((usuario$ | async)?.role === 'STUDENT') {
+    @if (comoAluno((usuario$ | async)?.role)) {
       <a class="sidebar__link" routerLink="/client/turmas" routerLinkActive="sidebar__link--active"
          aria-label="Minhas turmas" [matTooltip]="collapsed ? 'Minhas turmas' : ''" matTooltipPosition="right">
         <mat-icon aria-hidden="true" fontIcon="groups"></mat-icon>
@@ -112,7 +112,7 @@
       }
     </a>
 
-    @if ((usuario$ | async)?.role === 'STUDENT') {
+    @if (comoAluno((usuario$ | async)?.role)) {
       <a
         class="sidebar__link"
         routerLink="/client/evolucao"

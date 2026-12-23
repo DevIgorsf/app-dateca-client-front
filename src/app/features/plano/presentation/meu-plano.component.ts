@@ -13,6 +13,9 @@ import { GrupoDoPlanoComponent } from './grupo-do-plano.component';
     <h1>Meu plano</h1>
     <p>O que você pode usar e quanto já usou no período.</p>
     @if (fachada.carregando()) { <p role="status">Consultando…</p> }
+    @if (fachada.semPlano()) {
+      <p role="status">Sua conta fica fora do catálogo de planos e usa todos os recursos sem limite.</p>
+    }
     @if (fachada.erro()) {
       <p role="alert">{{ fachada.erro() }}</p>
       <button (click)="fachada.carregar()">Tentar de novo</button>

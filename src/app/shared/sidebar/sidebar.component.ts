@@ -33,6 +33,11 @@ export class SidebarComponent implements OnInit {
   celular = false;
   readonly usuario$ = this.userService.retornaUsuario();
 
+  /** A administração vê também o menu do aluno, com o perfil de aluno da própria conta. */
+  comoAluno(role?: string | null): boolean {
+    return role === 'STUDENT' || role === 'ADMIN';
+  }
+
   ngOnInit(): void {
     this.celular = window.matchMedia('(max-width: 767px)').matches;
     this.collapsed = this.celular || localStorage.getItem(STORAGE_KEY) === 'true';
