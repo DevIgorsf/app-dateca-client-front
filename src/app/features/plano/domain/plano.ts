@@ -10,7 +10,7 @@ export interface RecursoDoPlano {
   consumo: number;
   renovaEm: string | null;
   excedido: boolean;
-  origem: { nome: string; tipo: 'GRATUITO' | 'LEGADO' | 'MANUAL' | 'INSTITUICAO'; fim: string | null };
+  origem: { nome: string; tipo: 'GRATUITO' | 'LEGADO' | 'MANUAL' | 'INSTITUICAO' | 'GRUPO'; fim: string | null };
 }
 
 export interface LiberacaoDoPlano {
@@ -54,12 +54,15 @@ export function ultimoDia(fim: string | null): string {
   return new Date(new Date(fim).getTime() - 1).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 }
 
-/** Planos que valem agora, com o gratuito sempre presente e a vaga da instituição por último. */
+/** Planos que valem agora, com o gratuito sempre presente, os do grupo de que o aluno é membro e a vaga por último. */
 export function vigentes(plano: MeuPlano): string[] {
   const liberados = plano.concessoes.filter(c => c.situacao === 'VIGENTE').map(c =>
     c.tipo === 'LEGADO' ? `${c.nomePlano}, por ter conta anterior aos planos` : `${c.nomePlano}, até ${ultimoDia(c.fim)}`);
+  const doGrupo = new Map<string, string | null>();
+  plano.recursos.filter(r => r.origem.tipo === 'GRUPO').forEach(r => doGrupo.set(r.origem.nome, r.origem.fim));
+  const grupo = [...doGrupo].map(([nome, fim]) => `${nome}, pelo seu grupo, até ${ultimoDia(fim)}`);
   const vaga = plano.instituicao?.vigente ? [`Vaga em ${plano.instituicao.nome}, sem limite até ${ultimoDia(plano.instituicao.fim)}`] : [];
-  return ['Gratuito', ...liberados, ...vaga];
+  return ['Gratuito', ...liberados, ...grupo, ...vaga];
 }
 
 export interface FaixaPesquisa {

@@ -7,7 +7,9 @@ export type TipoNotificacao =
   | 'AMIGO_SUPEROU_PROVA'
   | 'AMIGO_SUPEROU_SEMANA'
   | 'PROVA_RETIRADA'
-  | 'DUELO_CONVITE';
+  | 'DUELO_CONVITE'
+  | 'GRUPO_MEMBROS'
+  | 'GRUPO_REMOVIDO';
 
 export interface Notificacao {
   id: number;

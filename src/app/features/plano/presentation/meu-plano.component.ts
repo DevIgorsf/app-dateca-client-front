@@ -1,11 +1,13 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { PlanoFachada } from '../application/plano.fachada';
 import { limite, uso, vigentes } from '../domain/plano';
+import { GrupoDoPlanoComponent } from './grupo-do-plano.component';
 
 @Component({
   selector: 'app-meu-plano',
-  imports: [DatePipe],
+  imports: [DatePipe, GrupoDoPlanoComponent],
   providers: [PlanoFachada],
   template: `
     <h1>Meu plano</h1>
@@ -22,6 +24,7 @@ import { limite, uso, vigentes } from '../domain/plano';
         <h2>Banco de questões</h2>
         <p>{{ p.segmentos.length ? p.segmentos.map(nome).join(', ') : 'Nenhum segmento incluído no seu plano.' }}</p>
       </section>
+      @if (p.publico === 'ALUNO') { <app-grupo-do-plano [convite]="convite" (mudou)="fachada.carregar()" /> }
       <h2>Uso no período</h2>
       @for (r of p.recursos; track r.recurso) {
         <article [class.excedido]="r.excedido">
@@ -62,6 +65,7 @@ export class MeuPlanoComponent {
   readonly uso = uso;
   readonly vigentes = vigentes;
   readonly nome = (s: { nome: string }) => s.nome;
+  readonly convite = inject(ActivatedRoute).snapshot.queryParamMap.get('grupo');
 
   constructor() {
     this.fachada.carregar();
