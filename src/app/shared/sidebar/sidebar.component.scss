@@ -130,21 +130,6 @@
   }
 }
 
-.sidebar__footer {
-  padding: 8px;
-  border-top: 1px solid rgba(255, 255, 255, .08);
-  flex-shrink: 0;
-}
-
-.sidebar__logout:hover {
-  background: rgba(255, 59, 48, .15);
-  color: #ff6b6b;
-}
-
-.sidebar__instalar {
-  color: #fff;
-}
-
 // Celular: o menu fechado é uma faixa de ícones; aberto, fica por cima da página com um fundo escuro.
 .sidebar__fundo {
   position: fixed;

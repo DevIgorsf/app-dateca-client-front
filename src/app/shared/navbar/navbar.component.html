@@ -16,9 +16,33 @@
           <p class="navbar-list__item">{{ getFirstName(nome()) }}</p>
         </button>
         <mat-menu #menu="matMenu">
-          <button mat-menu-item routerLink="/client/perfil">Perfil</button>
-          <button mat-menu-item class="text-danger" (click)="logout()">
-            <span class="ms-2">Logout</span>
+          <button mat-menu-item routerLink="/client/perfil">
+            <mat-icon aria-hidden="true" fontIcon="person"></mat-icon>
+            <span>Perfil</span>
+          </button>
+          @if (user.role === 'STUDENT' || user.role === 'ADMIN') {
+            <button mat-menu-item routerLink="/client/progresso">
+              <mat-icon aria-hidden="true" fontIcon="emoji_events"></mat-icon>
+              <span>Meu progresso</span>
+            </button>
+            <button mat-menu-item routerLink="/client/evolucao">
+              <mat-icon aria-hidden="true" fontIcon="insights"></mat-icon>
+              <span>Minha evolução</span>
+            </button>
+            <button mat-menu-item routerLink="/client/plano">
+              <mat-icon aria-hidden="true" fontIcon="workspace_premium"></mat-icon>
+              <span>Meu plano</span>
+            </button>
+          }
+          @if (instalacao.modo() !== 'nenhum') {
+            <button mat-menu-item (click)="instalar()">
+              <mat-icon aria-hidden="true" fontIcon="install_mobile"></mat-icon>
+              <span>Instalar app</span>
+            </button>
+          }
+          <button mat-menu-item (click)="logout()">
+            <mat-icon aria-hidden="true" fontIcon="logout"></mat-icon>
+            <span>Sair</span>
           </button>
         </mat-menu>
       </div>
