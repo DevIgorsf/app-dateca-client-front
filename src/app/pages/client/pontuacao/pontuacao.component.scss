@@ -1,5 +1,8 @@
 .ranking {
-  margin: 24px clamp(16px, 4vw, 64px) 48px;
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 24px auto 48px;
+  padding-inline: clamp(16px, 4vw, 40px);
 }
 
 .ranking__header {
@@ -16,14 +19,14 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
-  background: rgb(0, 98, 214);
-  color: #fff;
+  border-radius: var(--app-radius);
+  color: var(--app-text-muted);
   text-decoration: none;
   flex-shrink: 0;
 
   &:hover {
-    background: rgb(0, 80, 176);
+    background: var(--app-surface-hover);
+    color: var(--app-text);
   }
 }
 
@@ -34,7 +37,7 @@
 }
 
 .ranking__tabs {
-  border-radius: 16px;
+  border-radius: var(--app-radius);
   overflow: hidden;
 }
 
@@ -44,20 +47,20 @@
 
 @media (max-width: 640px) {
   .ranking {
-    margin: 16px;
+    margin-block: 16px;
   }
 }
-.ranking__semana { color: #5b6475; margin: 0 0 16px; }
+.ranking__semana { color: var(--app-text-muted); margin: 0 0 16px; }
 
 .ranking__meta-turma {
   display: grid;
   gap: 8px;
   margin: 0 0 16px;
   padding: 12px 16px;
-  border: 1px solid #e3e7ee;
-  border-radius: 12px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
 
-  small { color: #5b6475; }
+  small { color: var(--app-text-muted); }
 }
 .ranking__meta-topo {
   display: flex;
@@ -69,13 +72,13 @@
 .ranking__meta-trilha {
   height: 10px;
   border-radius: 999px;
-  background: #e8ecf3;
+  background: var(--app-border);
   overflow: hidden;
 }
 .ranking__meta-barra {
   height: 100%;
   border-radius: inherit;
-  background: #2e7d32;
+  background: var(--app-brand);
   transition: width .3s ease;
 }
 .ranking__oculto {
@@ -84,11 +87,11 @@
   gap: 8px;
   margin: 0 0 16px;
   padding: 10px 14px;
-  border-radius: 12px;
-  background: #498ef81a;
+  border-radius: var(--app-radius);
+  background: var(--app-brand-soft);
 }
-.ranking__regras { margin: 0 0 16px; color: #5b6475; }
+.ranking__regras { margin: 0 0 16px; color: var(--app-text-muted); }
 .ranking__regras summary { cursor: pointer; font-weight: 600; }
 .ranking__regras ul { margin: 8px 0 0; padding-left: 20px; }
 .ranking__turma { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-weight: 600; }
-.ranking__turma select { padding: 6px 10px; border-radius: 8px; font: inherit; }
+.ranking__turma select { border: 1px solid var(--app-border-strong); background: var(--app-surface); padding: 6px 10px; border-radius: var(--app-radius-sm); font: inherit; }

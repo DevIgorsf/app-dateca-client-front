@@ -93,4 +93,28 @@ describe('SimuladosComponent', () => {
     expect(consulta.request.params.keys()).toEqual([]);
     consulta.flush(opcoes());
   });
+
+  it('mostra os filtros ativos e remove um por vez', async () => {
+    escolher('Ano', '2025');
+    pedido().flush(opcoes());
+    await mostrar();
+    escolher('Banca', 'USP');
+    pedido().flush(opcoes());
+    await mostrar();
+    const remover = (rotulo: string) => (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>(`[aria-label="Remover filtro ${rotulo}"]`)!;
+    expect(remover('Banca: USP')).not.toBeNull();
+    remover('Ano: 2025').click();
+    const consulta = pedido();
+    expect(consulta.request.params.toString()).toBe('banca=USP');
+    consulta.flush(opcoes());
+  });
+
+  it('lista longa ganha campo com busca', async () => {
+    const especialidades = Array.from({ length: 9 }, (_, i) => ({ nome: 'Especialidade ' + i, questoes: 1 }));
+    escolher('Ano', '2025');
+    pedido().flush(opcoes({ especialidades }));
+    await mostrar();
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-campo-com-busca')!.textContent).toContain('Especialidade');
+  });
 });

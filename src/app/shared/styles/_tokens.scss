@@ -1,0 +1,58 @@
+// Variáveis visuais do aplicativo. light-dark() segue o color-scheme do elemento, que o ThemeService troca no <html>.
+@mixin tokens {
+  // Marca: só em ação principal, item ativo e foco.
+  --app-brand: light-dark(#1d5fbf, #8ab4f2);
+  --app-brand-strong: light-dark(#174e9e, #a9c8f7);
+  --app-brand-contrast: light-dark(#ffffff, #0c1b30);
+  --app-brand-soft: light-dark(#e8f0fb, #21324a);
+
+  // Superfícies
+  --app-bg: light-dark(#f6f7f9, #12161c);
+  --app-surface: light-dark(#ffffff, #1a2028);
+  --app-surface-2: light-dark(#f1f3f6, #222a34);
+  --app-surface-hover: light-dark(#eceff3, #28313c);
+
+  // Texto
+  --app-text: light-dark(#18212b, #e4e9ef);
+  --app-text-muted: light-dark(#54606e, #a3afbd);
+  --app-text-subtle: light-dark(#616d7b, #95a2b1);
+
+  // Traços. O forte é o contorno de campos e alternativas (3:1).
+  --app-border: light-dark(#dfe3e8, #2f3945);
+  --app-border-strong: light-dark(#7c8896, #748296);
+
+  // Verde só para acerto. Vermelho para erro de resposta, falha e exclusão.
+  --app-success: light-dark(#1b6e3c, #7fd1a0);
+  --app-success-soft: light-dark(#e9f5ed, #183226);
+  --app-danger: light-dark(#b3261e, #f2a29b);
+  --app-danger-soft: light-dark(#fcedec, #3a1f1e);
+  --app-warning: light-dark(#7a4b00, #f0c070);
+  --app-warning-soft: light-dark(#fff5e0, #35291a);
+  --app-on-status: light-dark(#ffffff, #12161c);
+
+  --app-radius-sm: 8px;
+  --app-radius: 12px;
+  --app-radius-lg: 12px;
+  --app-radius-pill: 999px;
+
+  --app-space-1: 4px;
+  --app-space-2: 8px;
+  --app-space-3: 12px;
+  --app-space-4: 16px;
+  --app-space-5: 24px;
+  --app-space-6: 32px;
+
+  // Sombra só no que flutua sobre a página.
+  --app-shadow-lg: 0 8px 28px light-dark(rgb(24 33 43 / 16%), rgb(0 0 0 / 50%));
+  --app-ring: 0 0 0 3px color-mix(in srgb, var(--app-brand) 40%, transparent);
+  --app-transition: 160ms ease;
+
+  --app-header-height: 56px;
+  --app-sidebar-width: 248px;
+  --app-sidebar-width-collapsed: 72px;
+
+  // Texto de questão: 17px e cerca de 70 caracteres por linha.
+  --app-leitura-tamanho: 1.0625rem;
+  --app-leitura-linha: 1.65;
+  --app-leitura-largura: 36rem;
+}

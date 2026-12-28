@@ -1,0 +1,67 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: block;
+  background: var(--app-surface);
+}
+
+.barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  box-sizing: border-box;
+  min-height: var(--app-header-height);
+  padding: 0 clamp(8px, 2vw, 24px);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.barra__sair { flex-shrink: 0; }
+
+.barra__progresso {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.barra__salvo { display: block; color: var(--app-text-muted); font-size: .75rem; font-weight: 400; }
+
+.barra__tempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  mat-icon { width: 20px; height: 20px; font-size: 20px; }
+}
+
+.barra--urgente .barra__tempo { padding: 4px 8px; border-radius: var(--app-radius-sm); background: var(--app-warning-soft); color: var(--app-warning); }
+
+.barra__trilha {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--app-border);
+
+  span { display: block; height: 100%; background: var(--app-brand); transition: width var(--app-transition); }
+}
+
+.saida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface-2);
+
+  p { margin: 0; }
+}

@@ -2,9 +2,9 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: linear-gradient(135deg, rgb(0, 98, 214), rgb(0, 90, 200));
-  color: #fff;
-  border-radius: 16px;
+  background: var(--app-brand-soft);
+  color: var(--app-text);
+  border-radius: var(--app-radius);
   padding: 16px 20px;
   margin-bottom: 16px;
 }
@@ -25,7 +25,7 @@
 
 .my-position__label {
   font-size: .8rem;
-  opacity: .85;
+  color: var(--app-text-muted);
 }
 
 .my-position__value {

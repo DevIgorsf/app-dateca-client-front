@@ -1,0 +1,17 @@
+<button type="button" class="figura" (click)="abrir()" [attr.aria-label]="'Ampliar ' + alt()" aria-haspopup="dialog">
+  <img [src]="src()" [alt]="alt()">
+  <span class="figura__dica"><mat-icon aria-hidden="true" fontIcon="zoom_in"></mat-icon> Ampliar</span>
+</button>
+<dialog #dialogo class="ampliacao" [attr.aria-label]="alt()" (close)="aberta.set(false)">
+  @if (aberta()) {
+    <div class="ampliacao__barra">
+      <button type="button" (click)="tamanhoReal.set(!tamanhoReal())">
+        {{ tamanhoReal() ? 'Ajustar à tela' : 'Ver em tamanho real' }}
+      </button>
+      <button type="button" (click)="fechar()"><mat-icon aria-hidden="true" fontIcon="close"></mat-icon> Fechar</button>
+    </div>
+    <div class="ampliacao__area" tabindex="0" role="group" aria-label="Imagem ampliada">
+      <img [class.ajustada]="!tamanhoReal()" [src]="src()" [alt]="alt()">
+    </div>
+  }
+</dialog>

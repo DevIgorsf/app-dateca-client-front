@@ -1,18 +1,19 @@
-:host { display:block; margin:24px clamp(16px,4vw,64px); max-width:960px; color:#19344e; overflow-wrap:anywhere }
+:host { display:block; box-sizing:border-box; margin:24px auto 48px; padding-inline:clamp(16px,4vw,40px); max-width:960px; color:var(--app-text); overflow-wrap:anywhere }
 h1 { font-size:1.6rem }
 h2 { margin:2rem 0 1rem; font-size:1.3rem }
 h3 { font-size:1.08rem; margin:.35rem 0 }
-article,form { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; padding:1rem; border:1px solid #dbe4ef; border-radius:12px; margin:.75rem 0 }
-form { background:#f4f8ff; align-items:end }
+article,form { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; padding:1rem; border:1px solid var(--app-border); border-radius:var(--app-radius); margin:.75rem 0 }
+article,form { background:var(--app-surface) }
+form { align-items:end }
 article>div,label { flex:1 1 260px; min-width:0 }
-input,button,a { padding:.65rem .9rem; border-radius:7px; border:1px solid #cad9ed; font:inherit }
-input { margin-top:.4rem; display:block; width:100%; box-sizing:border-box }
-button,a { cursor:pointer; color:white; background:#0665ce; border-color:transparent; text-decoration:none }
-.secundario { color:#1457a5; background:white; border-color:#cad9ed }
+input,button,a { padding:.65rem .9rem; border-radius:var(--app-radius-sm); border:1px solid var(--app-border-strong); font:inherit }
+input { background:var(--app-surface); color:inherit; margin-top:.4rem; display:block; width:100%; box-sizing:border-box }
+button,a { cursor:pointer; color:var(--app-brand-contrast); background:var(--app-brand); border-color:transparent; text-decoration:none }
+.secundario { color:var(--app-brand); background:var(--app-surface); border-color:var(--app-border-strong) }
 button:disabled { opacity:.6; cursor:default }
-span { color:#15599d }
-[role=alert] { color:#b32724 }
-dialog { width:min(90vw,420px); padding:1.5rem; border:0; border-radius:14px }
+span { color:var(--app-brand) }
+[role=alert] { color:var(--app-danger) }
+dialog { width:min(90vw,420px); padding:1.5rem; border:1px solid var(--app-border); background:var(--app-surface); color:var(--app-text); border-radius:var(--app-radius) }
 dialog h2 { margin:0 }
 dialog button { margin-right:.4rem }
-dialog::backdrop { background:#14273988 }
+dialog::backdrop { background:rgb(0 0 0 / 50%) }

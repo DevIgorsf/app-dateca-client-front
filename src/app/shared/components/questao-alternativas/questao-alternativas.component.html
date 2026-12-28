@@ -1,38 +1,50 @@
 @if (questao().sharedText; as base) {
   @if (grupoAnterior() !== base.groupId) {
-    <section class="texto-base"><strong>Texto-base</strong><p>{{ base.text | textoCorrido }}</p></section>
+    <section class="texto-base"><h3>Texto-base</h3><p>{{ base.text | textoCorrido }}</p></section>
   }
 }
-<fieldset class="questao" [disabled]="desabilitada()"
-  [class.questao--certa]="correcao()?.correta === true" [class.questao--errada]="correcao()?.correta === false">
+<fieldset class="questao">
   <legend>Questão {{ numero() }}</legend>
   @if (detalhe()) { <p class="questao__detalhe">{{ detalhe() }}</p> }
   <p class="questao__enunciado">{{ pergunta() | textoCorrido }}</p>
   @for (imagem of questao().imagens; track $index) {
-    <img [src]="imagem" [alt]="'Figura ' + ($index + 1) + ' da questão ' + numero()">
+    <app-figura [src]="imagem" [alt]="'Figura ' + ($index + 1) + ' da questão ' + numero()" />
   }
-  @for (alternativa of alternativas(); track alternativa.letra) {
-    <label class="alternativa"
-      [class.alternativa--gabarito]="correcao()?.correctAnswer === alternativa.letra">
-      <input type="radio" [name]="questao().id" [checked]="escolha() === alternativa.letra"
-        (change)="marcar.emit(alternativa.letra)">
-      <strong>{{ alternativa.letra }}</strong>
-      <span>{{ alternativa.texto | textoCorrido }}
-        @for (url of questao().imagensAlternativas?.[alternativa.letra]; track $index) {
-          <img [src]="url" [alt]="'Figura ' + ($index + 1) + ' da alternativa ' + alternativa.letra">
-        }
-      </span>
-    </label>
-  }
+  <div class="alternativas">
+    @for (alternativa of alternativas(); track alternativa.letra) {
+      @let marcada = escolha() === alternativa.letra;
+      @let certa = correcao()?.correctAnswer === alternativa.letra;
+      @let errada = marcada && correcao()?.correta === false;
+      <label class="alternativa" [class.alternativa--fechada]="desabilitada()"
+        [class.alternativa--certa]="certa" [class.alternativa--errada]="errada">
+        <input type="radio" [name]="questao().id" [checked]="marcada" [disabled]="desabilitada()"
+          (change)="marcar.emit(alternativa.letra)">
+        <strong>{{ alternativa.letra }}</strong>
+        <span class="alternativa__texto">{{ alternativa.texto | textoCorrido }}
+          @for (url of questao().imagensAlternativas?.[alternativa.letra]; track $index) {
+            <app-figura [src]="url" [alt]="'Figura ' + ($index + 1) + ' da alternativa ' + alternativa.letra" />
+          }
+          @if (certa) {
+            <span class="alternativa__estado"><mat-icon aria-hidden="true" fontIcon="check_circle" />
+              {{ marcada ? 'Sua resposta, correta' : 'Alternativa correta' }}</span>
+          } @else if (errada) {
+            <span class="alternativa__estado"><mat-icon aria-hidden="true" fontIcon="cancel" /> Sua resposta, incorreta</span>
+          }
+        </span>
+      </label>
+    }
+  </div>
   @if (correcao(); as c) {
-    <p class="questao__correcao">
+    <div class="gabarito" [class.gabarito--certo]="c.correta === true" [class.gabarito--errado]="c.correta === false">
       <strong>
         @if (c.correta && !c.correctAnswer) { Questão anulada. Ponto concedido. }
         @else if (c.correta) { Acertou! }
         @else if (!escolha()) { Em branco. Resposta correta: {{ c.correctAnswer }} }
         @else { Resposta correta: {{ c.correctAnswer }} }
       </strong>
-      @if (c.comment) { <span style="white-space: pre-wrap">{{ c.comment }}</span> }
-    </p>
+    </div>
+    @if (c.comment) {
+      <section class="comentario"><h3>Comentário</h3><p>{{ c.comment }}</p></section>
+    }
   }
 </fieldset>

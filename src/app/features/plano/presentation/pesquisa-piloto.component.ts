@@ -36,16 +36,16 @@ import { COMENTARIO_MAXIMO } from '../domain/plano';
     @if (pesquisa.agradecimento()) { <p role="status" class="agradecimento">{{ pesquisa.agradecimento() }}</p> }
   `,
   styles: `
-    section { margin:0 0 1.25rem; padding:1.1rem 1.25rem; border:1px solid #498ef866; border-radius:14px; background:#498ef812 }
+    section { margin:0 0 1.25rem; padding:1.1rem 1.25rem; border:1px solid var(--app-border); border-radius:var(--app-radius); background:var(--app-brand-soft) }
     h2 { font-size:1.1rem; margin:0 0 .4rem }
     p { margin:0 0 .75rem }
     fieldset { border:0; padding:0; margin:0 }
     .opcao { display:flex; gap:.5rem; align-items:center; padding:.3rem 0; cursor:pointer }
     .comentario { display:block; margin-top:.6rem }
-    textarea { display:block; box-sizing:border-box; width:100%; margin-top:.3rem; padding:.5rem; border-radius:8px; border:1px solid #8999b588; font:inherit; background:transparent; color:inherit }
+    textarea { display:block; box-sizing:border-box; width:100%; margin-top:.3rem; padding:.5rem; border-radius:var(--app-radius-sm); border:1px solid var(--app-border-strong); font:inherit; background:transparent; color:inherit }
     .acoes { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:flex-end; margin-top:.75rem }
-    button { padding:.45rem .9rem; border-radius:8px; border:1px solid #1f66d6; background:#1f66d6; color:#fff; font:inherit; cursor:pointer }
-    button.secundario { background:transparent; color:inherit; border-color:#8999b588 }
+    button { padding:.45rem .9rem; border-radius:var(--app-radius-sm); border:1px solid var(--app-brand); background:var(--app-brand); color:var(--app-brand-contrast); font:inherit; cursor:pointer }
+    button.secundario { background:transparent; color:inherit; border-color:var(--app-border-strong) }
     button:disabled { opacity:.55; cursor:default }
     .agradecimento { margin:0 0 1rem }
     .visualmente-oculto { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }

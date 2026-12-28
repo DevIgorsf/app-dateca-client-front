@@ -1,5 +1,8 @@
 .nova-prova {
-  margin: 24px clamp(16px, 4vw, 64px) 48px;
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 24px auto 48px;
+  padding-inline: clamp(16px, 4vw, 40px);
   max-width: 900px;
 }
 
@@ -17,14 +20,14 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
-  background: rgb(0, 98, 214);
-  color: #fff;
+  border-radius: var(--app-radius);
+  color: var(--app-text-muted);
   text-decoration: none;
   flex-shrink: 0;
 
   &:hover {
-    background: rgb(0, 80, 176);
+    background: var(--app-surface-hover);
+    color: var(--app-text);
   }
 }
 
@@ -35,8 +38,8 @@
 }
 
 .nova-prova__subtitle {
-  margin: 0 0 24px 56px;
-  color: #5b6475;
+  margin: 0 0 24px;
+  color: var(--app-text-muted);
   font-size: .95rem;
 }
 
@@ -51,18 +54,15 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
   padding: 24px;
   text-decoration: none;
   color: inherit;
-  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 
   &:hover {
-    border-color: rgb(0, 98, 214);
-    box-shadow: 0 8px 24px rgba(0, 119, 255, .12);
-    transform: translateY(-2px);
+    border-color: var(--app-brand);
   }
 }
 
@@ -72,7 +72,7 @@
   justify-content: center;
   width: 52px;
   height: 52px;
-  border-radius: 14px;
+  border-radius: var(--app-radius);
   margin-bottom: 8px;
 
   mat-icon {
@@ -82,24 +82,24 @@
   }
 
   &--manual {
-    background: #e6f0ff;
-    color: rgb(0, 98, 214);
+    background: var(--app-brand-soft);
+    color: var(--app-brand);
   }
 
   &--import {
-    background: #e6f7ec;
-    color: #007a3d;
+    background: var(--app-brand-soft);
+    color: var(--app-brand);
   }
 }
 
 .option-card__title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #222;
+  color: var(--app-text);
 }
 
 .option-card__desc {
-  color: #5b6475;
+  color: var(--app-text-muted);
   font-size: .88rem;
   line-height: 1.45;
 }
@@ -109,7 +109,7 @@
   align-items: center;
   gap: 2px;
   margin-top: 8px;
-  color: rgb(0, 98, 214);
+  color: var(--app-brand);
   font-weight: 700;
   font-size: .9rem;
 
@@ -122,7 +122,7 @@
 
 @media (max-width: 640px) {
   .nova-prova {
-    margin: 16px;
+    margin-block: 16px;
   }
 
   .nova-prova__subtitle {

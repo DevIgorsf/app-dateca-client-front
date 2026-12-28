@@ -1,5 +1,11 @@
+@if (respondendo(); as p) {
+  <app-barra-resolucao [respondidas]="respondidas()" [total]="p.questoes.length" [urgente]="tempoCurto()"
+    [tempo]="cronometro.restanteMs() !== null ? cronometro.texto() : null"
+    [salvo]="!!p.tentativa && !!rascunhoSalvoEm()" [guarda]="!!p.tentativa" saida="/client/provas/disponiveis" />
+  <p class="sr-only" aria-live="polite">{{ cronometro.aviso() }}</p>
+}
 <div class="tela">
-  @if (prova() || resultado() || !erro()) {
+  @if (!respondendo() && (prova() || resultado() || !erro())) {
     <a routerLink="/client/provas/disponiveis">← Provas disponíveis</a>
   }
 
@@ -46,19 +52,6 @@
         </button>
       </section>
     } @else {
-      @if (!resultado()) {
-        <div class="barra" [class.barra--urgente]="tempoCurto()">
-          @if (cronometro.restanteMs() !== null) {
-            <span class="barra__tempo" role="timer" aria-label="Tempo restante">
-              <span aria-hidden="true">⏱</span> {{ cronometro.texto() }}
-            </span>
-          }
-          <span>{{ respondidas() }} de {{ p.questoes.length }} respondidas</span>
-          @if (p.tentativa && rascunhoSalvoEm()) { <span class="barra__salvo">Respostas salvas</span> }
-        </div>
-        <p class="sr-only" aria-live="polite">{{ cronometro.aviso() }}</p>
-      }
-
       @for (q of p.questoes; track q.id; let i = $index) {
         <app-questao-alternativas
           [grupoAnterior]="i ? p.questoes[i - 1].sharedText?.groupId ?? null : null"
@@ -95,7 +88,7 @@
           <li>
             {{ !item.correctAnswer && item.correta ? 'Anulada · ponto concedido' : item.correta ? 'Acertou' : 'Errou' }} ·
             sua resposta: {{ item.respostaEscolhida ?? 'em branco' }} @if (item.correctAnswer) { · correta: {{ item.correctAnswer }} }
-            @if (item.comment) { <br><small style="white-space: pre-wrap">{{ item.comment }}</small> }
+            @if (item.comment) { <br><small>{{ item.comment }}</small> }
             <app-relato [questao]="item.provaQuestaoId" />
           </li>
         }

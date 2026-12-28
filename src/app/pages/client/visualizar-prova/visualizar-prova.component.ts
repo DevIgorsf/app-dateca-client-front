@@ -1,3 +1,4 @@
+import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 import { ChangeDetectionStrategy, Component, OnInit, signal, inject } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -21,7 +22,7 @@ interface RankingProvaRow {
 
 @Component({
   selector: 'app-visualizar-prova',
-  imports: [RouterModule, MatCardModule, MatIconModule, EmptyStateComponent],
+  imports: [TextoCorridoPipe, RouterModule, MatCardModule, MatIconModule, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './visualizar-prova.component.html',
   styleUrls: ['./visualizar-prova.component.scss']

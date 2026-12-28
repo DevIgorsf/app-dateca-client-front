@@ -28,12 +28,12 @@ import { environment } from 'src/environments/environment';
     </dialog>`,
   styles: `
     .abrir { background:none; color:inherit; text-decoration:underline; border:none; margin:6px 0 14px; cursor:pointer }
-    dialog { width:min(92vw,460px); border:none; border-radius:14px; padding:24px; text-align:left }
-    dialog::backdrop { background:#09172899 }
+    dialog { width:min(92vw,460px); box-sizing:border-box; border:1px solid var(--app-border); border-radius:var(--app-radius); padding:24px; text-align:left; background:var(--app-surface); color:var(--app-text) }
+    dialog::backdrop { background:rgb(0 0 0 / 50%) }
     h2 { font-size:1.2rem }
-    select, textarea { display:block; width:100%; margin:6px 0 16px; padding:8px }
-    dialog button { padding:8px 12px; border:none; border-radius:6px; margin-right:8px }
-    dialog button:last-child { background:#095bbd; color:white }
+    select, textarea { display:block; width:100%; margin:6px 0 16px; padding:8px; box-sizing:border-box; border:1px solid var(--app-border-strong); border-radius:var(--app-radius-sm); background:var(--app-surface); color:inherit; font:inherit }
+    dialog button { min-height:40px; padding:8px 16px; border:1px solid var(--app-border-strong); border-radius:var(--app-radius-sm); background:none; color:inherit; font:inherit; cursor:pointer; margin-right:8px }
+    dialog button:last-child { background:var(--app-brand); color:var(--app-brand-contrast) }
     button:disabled { opacity:.55 }
   `
 })

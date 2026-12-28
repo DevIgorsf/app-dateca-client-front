@@ -1,15 +1,13 @@
 .navbar {
-  background: #191C24;
-  color: #fff;
-  height: 70px;
-  width: 100%;
-}
-
-.navbar__navegacao {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-right: 20px;
+  gap: 8px;
+  box-sizing: border-box;
+  height: var(--app-header-height);
+  padding: 0 clamp(8px, 2vw, 24px);
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text);
 }
 
 .navbar__menu {
@@ -17,47 +15,70 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  margin-left: 4px;
-  border: none;
-  border-radius: 10px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--app-radius-sm);
   background: transparent;
-  color: #fff;
+  color: inherit;
   cursor: pointer;
+
+  &:hover { background: var(--app-surface-hover); }
+}
+
+.navbar__caminho {
+  flex: 1;
+  min-width: 0;
+
+  ol {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  li + li::before {
+    content: '/' / '';
+    margin: 0 8px;
+    color: var(--app-text-subtle);
+    font-weight: 400;
+  }
+}
+
+.navbar__grupo {
+  color: var(--app-text-muted);
+
+  a { color: inherit; }
+}
+
+.navbar__pagina {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
 }
 
 .navbar__acoes {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #fff;
+  flex-shrink: 0;
 }
 
-.navbar__navegacao-icon {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  p {
-    margin-bottom: 0;
+// No celular fica só a página atual.
+@media (max-width: 767px) {
+  .navbar__grupo { display: none; }
+  .navbar__caminho li.navbar__pagina.navbar__pagina::before { content: none; }
+}
+
+@media (max-width: 640px) {
+  .navbar__nome { display: none; }
+
+  .navbar__navegacao-icon {
+    min-width: 44px;
+    padding: 0;
+
+    mat-icon { margin: 0; }
   }
-}
-
-.navbar-list__item {
-  cursor: pointer;
-  color: #fff;
-}
-
-.navbar-list__icon {
-  color: #fff;
-  font-size: 2rem !important;
-  height: 2rem !important;
-  width: 2rem !important;
-}
-
-
-@media (max-width: 650px) {
-  .navbar__navegacao { height: 100%; margin-right: 0.5rem; }
-  .nav-logo img { display: block; width: min(44vw, 170px); height: auto; }
-  .navbar-list__item { display: none; }
-  .navbar__navegacao-icon { min-width: 44px; padding: 0; justify-content: center; }
-  .navbar-list__icon { margin: 0; }
 }

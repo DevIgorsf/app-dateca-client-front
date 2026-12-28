@@ -44,21 +44,20 @@ import { GrupoDoPlanoComponent } from './grupo-do-plano.component';
     }
   `,
   styles: `
-    :host { display:block; margin:24px clamp(16px,4vw,64px); max-width:760px; color:#19344e; overflow-wrap:anywhere }
+    :host { display:block; box-sizing:border-box; margin:24px auto 48px; padding-inline:clamp(16px,4vw,40px); max-width:760px; color:var(--app-text); overflow-wrap:anywhere }
     h1 { font-size:1.6rem }
     h2 { margin:1.5rem 0 .75rem; font-size:1.15rem }
-    section, article { padding:1rem; border:1px solid #dbe4ef; border-radius:12px; margin:.75rem 0 }
-    section { background:#f4f8ff }
+    section, article { background:var(--app-surface); padding:1rem; border:1px solid var(--app-border); border-radius:var(--app-radius); margin:.75rem 0 }
     section h2:first-child { margin-top:0 }
     ul { margin:0; padding-left:1.2rem }
     .linha { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap }
-    .linha span { color:#15599d }
-    .barra { height:8px; border-radius:99px; background:#e4ecf6; margin:.6rem 0 .3rem; overflow:hidden }
-    .barra span { display:block; height:100%; background:#0665ce }
-    .excedido .barra span { background:#b32724 }
+    .linha span { color:var(--app-brand) }
+    .barra { height:8px; border-radius:99px; background:var(--app-surface-2); margin:.6rem 0 .3rem; overflow:hidden }
+    .barra span { display:block; height:100%; background:var(--app-brand) }
+    .excedido .barra span { background:var(--app-danger) }
     small { display:block; opacity:.85; margin-top:.25rem }
-    [role=alert] { color:#b32724 }
-    button { padding:.65rem .9rem; border-radius:7px; border:0; color:white; background:#0665ce; cursor:pointer; font:inherit }
+    [role=alert] { color:var(--app-danger) }
+    button { padding:.65rem .9rem; border-radius:var(--app-radius-sm); border:0; color:var(--app-brand-contrast); background:var(--app-brand); cursor:pointer; font:inherit }
     .nota { opacity:.85 }
   `,
 })

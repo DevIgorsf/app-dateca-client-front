@@ -8,16 +8,17 @@
   align-items: flex-end;
   justify-content: center;
   gap: 24px;
-  background: linear-gradient(135deg, #1f2430, #12151d);
-  border-radius: 16px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  border-radius: var(--app-radius);
   padding: 32px 24px;
   margin-bottom: 24px;
 }
 
 .ranking-skeleton__podium-place {
   width: 140px;
-  border-radius: 10px 10px 0 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .06) 25%, rgba(255, 255, 255, .14) 37%, rgba(255, 255, 255, .06) 63%);
+  border-radius: var(--app-radius-sm) var(--app-radius-sm) 0 0;
+  background: linear-gradient(90deg, var(--app-surface-2) 25%, var(--app-surface-hover) 37%, var(--app-surface-2) 63%);
   background-size: 400px 100%;
   animation: ranking-skeleton-shimmer 1.4s ease-in-out infinite;
 }
@@ -35,10 +36,10 @@
 }
 
 .ranking-skeleton__card {
-  border-radius: 16px;
-  background: #fff;
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
   padding: 12px 8px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  border: 1px solid var(--app-border);
 }
 
 .ranking-skeleton__row {
@@ -50,7 +51,7 @@
 
 .ranking-skeleton__bar {
   border-radius: 999px;
-  background: linear-gradient(90deg, #eef0f3 25%, #e3e6ea 37%, #eef0f3 63%);
+  background: linear-gradient(90deg, var(--app-surface-2) 25%, var(--app-surface-hover) 37%, var(--app-surface-2) 63%);
   background-size: 400px 100%;
   animation: ranking-skeleton-shimmer 1.4s ease-in-out infinite;
 }

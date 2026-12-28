@@ -3,47 +3,129 @@
 .questao {
   min-width: 0;
   margin: 24px 0;
-  padding: 16px;
-  border: 1px solid #bcc6d5;
-  border-radius: 12px;
-  background: #fff;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
 }
 
-.questao--certa { border-color: #2e7d32; }
-.questao--errada { border-color: #c62828; }
+legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
 
-legend { padding: 0 8px; font-weight: 600; }
+  & + * { clear: both; }
+}
 
-p, .alternativa { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.55; }
+.questao__detalhe { margin: 0 0 12px; color: var(--app-text-muted); font-size: .8125rem; }
 
-.questao__detalhe { margin: 0 0 4px; color: #666; font-size: .85rem; }
+.questao__enunciado,
+.alternativa__texto,
+.texto-base p,
+.comentario p {
+  max-width: var(--app-leitura-largura);
+  font-size: var(--app-leitura-tamanho);
+  line-height: var(--app-leitura-linha);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 
-img { display: block; max-width: 100%; margin-bottom: 12px; }
+.questao__enunciado { margin: 0 0 16px; }
+
+.alternativas { display: grid; gap: 8px; margin-top: 24px; }
 
 .alternativa {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 8px;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-sm);
   cursor: pointer;
 
-  span { min-width: 0; }
-  img { margin: 8px 0 0; }
+  // Alinha a letra e o botão com a primeira linha do texto.
+  input { flex: none; width: 18px; height: 18px; margin: 5px 0 0; accent-color: var(--app-brand); cursor: inherit; }
+  > strong { flex: none; font-size: var(--app-leitura-tamanho); line-height: var(--app-leitura-linha); }
 
-  &:has(input:checked) { background: #e5efff; color: #123566; }
+  &:hover { background: var(--app-surface-hover); }
+
+  &:has(input:checked) {
+    border-color: var(--app-brand);
+    background: var(--app-brand-soft);
+    box-shadow: inset 0 0 0 1px var(--app-brand);
+  }
+
+  &:has(input:focus-visible) { outline: 2px solid var(--app-brand); outline-offset: 2px; }
 }
 
-.alternativa--gabarito { outline: 2px solid #2e7d32; outline-offset: -2px; }
+.alternativa__texto { flex: 1; min-width: 0; }
 
-.questao__correcao { margin: 12px 0 0; }
+.alternativa--fechada {
+  cursor: default;
 
-fieldset:disabled .alternativa { cursor: default; }
+  &:not(:has(input:checked), .alternativa--certa):hover { background: transparent; }
+}
+
+.alternativa--certa,
+.alternativa--certa:has(input:checked) {
+  border-color: var(--app-success);
+  background: var(--app-success-soft);
+  box-shadow: inset 0 0 0 1px var(--app-success);
+
+  .alternativa__estado { color: var(--app-success); }
+}
+
+.alternativa--errada:has(input:checked) {
+  border-color: var(--app-danger);
+  background: var(--app-danger-soft);
+  box-shadow: inset 0 0 0 1px var(--app-danger);
+
+  .alternativa__estado { color: var(--app-danger); }
+}
+
+.alternativa__estado {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  mat-icon { flex: none; width: 20px; height: 20px; font-size: 20px; }
+}
+
+.gabarito {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--app-border-strong);
+  background: var(--app-surface-2);
+  font-size: 1rem;
+}
+
+.gabarito--certo { border-color: var(--app-success); background: var(--app-success-soft); color: var(--app-success); }
+.gabarito--errado { border-color: var(--app-danger); background: var(--app-danger-soft); color: var(--app-danger); }
+
+.comentario {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--app-border);
+
+  p { margin: 0; white-space: pre-wrap; }
+}
+
+h3 { margin: 0 0 8px; font-size: .875rem; }
 
 .texto-base {
-  margin: 1rem 0;
-  padding: 1rem;
-  border-left: 4px solid var(--app-brand, #246fc1);
-  background: var(--app-surface, transparent);
-  p { margin: .5rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  margin: 24px 0;
+  padding: 16px clamp(16px, 4vw, 32px);
+  border-left: 4px solid var(--app-border-strong);
+  background: var(--app-surface-2);
+
+  p { margin: 0; white-space: pre-wrap; }
 }

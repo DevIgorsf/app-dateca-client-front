@@ -14,7 +14,7 @@
   }
 
   <mat-tab-group class="ranking__tabs" animationDuration="200ms">
-    <mat-tab label="🌍 Ranking Geral">
+    <mat-tab label="Ranking Geral">
       <div class="ranking__tab-panel">
         @if (geralLoading()) {
           <app-ranking-skeleton />
@@ -28,7 +28,7 @@
     </mat-tab>
 
     @if (!semanaOculta()) {
-    <mat-tab label="🗓️ Mês">
+    <mat-tab label="Mês">
       <div class="ranking__tab-panel">
         @if (mesLoading()) {
           <app-ranking-skeleton />
@@ -55,7 +55,7 @@
       </div>
     </mat-tab>
 
-    <mat-tab label="🏫 Liga da turma">
+    <mat-tab label="Liga da turma">
       <div class="ranking__tab-panel">
         @if (ligaLoading() && !liga()) {
           <app-ranking-skeleton />
@@ -110,7 +110,7 @@
       </div>
     </mat-tab>
 
-    <mat-tab label="🎓 Faculdades">
+    <mat-tab label="Faculdades">
       <ng-template matTabContent>
         <div class="ranking__tab-panel">
           <app-placar-das-faculdades />
@@ -119,7 +119,7 @@
     </mat-tab>
     }
 
-    <mat-tab label="👥 Ranking dos Amigos">
+    <mat-tab label="Ranking dos Amigos">
       <div class="ranking__tab-panel">
         @if (amigosLoading()) {
           <app-ranking-skeleton />
@@ -140,7 +140,7 @@
     </mat-tab>
 
     @if (!semanaOculta()) {
-    <mat-tab label="📅 Amigos nesta semana">
+    <mat-tab label="Amigos nesta semana">
       <div class="ranking__tab-panel">
         @if (semanaLoading()) {
           <app-ranking-skeleton />

@@ -1,0 +1,25 @@
+<header class="barra" [class.barra--urgente]="urgente()">
+  <button mat-button type="button" class="barra__sair" [attr.aria-expanded]="saindo()" (click)="saindo.set(!saindo())">
+    <mat-icon aria-hidden="true" fontIcon="close"></mat-icon>Sair
+  </button>
+  <p class="barra__progresso">
+    {{ respondidas() }} de {{ total() }} respondidas
+    @if (salvo()) { <span class="barra__salvo">Respostas salvas</span> }
+  </p>
+  @if (tempo(); as t) {
+    <span class="barra__tempo" role="timer" aria-label="Tempo restante">
+      <mat-icon aria-hidden="true" fontIcon="timer"></mat-icon>{{ t }}
+    </span>
+  }
+  <div class="barra__trilha" aria-hidden="true"><span [style.width.%]="percentual()"></span></div>
+</header>
+@if (saindo()) {
+  <div class="saida" role="alertdialog" aria-labelledby="saida-texto">
+    <p id="saida-texto">
+      {{ guarda() ? 'Suas respostas ficam salvas e você pode voltar depois.' : 'As respostas marcadas não ficam salvas se você sair.' }}
+      @if (tempo()) { O tempo continua contando fora desta página. }
+    </p>
+    <button mat-flat-button type="button" (click)="saindo.set(false)">Continuar respondendo</button>
+    <a mat-button [routerLink]="saida()">Sair mesmo assim</a>
+  </div>
+}

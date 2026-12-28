@@ -15,10 +15,10 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
   `,
   styles: `
     :host { display: grid; place-content: center; justify-items: center; gap: .75rem; min-height: 70vh; padding: 1.5rem; text-align: center; }
-    .codigo { margin: 0; color: #0062d6; font-size: 3.5rem; font-weight: 700; line-height: 1; }
+    .codigo { margin: 0; color: var(--app-brand); font-size: 3.5rem; font-weight: 700; line-height: 1; }
     h1 { margin: 0; font-size: 1.5rem; }
-    p { margin: 0; color: #555; }
-    a { margin-top: .5rem; padding: .7rem 1.4rem; border-radius: 10px; background: #0062d6; color: #fff; text-decoration: none; }
+    p { margin: 0; color: var(--app-text-muted); }
+    a { margin-top: .5rem; padding: .7rem 1.4rem; border-radius: var(--app-radius-sm); background: var(--app-brand); color: var(--app-brand-contrast); text-decoration: none; }
   `,
 })
 export class NaoEncontradaComponent {

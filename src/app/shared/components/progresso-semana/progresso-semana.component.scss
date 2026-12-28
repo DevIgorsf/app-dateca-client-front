@@ -14,19 +14,19 @@
   width: 40px;
   height: 40px;
   font-size: 40px;
-  color: #5f6673;
+  color: var(--app-text-muted);
 }
 
-.sequencia__icone--ativa { color: #c2410c; }
-.sequencia__valor { font-size: 1.25rem; font-weight: 700; color: #191919; }
-.sequencia__detalhe { color: #5b6475; font-size: .875rem; }
+.sequencia__icone--ativa { color: var(--app-warning); }
+.sequencia__valor { font-size: 1.25rem; font-weight: 700; color: var(--app-text); }
+.sequencia__detalhe { color: var(--app-text-muted); font-size: .875rem; }
 
 .sequencia__folga {
   display: flex;
   align-items: center;
   gap: 4px;
   margin-top: 4px;
-  color: #3d5a80;
+  color: var(--app-text-muted);
   font-size: .8125rem;
 
   mat-icon { width: 16px; height: 16px; font-size: 16px; }
@@ -39,15 +39,15 @@
   gap: 4px 12px;
   margin-bottom: 6px;
   font-size: .875rem;
-  color: #191919;
+  color: var(--app-text);
 }
 
-.meta__numeros { color: #5b6475; font-variant-numeric: tabular-nums; }
+.meta__numeros { color: var(--app-text-muted); font-variant-numeric: tabular-nums; }
 
 .meta__trilha {
   height: 10px;
   border-radius: 999px;
-  background: #e1e6ef;
+  background: var(--app-border);
   overflow: hidden;
 }
 
@@ -55,6 +55,6 @@
   height: 100%;
   min-width: 0;
   border-radius: 999px;
-  background: #257de0;
+  background: var(--app-brand);
   transition: width .3s ease;
 }

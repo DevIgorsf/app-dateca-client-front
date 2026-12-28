@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { ProvaAlternative } from 'src/app/interfaces/prova';
+import { BarraResolucaoComponent } from 'src/app/shared/components/barra-resolucao/barra-resolucao.component';
 import { QuestaoAlternativasComponent } from 'src/app/shared/components/questao-alternativas/questao-alternativas.component';
 import { RelatoComponent } from 'src/app/shared/components/relato.component';
 import { formatarDataHoraLocal } from 'src/app/shared/utils/cronometro';
@@ -11,7 +12,7 @@ import { DenunciaProvaComponent } from './denuncia-prova.component';
 
 @Component({
   selector: 'app-responder-prova',
-  imports: [RelatoComponent, RouterLink, MatButtonModule, MatIcon, QuestaoAlternativasComponent, DenunciaProvaComponent],
+  imports: [BarraResolucaoComponent, RelatoComponent, RouterLink, MatButtonModule, MatIcon, QuestaoAlternativasComponent, DenunciaProvaComponent],
   providers: [TentativaFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './responder-prova.component.html',
@@ -35,6 +36,8 @@ export class ResponderProvaComponent {
   readonly respondidas = this.tentativa.respondidas;
   readonly emBranco = this.tentativa.emBranco;
   readonly tempoCurto = this.tentativa.tempoCurto;
+  /** A prova aberta para responder; null na capa e depois da entrega. */
+  readonly respondendo = computed(() => this.aguardandoInicio() || this.resultado() ? null : this.prova());
   readonly formatarLiberacao = formatarDataHoraLocal;
 
   constructor() {

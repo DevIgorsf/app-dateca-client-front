@@ -2,159 +2,57 @@
   <div class="sidebar__fundo" (click)="menu.fechar()" aria-hidden="true"></div>
 }
 @if (!menu.escondido()) {
-<aside class="sidebar" [class.sidebar--collapsed]="menu.recolhido()" [class.sidebar--gaveta]="menu.celular()">
+<aside class="sidebar" [class.sidebar--collapsed]="menu.recolhido()" [class.sidebar--gaveta]="menu.celular()"
+  [attr.role]="menu.celular() ? 'dialog' : null" [attr.aria-modal]="menu.celular() ? 'true' : null"
+  [attr.aria-label]="menu.celular() ? 'Menu' : null"
+  [cdkTrapFocus]="menu.celular()" [cdkTrapFocusAutoCapture]="menu.celular()">
   <div class="sidebar__brand">
-    <a class="sidebar__brand-link" routerLink="/client/dashboard">
-      <img class="sidebar__logo" src="assets/images/DATECA.png" alt="DATECA">
-      @if (!menu.recolhido()) {
-        <span class="sidebar__brand-name">DATECA</span>
-      }
+    <a class="sidebar__brand-link" routerLink="/client/dashboard" aria-label="DATECA, ir para o início">
+      {{ menu.recolhido() ? 'D' : 'DATECA' }}
     </a>
-    <button
-      type="button"
-      class="sidebar__toggle"
-      (click)="menu.alternar()"
-      [attr.aria-label]="menu.recolhido() ? 'Expandir menu' : 'Recolher menu'"
-      [matTooltip]="menu.recolhido() ? 'Expandir menu' : 'Recolher menu'"
-      matTooltipPosition="right">
-      <mat-icon aria-hidden="true" [fontIcon]="menu.recolhido() ? 'chevron_right' : 'chevron_left'"></mat-icon>
-    </button>
+    @if (menu.celular()) {
+      <button type="button" class="sidebar__fechar" (click)="menu.fechar()" aria-label="Fechar menu">
+        <mat-icon aria-hidden="true" fontIcon="close"></mat-icon>
+      </button>
+    }
   </div>
 
   <nav class="sidebar__nav" aria-label="Menu principal">
-    <a
-      class="sidebar__link"
-      routerLink="/client/dashboard"
-      routerLinkActive="sidebar__link--active"
-      aria-label="Dashboard"
-      [matTooltip]="menu.recolhido() ? 'Dashboard' : ''"
-      matTooltipPosition="right">
-      <mat-icon aria-hidden="true" fontIcon="dashboard"></mat-icon>
-      @if (!menu.recolhido()) {
-        <span>Dashboard</span>
-      }
-    </a>
-
-    <a
-      class="sidebar__link"
-      routerLink="/client/quizz"
-      routerLinkActive="sidebar__link--active"
-      aria-label="Quiz"
-      [matTooltip]="menu.recolhido() ? 'Quiz' : ''"
-      matTooltipPosition="right">
-      <mat-icon aria-hidden="true" fontIcon="quiz"></mat-icon>
-      @if (!menu.recolhido()) {
-        <span>Quiz</span>
-      }
-    </a>
-
-    @if (comoAluno((usuario$ | async)?.role)) {
-      <a class="sidebar__link" routerLink="/client/turmas" routerLinkActive="sidebar__link--active"
-         aria-label="Minhas turmas" [matTooltip]="menu.recolhido() ? 'Minhas turmas' : ''" matTooltipPosition="right">
-        <mat-icon aria-hidden="true" fontIcon="groups"></mat-icon>
-        @if (!menu.recolhido()) { <span>Minhas turmas</span> }
-      </a>
-      <a class="sidebar__link" routerLink="/client/revisoes" routerLinkActive="sidebar__link--active"
-         aria-label="Correções" [matTooltip]="menu.recolhido() ? 'Correções' : ''" matTooltipPosition="right">
-        <mat-icon aria-hidden="true" fontIcon="fact_check"></mat-icon>
-        @if (!menu.recolhido()) { <span>Correções</span> }
-      </a>
+    @for (grupo of grupos(); track grupo.titulo) {
+      <div class="sidebar__grupo" [attr.role]="grupo.titulo ? 'group' : null" [attr.aria-label]="grupo.titulo">
+        @if (grupo.titulo && !menu.recolhido()) {
+          <p class="sidebar__titulo" aria-hidden="true">{{ grupo.titulo }}</p>
+        }
+        @for (item of grupo.itens; track item.rota) {
+          <ng-container [ngTemplateOutlet]="link" [ngTemplateOutletContext]="{ $implicit: item }" />
+        }
+      </div>
     }
+  </nav>
 
-    <a
-      class="sidebar__link"
-      routerLink="/client/provas"
-      routerLinkActive="sidebar__link--active"
-      [routerLinkActiveOptions]="{exact: true}"
-      aria-label="Minhas Provas"
-      [matTooltip]="menu.recolhido() ? 'Minhas Provas' : ''"
-      matTooltipPosition="right">
-      <mat-icon aria-hidden="true" fontIcon="assignment"></mat-icon>
-      @if (!menu.recolhido()) {
-        <span>Minhas Provas</span>
-      }
-    </a>
-
-    <a
-      class="sidebar__link"
-      routerLink="/client/provas/criar"
-      routerLinkActive="sidebar__link--active"
-      aria-label="Criar Prova"
-      [matTooltip]="menu.recolhido() ? 'Criar Prova' : ''"
-      matTooltipPosition="right">
-      <mat-icon aria-hidden="true" fontIcon="add_circle"></mat-icon>
-      @if (!menu.recolhido()) {
-        <span>Criar Prova</span>
-      }
-    </a>
-
-    <a
-      class="sidebar__link"
-      routerLink="/client/adicionar"
-      routerLinkActive="sidebar__link--active"
-      aria-label="Adicionar amigo"
-      [matTooltip]="menu.recolhido() ? 'Adicionar amigo' : ''"
-      matTooltipPosition="right">
-      <mat-icon aria-hidden="true" fontIcon="person_add"></mat-icon>
-      @if (!menu.recolhido()) {
-        <span>Adicionar amigo</span>
-      }
-    </a>
-
-    <a
-      class="sidebar__link"
-      routerLink="/client/pontuacao"
-      routerLinkActive="sidebar__link--active"
-      aria-label="Ranking"
-      [matTooltip]="menu.recolhido() ? 'Ranking' : ''"
-      matTooltipPosition="right">
-      <mat-icon aria-hidden="true" fontIcon="leaderboard"></mat-icon>
-      @if (!menu.recolhido()) {
-        <span>Ranking</span>
-      }
-    </a>
-
-    @if (comoAluno((usuario$ | async)?.role)) {
-      <a
-        class="sidebar__link"
-        routerLink="/client/caderno"
-        routerLinkActive="sidebar__link--active"
-        aria-label="Caderno de erros"
-        [matTooltip]="menu.recolhido() ? 'Caderno de erros' : ''"
-        matTooltipPosition="right">
-        <mat-icon aria-hidden="true" fontIcon="menu_book"></mat-icon>
-        @if (!menu.recolhido()) {
-          <span>Caderno de erros</span>
-        }
-      </a>
-      <a
-        class="sidebar__link"
-        routerLink="/client/simulados"
-        routerLinkActive="sidebar__link--active"
-        aria-label="Simulados"
-        [matTooltip]="menu.recolhido() ? 'Simulados' : ''"
-        matTooltipPosition="right">
-        <mat-icon aria-hidden="true" fontIcon="timer"></mat-icon>
-        @if (!menu.recolhido()) {
-          <span>Simulados</span>
-        }
-      </a>
+  <nav class="sidebar__rodape" aria-label="Conta">
+    @for (item of conta(); track item.rota) {
+      <ng-container [ngTemplateOutlet]="link" [ngTemplateOutletContext]="{ $implicit: item }" />
     }
-
-    @if ((usuario$ | async)?.role === 'ADMIN') {
-      <a
-        class="sidebar__link"
-        routerLink="/client/importacao"
-        routerLinkActive="sidebar__link--active"
-        aria-label="Importar Prova"
-        [matTooltip]="menu.recolhido() ? 'Importar Prova' : ''"
-        matTooltipPosition="right">
-        <mat-icon aria-hidden="true" fontIcon="upload_file"></mat-icon>
-        @if (!menu.recolhido()) {
-          <span>Importar Prova</span>
-        }
-      </a>
+    @if (!menu.celular()) {
+      <button type="button" class="sidebar__link sidebar__toggle" (click)="menu.alternar()"
+        [attr.aria-label]="menu.recolhido() ? 'Expandir menu' : 'Recolher menu'"
+        [matTooltip]="menu.recolhido() ? 'Expandir menu' : ''" matTooltipPosition="right">
+        <mat-icon aria-hidden="true" [fontIcon]="menu.recolhido() ? 'chevron_right' : 'chevron_left'"></mat-icon>
+        @if (!menu.recolhido()) { <span>Recolher</span> }
+      </button>
     }
   </nav>
 </aside>
 }
+
+<ng-template #link let-item>
+  <a class="sidebar__link" [routerLink]="item.rota" routerLinkActive="sidebar__link--active" #ativo="routerLinkActive"
+    [routerLinkActiveOptions]="{ exact: !!item.exata }"
+    [class.sidebar__link--derivada]="derivada(item, url())"
+    [attr.aria-current]="ativo.isActive || derivada(item, url()) ? 'page' : null"
+    [attr.aria-label]="item.rotulo" [matTooltip]="menu.recolhido() ? item.rotulo : ''" matTooltipPosition="right">
+    <mat-icon aria-hidden="true" [fontIcon]="item.icone"></mat-icon>
+    @if (!menu.recolhido()) { <span>{{ item.rotulo }}</span> }
+  </a>
+</ng-template>

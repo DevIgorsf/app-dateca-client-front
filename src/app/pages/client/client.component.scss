@@ -13,5 +13,26 @@
 
 .app-shell__content {
   flex: 1;
+  outline: none;
   overflow-y: auto;
+}
+
+// Em prova ou simulado, o menu e o cabeçalho saem também da ordem do teclado.
+.app-shell--foco app-sidebar,
+.app-shell--foco app-navbar { display: none; }
+
+.pular {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1100;
+  padding: 10px 16px;
+  border: 1px solid var(--app-brand);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-brand);
+  font: inherit;
+  font-weight: 500;
+
+  &:not(:focus) { transform: translateY(-200%); }
 }

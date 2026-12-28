@@ -90,27 +90,27 @@ type Confirmacao = { tipo: 'sair' } | { tipo: 'remover'; integrante: IntegranteD
     </section>
   `,
   styles: `
-    section { padding:1rem; border:1px solid #dbe4ef; border-radius:12px; margin:.75rem 0 }
+    section { background:var(--app-surface); padding:1rem; border:1px solid var(--app-border); border-radius:var(--app-radius); margin:.75rem 0 }
     h2 { margin:0 0 .75rem; font-size:1.15rem }
     h3 { margin:1rem 0 .5rem; font-size:1rem }
     ul { list-style:none; margin:0; padding:0 }
-    li { display:flex; align-items:center; gap:.5rem; padding:.45rem 0; border-top:1px solid #edf2f8 }
+    li { display:flex; align-items:center; gap:.5rem; padding:.45rem 0; border-top:1px solid var(--app-border) }
     li:first-child { border-top:0 }
     li > span:first-child { flex:1 }
-    .selo { font-size:.75rem; padding:.1rem .45rem; border-radius:99px; background:#e4ecf6; color:#15599d }
+    .selo { font-size:.75rem; padding:.1rem .45rem; border-radius:99px; background:var(--app-surface-2); color:var(--app-brand) }
     .codigo { font-family:ui-monospace, monospace; font-size:1.15rem; letter-spacing:.08em }
     .acoes { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0 }
     label { display:block; margin-top:.5rem; font-weight:600 }
-    input { flex:1; min-width:10rem; padding:.6rem .7rem; border:1px solid #b9c8da; border-radius:7px; font:inherit; text-transform:uppercase }
-    button { padding:.65rem .9rem; border-radius:7px; border:0; color:white; background:#0665ce; cursor:pointer; font:inherit }
+    input { background:var(--app-surface); color:inherit; flex:1; min-width:10rem; padding:.6rem .7rem; border:1px solid var(--app-border-strong); border-radius:var(--app-radius-sm); font:inherit; text-transform:uppercase }
+    button { padding:.65rem .9rem; border-radius:var(--app-radius-sm); border:0; color:var(--app-brand-contrast); background:var(--app-brand); cursor:pointer; font:inherit }
     button:disabled { opacity:.55; cursor:default }
-    .secundario { background:#e4ecf6; color:#15599d }
-    .link { background:none; color:#b32724; padding:.25rem .4rem }
-    .convite, .confirmar { padding:.75rem; border-radius:10px; background:#f4f8ff; margin:.75rem 0 }
+    .secundario { background:var(--app-surface-2); color:var(--app-brand) }
+    .link { background:none; color:var(--app-danger); padding:.25rem .4rem }
+    .convite, .confirmar { padding:.75rem; border-radius:var(--app-radius-sm); background:var(--app-brand-soft); margin:.75rem 0 }
     .confirmar button { margin-right:.5rem }
     small { display:block; opacity:.85; margin-top:.25rem }
-    [role=alert] { color:#b32724 }
-    .aviso { color:#1d6b38 }
+    [role=alert] { color:var(--app-danger) }
+    .aviso { color:var(--app-brand) }
   `,
 })
 export class GrupoDoPlanoComponent implements OnInit {

@@ -33,13 +33,13 @@ interface Decisao {
     } @else { <p role="status">Carregando correções…</p> }
   `,
   styles: `
-    :host { display:block; margin:24px clamp(16px,4vw,64px); max-width:900px; color:#19344e; overflow-wrap:anywhere }
+    :host { display:block; box-sizing:border-box; margin:24px auto 48px; padding-inline:clamp(16px,4vw,40px); max-width:900px; color:var(--app-text); overflow-wrap:anywhere }
     h1 { font-size:1.6rem }
     h2 { font-size:1.16rem; margin:.5rem 0 }
     p { white-space:pre-wrap }
-    article { padding:1.25rem; border:1px solid #dbe4ef; border-radius:12px; margin:1rem 0 }
-    div { background:#eff6ff; padding:.8rem; border-radius:6px }
-    strong { color:#135bac }
+    article { background:var(--app-surface); padding:1.25rem; border:1px solid var(--app-border); border-radius:var(--app-radius); margin:1rem 0 }
+    div { background:var(--app-surface-2); padding:.8rem; border-radius:6px }
+    strong { color:var(--app-brand) }
   `,
 })
 export class RevisoesComponent {

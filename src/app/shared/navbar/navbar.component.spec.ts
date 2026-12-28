@@ -39,11 +39,11 @@ describe('NavbarComponent', () => {
     return [...document.querySelectorAll('.mat-mdc-menu-item span span')].map(i => i.textContent?.trim());
   };
 
-  it('reúne no menu da conta perfil, progresso, evolução, plano, instalar e sair', () => {
-    expect(itensDoMenu('STUDENT', 'navegador')).toEqual(['Perfil', 'Meu progresso', 'Minha evolução', 'Meu plano', 'Instalar app', 'Sair']);
+  it('reúne no menu da conta tema, notificações, instalar e sair', () => {
+    expect(itensDoMenu('STUDENT', 'navegador')).toEqual([jasmine.stringMatching(/^Usar tema/), 'Configurar notificações', 'Instalar app', 'Sair']);
   });
 
   it('esconde do professor os itens de aluno e o instalar quando não dá para instalar', () => {
-    expect(itensDoMenu('PROFESSOR', 'nenhum')).toEqual(['Perfil', 'Sair']);
+    expect(itensDoMenu('PROFESSOR', 'nenhum')).toEqual([jasmine.stringMatching(/^Usar tema/), 'Sair']);
   });
 });

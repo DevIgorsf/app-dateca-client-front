@@ -1,5 +1,11 @@
+@if (respondendo(); as s) {
+  <app-barra-resolucao [respondidas]="respondidas()" [total]="s.questoes.length" [urgente]="tempoCurto()"
+    [tempo]="cronometro.restanteMs() !== null ? cronometro.texto() : null"
+    [salvo]="rascunhoSalvo()" saida="/client/simulados" />
+  <p class="sr-only" aria-live="polite">{{ cronometro.aviso() }}</p>
+}
 <div class="tela">
-  <a routerLink="/client/simulados">← Simulados</a>
+  @if (!respondendo()) { <a routerLink="/client/simulados">← Simulados</a> }
 
   @if (simulado(); as s) {
     <h1>Simulado · {{ s.filtros.join(' · ') || 'Banco inteiro' }}</h1>
@@ -13,17 +19,6 @@
         <p>Simulados não contam para o ranking. As respostas entram em Minha evolução.</p>
         <button mat-flat-button color="primary" (click)="refazer()" [disabled]="enviando()">Refazer com as mesmas questões</button>
       </section>
-    } @else {
-      <div class="barra" [class.barra--urgente]="tempoCurto()">
-        @if (cronometro.restanteMs() !== null) {
-          <span class="barra__tempo" role="timer" aria-label="Tempo restante">
-            <span aria-hidden="true">⏱</span> {{ cronometro.texto() }}
-          </span>
-        }
-        <span>{{ respondidas() }} de {{ s.questoes.length }} respondidas</span>
-        @if (rascunhoSalvo()) { <span class="barra__salvo">Respostas salvas</span> }
-      </div>
-      <p class="sr-only" aria-live="polite">{{ cronometro.aviso() }}</p>
     }
 
     @for (q of s.questoes; track q.questao.id; let i = $index) {

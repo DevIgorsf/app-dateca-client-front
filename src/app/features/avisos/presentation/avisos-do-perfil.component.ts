@@ -83,7 +83,7 @@ import { AvisosDoPerfilFachada } from '../application/avisos-do-perfil.fachada';
       border-radius: 999px; background: var(--app-surface-hover); color: var(--app-text-muted); }
     .nota { font-size: 0.875rem; }
     .retry { padding: 0.5rem 1rem; border-radius: var(--app-radius-sm); border: 1px solid var(--app-brand);
-      background: var(--app-brand); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+      background: var(--app-brand); color: var(--app-brand-contrast); font: inherit; font-weight: 500; cursor: pointer; }
     .link { padding: 0; color: var(--app-brand-strong); background: none; border: 0; font: inherit; font-weight: 500;
       text-decoration: underline; cursor: pointer; }
     button:disabled { opacity: 0.6; cursor: default; }

@@ -1,8 +1,9 @@
-<div class="app-shell">
+<button type="button" class="pular" (click)="principal.focus()">Pular para o conteúdo</button>
+<div class="app-shell" [class.app-shell--foco]="foco.ativo()">
   <app-sidebar></app-sidebar>
   <div class="app-shell__main">
     <app-navbar></app-navbar>
-    <main class="app-shell__content">
+    <main class="app-shell__content" tabindex="-1" #principal>
       <router-outlet></router-outlet>
     </main>
   </div>

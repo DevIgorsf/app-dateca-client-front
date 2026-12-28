@@ -18,9 +18,11 @@
         </div>
       }
 
+      <p class="qpage__statement">{{ current.statement | textoCorrido }}</p>
+
       @if (images.length === 1) {
         <div class="qpage__single-image">
-          <img class="qpage__slide-image" [src]="images[0]" alt="Imagem da questão" />
+          <app-figura [src]="images[0]" alt="imagem da questão" />
         </div>
       } @else if (images.length > 1) {
         <div class="qpage__carousel">
@@ -31,10 +33,7 @@
             @for (image of images; track $index; let i = $index) {
               <div>
                 @if (i === slideIndex) {
-                  <img
-                    class="qpage__slide-image"
-                    [src]="image"
-                    alt="Imagem {{ i + 1 }} de {{ images.length }}" />
+                  <app-figura [src]="image" [alt]="'imagem ' + (i + 1) + ' de ' + images.length" />
                 }
               </div>
             }
@@ -59,16 +58,14 @@
         </div>
       }
 
-      <p class="qpage__statement">{{ current.statement }}</p>
-
       <mat-radio-group aria-label="Selecione uma alternativa" [formControl]="choice" class="qpage__choices">
         @for (option of options; track option.letter) {
           <label [attr.for]="'choice-' + option.letter + '-input'" class="choice" [class.choice--selected]="choice.value === option.letter">
             <mat-radio-button [id]="'choice-' + option.letter" [value]="option.letter" [aria-label]="option.letter + ' ' + option.text"></mat-radio-button>
             <span class="choice__letter">{{ option.letter }}</span>
-            <span class="choice__text">{{ option.text }}
+            <span class="choice__text">{{ option.text | textoCorrido }}
               @for (image of option.images; track $index) {
-                <img class="choice__image" [src]="image" [alt]="'Figura da alternativa ' + option.letter" />
+                <app-figura [src]="image" [alt]="'figura da alternativa ' + option.letter" />
               }
             </span>
           </label>
@@ -83,10 +80,10 @@
         </button>
       </div>
     } @else if (message()) {
-      <p role="status">{{ message() }}</p>
+      <p class="qpage__aviso" role="status">{{ message() }}</p>
       <button class="qpage__button" type="button" (click)="loadQuestion()">Tentar novamente</button>
     } @else {
-      <p role="status">Carregando questão…</p>
+      <p class="qpage__aviso" role="status">Carregando questão…</p>
     }
   </mat-card>
 </div>

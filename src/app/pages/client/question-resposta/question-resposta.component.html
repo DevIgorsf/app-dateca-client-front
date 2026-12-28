@@ -10,7 +10,7 @@
     @if (result) {
       @let answer = result.answer;
       <div class="qpage__result" [class.qpage__result--correct]="answer.result" [class.qpage__result--wrong]="!answer.result">
-        <mat-icon [fontIcon]="answer.result ? 'check_circle' : 'cancel'"></mat-icon>
+        <mat-icon aria-hidden="true" [fontIcon]="answer.result ? 'check_circle' : 'cancel'"></mat-icon>
         <span>{{ answer.result ? 'Você acertou!' : 'Você errou essa questão' }}</span>
       </div>
       @if (result.question.provaTitulo) {
@@ -22,30 +22,36 @@
           }
         </div>
       }
-      <p class="qpage__statement">{{ result.question.statement }}</p>
-      @if (answer.comment) { <p style="white-space: pre-wrap">{{ answer.comment }}</p> }
-      <app-relato [questao]="result.question.id" />
+      <p class="qpage__statement">{{ result.question.statement | textoCorrido }}</p>
+      @for (image of images; track $index) {
+        <div class="qpage__single-image"><app-figura [src]="image" [alt]="'imagem ' + ($index + 1) + ' da questão'" /></div>
+      }
       <div class="qpage__choices">
         @for (option of options; track option.letter) {
           @let correct = answer.answerCorrect === option.letter;
           @let wrong = !correct && answer.answer === option.letter;
           <div class="choice choice--disabled" [class.choice--correct]="correct" [class.choice--wrong]="wrong">
             <span class="choice__letter">{{ option.letter }}</span>
-            <span class="choice__text">{{ option.text }}
+            <span class="choice__text">{{ option.text | textoCorrido }}
               @for (image of option.images; track $index) {
-                <img class="choice__image" [src]="image" [alt]="'Figura da alternativa ' + option.letter" />
+                <app-figura [src]="image" [alt]="'figura da alternativa ' + option.letter" />
+              }
+              @if (correct) {
+                <span class="choice__estado"><mat-icon aria-hidden="true" fontIcon="check_circle"></mat-icon>
+                  {{ answer.result ? 'Sua resposta, correta' : 'Alternativa correta' }}</span>
+              } @else if (wrong) {
+                <span class="choice__estado"><mat-icon aria-hidden="true" fontIcon="cancel"></mat-icon> Sua resposta, incorreta</span>
               }
             </span>
-            @if (correct) {
-              <mat-icon class="choice__icon--correct" fontIcon="check_circle"></mat-icon>
-            } @else if (wrong) {
-              <mat-icon class="choice__icon--wrong" fontIcon="cancel"></mat-icon>
-            }
           </div>
         }
       </div>
+      @if (answer.comment) {
+        <section class="qpage__comentario"><h2>Comentário</h2><p>{{ answer.comment }}</p></section>
+      }
+      <app-relato class="qpage__relato" [questao]="result.question.id" />
     } @else {
-      <p>Não há resposta para exibir.</p>
+      <p class="qpage__aviso">Não há resposta para exibir.</p>
     }
 
     <div class="qpage__actions">

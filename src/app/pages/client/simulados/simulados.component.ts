@@ -8,6 +8,7 @@ import { DatePipe } from '@angular/common';
 import { catchError, EMPTY, Subject, switchMap } from 'rxjs';
 import { FiltroSimulado, OpcaoSimulado, OpcoesSimulado, SimuladoResumo } from 'src/app/interfaces/simulado';
 import { SimuladoService } from 'src/app/service/simulado/simulado.service';
+import { CampoComBuscaComponent } from 'src/app/shared/components/campo-com-busca/campo-com-busca.component';
 import { EmptyStateComponent } from 'src/app/shared/components/empty-state/empty-state.component';
 
 const QUANTIDADES = [5, 10, 20, 30, 50, 100];
@@ -22,7 +23,7 @@ type Lista = 'disciplinas' | 'especialidades' | 'assuntos' | 'bancas' | 'anos';
 /** Monta um simulado de treino e lista os anteriores. */
 @Component({
   selector: 'app-simulados',
-  imports: [FormsModule, RouterLink, MatButtonModule, MatIconModule, DatePipe, EmptyStateComponent],
+  imports: [CampoComBuscaComponent, FormsModule, RouterLink, MatButtonModule, MatIconModule, DatePipe, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './simulados.component.html',
   styleUrl: './simulados.component.scss',
@@ -52,6 +53,8 @@ export class SimuladosComponent {
     { campo: 'ano', lista: 'anos', rotulo: 'Ano', todas: 'Todos' },
   ];
 
+  /** Listas maiores que isto ganham busca interna. */
+  readonly buscaAPartirDe = 8;
   filtro: FiltroSimulado = { ...SEM_FILTRO };
   quantidade = 10;
   duracaoMinutos: number | null = 20;
@@ -89,6 +92,23 @@ export class SimuladosComponent {
     if (campo === 'disciplina' || campo === 'especialidade') this.filtro.assunto = null;
     this.erro.set('');
     this.carregarOpcoes();
+  }
+
+  escolher(campo: Campo | 'situacao', valor: string | null): void {
+    this.filtro = { ...this.filtro, [campo]: valor };
+    this.filtrar(campo);
+  }
+
+  /** Filtros em uso, para remover um a um. */
+  ativos(): { campo: Campo | 'situacao'; rotulo: string; valor: string }[] {
+    const { situacao } = this.filtro;
+    return [
+      ...this.campos.flatMap(c => {
+        const valor = this.filtro[c.campo];
+        return valor ? [{ campo: c.campo, rotulo: c.rotulo, valor }] : [];
+      }),
+      ...(situacao ? [{ campo: 'situacao' as const, rotulo: 'Situação', valor: situacao === 'ERRADAS' ? 'Erradas' : 'Não respondidas' }] : []),
+    ];
   }
 
   get filtrado(): boolean {

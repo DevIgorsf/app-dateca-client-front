@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AulaAoVivoFachada } from '../application/aula-ao-vivo.fachada';
+import { FiguraComponent } from 'src/app/shared/components/figura/figura.component';
 import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 
 /** O aluno acompanha a aula ao vivo: responde a questão projetada e vê o resultado e o placar quando o professor mostra. */
 @Component({
   selector: 'app-aula-ao-vivo',
-  imports: [TextoCorridoPipe, RouterLink],
+  imports: [FiguraComponent, TextoCorridoPipe, RouterLink],
   providers: [AulaAoVivoFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -22,7 +23,7 @@ import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
         @if (fachada.erro()) { <p role="alert">{{ fachada.erro() }}</p> }
 
         @if (a.questao; as q) {
-          @for (imagem of q.imagens; track $index) { <img [src]="imagem" alt="Imagem da questão" /> }
+          @for (imagem of q.imagens; track $index) { <app-figura [src]="imagem" alt="imagem da questão" /> }
           <p class="enunciado">{{ q.enunciado | textoCorrido }}</p>
           <div class="alternativas" role="group" aria-label="Alternativas">
             @for (alt of q.alternativas; track alt.letra) {
@@ -69,22 +70,22 @@ import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
     .voltar { display:inline-block; margin-bottom:1rem; color:inherit }
     h1 { font-size:1.4rem; margin:0 }
     header small { display:block; opacity:.8; margin:.25rem 0 1rem }
-    .enunciado { white-space:pre-line; font-size:1.05rem; line-height:1.5 }
-    img { display:block; max-width:100%; max-height:300px; margin:.5rem 0; border-radius:8px }
+    .enunciado { white-space:pre-line; max-width:var(--app-leitura-largura); font-size:var(--app-leitura-tamanho); line-height:var(--app-leitura-linha) }
+    img { display:block; max-width:100%; margin:.5rem 0 }
     .alternativas { display:grid; gap:.6rem; margin:1rem 0 }
     .alternativas button { display:flex; gap:.75rem; align-items:flex-start; text-align:left; padding:.9rem 1rem; min-height:56px;
-      border:2px solid #8999b566; border-radius:12px; background:transparent; color:inherit; font:inherit; cursor:pointer }
+      border:2px solid var(--app-border-strong); border-radius:var(--app-radius); background:transparent; color:inherit; font:inherit; cursor:pointer }
     .alternativas button:disabled { cursor:default }
-    .alternativas button.minha { border-color:#1f66d6; background:#498ef81f }
-    .alternativas button.certa { border-color:#2fa36b; background:#2fa36b1f }
+    .alternativas button.minha { border-color:var(--app-brand); background:var(--app-brand-soft) }
+    .alternativas button.certa { border-color:var(--app-success); background:var(--app-success-soft) }
     .letra { font-weight:700 }
     .estado { font-weight:600 }
-    .estado.acertou { color:#1f7a4d }
-    .estado.errou { color:#b3261e }
+    .estado.acertou { color:var(--app-success) }
+    .estado.errou { color:var(--app-danger) }
     .posicao { font-weight:700 }
     .placar { list-style:none; padding:0; display:grid; gap:.35rem }
-    .placar li { display:grid; grid-template-columns:3rem minmax(0,1fr) auto; gap:.75rem; padding:.55rem .8rem; border-radius:10px; background:#498ef812 }
-    .placar li.voce { background:#498ef833; font-weight:700 }
+    .placar li { display:grid; grid-template-columns:3rem minmax(0,1fr) auto; gap:.75rem; padding:.55rem .8rem; border-radius:var(--app-radius-sm); background:var(--app-brand-soft) }
+    .placar li.voce { background:var(--app-brand-soft); font-weight:700 }
   `,
 })
 export class AulaAoVivoComponent {

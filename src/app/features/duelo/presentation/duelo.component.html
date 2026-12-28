@@ -74,7 +74,7 @@
               @if (d.fase === 'PERGUNTA') {
                 <div class="trilha" aria-hidden="true"><div class="barra" [style.width.%]="barra()"></div></div>
               }
-              @for (imagem of imagens(); track $index) { <img [src]="imagem" alt="Imagem da questão" /> }
+              @for (imagem of imagens(); track $index) { <app-figura [src]="imagem" alt="imagem da questão" /> }
               <p class="enunciado">{{ q.statement | textoCorrido }}</p>
               <div class="alternativas">
                 @for (opcao of opcoes(); track opcao.letter) {

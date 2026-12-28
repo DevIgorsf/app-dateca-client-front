@@ -1,10 +1,13 @@
-$texto: #191919;
-$texto-secundario: #666666;
-$borda: #e1e6ef;
-$superficie: #ffffff;
+$texto: var(--app-text);
+$texto-secundario: var(--app-text-muted);
+$borda: var(--app-border);
+$superficie: var(--app-surface);
 
 .evolucao {
-  margin: 24px clamp(16px, 4vw, 64px) 48px;
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 24px auto 48px;
+  padding-inline: clamp(16px, 4vw, 40px);
   color: $texto;
 }
 
@@ -22,14 +25,14 @@ $superficie: #ffffff;
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
-  background: rgb(0, 98, 214);
-  color: #fff;
+  border-radius: var(--app-radius);
+  color: var(--app-text-muted);
   text-decoration: none;
   flex-shrink: 0;
 
   &:hover {
-    background: rgb(0, 80, 176);
+    background: var(--app-surface-hover);
+    color: var(--app-text);
   }
 }
 
@@ -49,8 +52,8 @@ $superficie: #ffffff;
 
   select {
     padding: 8px 12px;
-    border: 1px solid $borda;
-    border-radius: 8px;
+    border: 1px solid var(--app-border-strong);
+    border-radius: var(--app-radius-sm);
     background: $superficie;
     color: $texto;
     font: inherit;
@@ -74,7 +77,7 @@ $superficie: #ffffff;
 .topico {
   background: $superficie;
   border: 1px solid $borda;
-  border-radius: 16px;
+  border-radius: var(--app-radius);
 }
 
 .kpi {
@@ -240,7 +243,7 @@ $superficie: #ffffff;
 
 @media (max-width: 640px) {
   .evolucao {
-    margin: 16px;
+    margin-block: 16px;
   }
 
   .evolucao__periodo {
@@ -256,4 +259,4 @@ $superficie: #ffffff;
 .evolucao__header { flex-wrap:wrap }
 
 .filtro-topico { display:block; margin:1rem 0; font-size:.92rem }
-.filtro-topico select { display:block; width:min(100%,360px); border:1px solid #8999b577; padding:.55rem; border-radius:7px; margin-top:.3rem }
+.filtro-topico select { background:var(--app-surface); color:inherit; font:inherit; display:block; width:min(100%,360px); border:1px solid var(--app-border-strong); padding:.55rem; border-radius:var(--app-radius-sm); margin-top:.3rem }

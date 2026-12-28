@@ -59,15 +59,15 @@ const NUMERO = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximu
   `,
   styles: `
     :host { display:block }
-    .periodos { display:inline-flex; gap:.25rem; padding:.25rem; border-radius:999px; background:#8999b522; margin-bottom:.75rem }
+    .periodos { display:inline-flex; gap:.25rem; padding:.25rem; border-radius:999px; background:var(--app-surface-2); margin-bottom:.75rem }
     .periodos button { border:0; background:none; padding:.35rem 1rem; border-radius:999px; font:inherit; cursor:pointer; color:inherit }
-    .periodos button.ativo { background:#1f66d6; color:#fff }
+    .periodos button.ativo { background:var(--app-brand); color:var(--app-brand-contrast) }
     .explica { opacity:.8; margin:.25rem 0 .75rem; font-size:.9rem }
-    .sua { padding:.75rem 1rem; border-radius:12px; border:1px solid #498ef866; background:#498ef812; margin-bottom:1rem }
+    .sua { padding:.75rem 1rem; border-radius:var(--app-radius); border:1px solid var(--app-border); background:var(--app-brand-soft); margin-bottom:1rem }
     .linhas { list-style:none; margin:0; padding:0; display:grid; gap:.5rem }
     li { display:grid; grid-template-columns:2.5rem 1fr auto; align-items:center; gap:.75rem; padding:.6rem .9rem;
-      border:1px solid #8999b555; border-radius:12px }
-    li.sua { border-color:#1f66d6; background:#498ef812 }
+      border:1px solid var(--app-border-strong); border-radius:var(--app-radius) }
+    li.sua { border-color:var(--app-brand); background:var(--app-brand-soft) }
     .posicao { font-weight:700; font-size:1.1rem }
     .nome, .pontos { display:flex; flex-direction:column; min-width:0; overflow-wrap:anywhere }
     .pontos { text-align:right }

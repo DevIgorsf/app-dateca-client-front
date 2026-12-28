@@ -41,11 +41,11 @@ export const MOTIVOS: Array<{ valor: MotivoDenuncia; rotulo: string }> = [
   `,
   styles: `
     :host { display: block; margin: 24px 0; }
-    .denuncia__abrir { border: 0; background: none; color: #b3261e; text-decoration: underline; cursor: pointer; padding: 0; }
-    .denuncia { display: grid; gap: 12px; padding: 16px; border: 1px solid #bcc6d5; border-radius: 12px; }
+    .denuncia__abrir { border: 0; background: none; color: var(--app-danger); text-decoration: underline; cursor: pointer; padding: 0; }
+    .denuncia { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--app-border-strong); border-radius: var(--app-radius); }
     .denuncia label { display: grid; gap: 4px; }
     .denuncia button { justify-self: start; }
-    .denuncia__ok { color: #1f7a4d; }
+    .denuncia__ok { color: var(--app-brand); }
   `,
 })
 export class DenunciaProvaComponent {

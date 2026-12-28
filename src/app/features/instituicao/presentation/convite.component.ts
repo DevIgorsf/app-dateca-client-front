@@ -41,10 +41,10 @@ import { EMAIL_DO_CONVITE, ESTADOS, PAPEIS } from '../domain/instituicao';
   `,
   styles: `
     main { min-height:100vh; display:grid; place-items:center; padding:1rem }
-    section { width:min(32rem,100%); padding:1.5rem; border:1px solid #8999b544; border-radius:16px; overflow-wrap:anywhere }
+    section { width:min(32rem,100%); padding:1.5rem; border:1px solid var(--app-border-strong); border-radius:var(--app-radius); overflow-wrap:anywhere }
     h1 { font-size:1.35rem; margin:0 0 .6rem }
     .acoes { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem }
-    .botao, button { display:inline-block; padding:.6rem 1.1rem; border-radius:10px; border:1px solid #1f66d6; background:#1f66d6; color:#fff;
+    .botao, button { display:inline-block; padding:.6rem 1.1rem; border-radius:var(--app-radius-sm); border:1px solid var(--app-brand); background:var(--app-brand); color:var(--app-brand-contrast);
       font:inherit; text-decoration:none; cursor:pointer }
     button.secundario { background:transparent; color:inherit }
   `,

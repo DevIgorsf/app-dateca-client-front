@@ -24,9 +24,9 @@ import { DueloFachada } from '../application/duelo.fachada';
     }
   `,
   styles: `
-    .aviso { display:flex; align-items:center; gap:.75rem; margin:0 0 1.25rem; padding:1rem 1.25rem; border-radius:14px;
-      background:#498ef814; border:1px solid #498ef866; color:inherit; text-decoration:none; overflow-wrap:anywhere }
-    .entrar { margin-left:auto; font-weight:700; color:#2f6fd6; white-space:nowrap }
+    .aviso { display:flex; align-items:center; gap:.75rem; margin:0 0 1.25rem; padding:1rem 1.25rem; border-radius:var(--app-radius);
+      background:var(--app-brand-soft); border:1px solid var(--app-border); color:inherit; text-decoration:none; overflow-wrap:anywhere }
+    .entrar { margin-left:auto; font-weight:700; color:var(--app-brand); white-space:nowrap }
   `,
 })
 export class AvisoDueloComponent {

@@ -1,14 +1,11 @@
 <div class="dashboard">
   <div class="dashboard__header">
-    <h1 class="dashboard__title">Olá{{ studentName ? ', ' + studentName : '' }} 👋</h1>
-    <p class="dashboard__subtitle">Continue estudando e suba no ranking geral.</p>
+    <h1 class="dashboard__title">Olá{{ studentName ? ', ' + studentName : '' }}</h1>
+    <p class="dashboard__subtitle">Continue de onde parou.</p>
   </div>
 
   <app-aviso-ao-vivo />
   <app-aviso-duelo />
-  <app-instituicao-da-conta />
-  <app-pesquisa-piloto />
-  <app-questao-do-dia />
 
   <div class="dashboard__actions">
     @if (revisoesHoje !== null) {
@@ -23,7 +20,6 @@
             {{ revisoesHoje === 0 ? 'Nada para revisar' : revisoesHoje + (revisoesHoje === 1 ? ' questão' : ' questões') }}
           </span>
         </span>
-        @if (revisoesHoje > 0) { <span class="action-card__contador" aria-hidden="true">{{ revisoesHoje }}</span> }
       </a>
     }
 
@@ -56,6 +52,10 @@
     </a>
   </div>
 
+  <app-questao-do-dia />
+  <app-instituicao-da-conta />
+  <app-pesquisa-piloto />
+
   @if (progresso; as p) {
     <section class="dashboard__progresso" aria-label="Seu progresso nesta semana">
       @if (p.novasConquistas.length) {
@@ -84,16 +84,16 @@
             [class.dashboard__row--you]="entry.isCurrentUser">
             <div class="dashboard__position">
               @if (entry.position === 1) {
-                <span>🥇</span>
+                <span>1º</span>
               }
               @if (entry.position === 2) {
-                <span>🥈</span>
+                <span>2º</span>
               }
               @if (entry.position === 3) {
-                <span>🥉</span>
+                <span>3º</span>
               }
               @if (entry.position > 3) {
-                <span>#{{ entry.position }}</span>
+                <span>{{ entry.position }}º</span>
               }
             </div>
             <div class="dashboard__avatar" [style.background]="entry.color">{{ entry.initials }}</div>
@@ -121,22 +121,21 @@
               <div class="podium__avatar" [style.background]="second!.color">{{ second!.initials }}</div>
               <div class="podium__name">{{ second!.isCurrentUser ? 'Você' : second!.name }}</div>
               <div class="podium__step podium__step--second">
-                <span class="podium__medal">🥈</span>
+                <span class="podium__medal">2º</span>
               </div>
             </div>
             <div class="podium__place podium__place--first">
-              <div class="podium__crown">👑</div>
               <div class="podium__avatar podium__avatar--large" [style.background]="first!.color">{{ first!.initials }}</div>
               <div class="podium__name">{{ first!.isCurrentUser ? 'Você' : first!.name }}</div>
               <div class="podium__step podium__step--first">
-                <span class="podium__medal">🥇</span>
+                <span class="podium__medal">1º</span>
               </div>
             </div>
             <div class="podium__place podium__place--third">
               <div class="podium__avatar" [style.background]="third!.color">{{ third!.initials }}</div>
               <div class="podium__name">{{ third!.isCurrentUser ? 'Você' : third!.name }}</div>
               <div class="podium__step podium__step--third">
-                <span class="podium__medal">🥉</span>
+                <span class="podium__medal">3º</span>
               </div>
             </div>
           </div>

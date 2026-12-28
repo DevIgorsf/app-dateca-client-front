@@ -5,6 +5,7 @@ import { RascunhoAutomatico } from 'src/app/features/prova/application/rascunho-
 import { ProvaAlternative } from 'src/app/interfaces/prova';
 import { Simulado } from 'src/app/interfaces/simulado';
 import { SimuladoService } from 'src/app/service/simulado/simulado.service';
+import { BarraResolucaoComponent } from 'src/app/shared/components/barra-resolucao/barra-resolucao.component';
 import { QuestaoAlternativasComponent } from 'src/app/shared/components/questao-alternativas/questao-alternativas.component';
 import { aoOcultarPagina } from 'src/app/shared/utils/ao-ocultar-pagina';
 import { Cronometro } from 'src/app/shared/utils/cronometro';
@@ -18,7 +19,7 @@ interface Tentativa {
 /** Responde um simulado; o gabarito aparece logo depois de finalizar. */
 @Component({
   selector: 'app-simulado',
-  imports: [RouterLink, MatButtonModule, QuestaoAlternativasComponent],
+  imports: [BarraResolucaoComponent, RouterLink, MatButtonModule, QuestaoAlternativasComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './simulado.component.html',
   styleUrl: '../../../features/prova/presentation/responder-prova.component.scss',
@@ -37,6 +38,7 @@ export class SimuladoComponent {
   readonly erro = signal('');
   readonly cronometro = new Cronometro(this.destroyRef, () => this.finalizar(true));
 
+  readonly respondendo = computed(() => this.simulado()?.finalizado ? null : this.simulado());
   readonly respondidas = computed(() => Object.keys(this.escolhas()).length);
   readonly emBranco = computed(() => (this.simulado()?.questoes.length ?? 0) - this.respondidas());
   readonly tempoCurto = computed(() => {

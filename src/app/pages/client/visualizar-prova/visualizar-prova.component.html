@@ -70,13 +70,13 @@
             <div class="ranking-prova__row" [class.ranking-prova__row--you]="row.isCurrentUser">
               <div class="ranking-prova__position">
                 @if (row.posicao === 1) {
-                  <span>🥇</span>
+                  <span>1º</span>
                 } @else if (row.posicao === 2) {
-                  <span>🥈</span>
+                  <span>2º</span>
                 } @else if (row.posicao === 3) {
-                  <span>🥉</span>
+                  <span>3º</span>
                 } @else {
-                  <span>#{{ row.posicao }}</span>
+                  <span>{{ row.posicao }}º</span>
                 }
               </div>
               <div class="ranking-prova__avatar" [style.background]="row.cor">{{ row.iniciais }}</div>
@@ -97,7 +97,7 @@
     @for (q of p.questoes; track q.id ?? $index; let i = $index) {
       <mat-card class="question-view">
         <div class="question-view__header">Questão {{ i + 1 }}{{ q.bancoId ? ' · do banco' : '' }}</div>
-        <p class="question-view__statement">{{ q.statement }}</p>
+        <p class="question-view__statement">{{ q.statement | textoCorrido }}</p>
 
         @for (par of [['A', q.alternativeA], ['B', q.alternativeB], ['C', q.alternativeC], ['D', q.alternativeD], ['E', q.alternativeE]]; track par[0]) {
           <div class="question-view__alt" [class.question-view__alt--correct]="par[0] === q.correctAnswer">

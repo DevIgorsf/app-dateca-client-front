@@ -45,15 +45,15 @@ import { PAPEIS, textoDoAcesso } from '../domain/instituicao';
     }
   `,
   styles: `
-    section { margin:0 0 1.25rem; padding:1.1rem 1.25rem; border:1px solid #2fa36b66; border-radius:14px; background:#2fa36b12; overflow-wrap:anywhere }
+    section { margin:0 0 1.25rem; padding:1.1rem 1.25rem; border:1px solid var(--app-border); border-radius:var(--app-radius); background:var(--app-brand-soft); overflow-wrap:anywhere }
     h2 { font-size:1.1rem; margin:0 0 .4rem }
     p { margin:.3rem 0 }
-    article { margin-top:.75rem; padding-top:.75rem; border-top:1px solid #8999b533 }
+    article { margin-top:.75rem; padding-top:.75rem; border-top:1px solid var(--app-border) }
     small { display:block; opacity:.85 }
     .acoes { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem }
-    button { padding:.5rem 1rem; border-radius:10px; border:1px solid #1f66d6; background:#1f66d6; color:#fff; font:inherit; cursor:pointer }
+    button { padding:.5rem 1rem; border-radius:var(--app-radius-sm); border:1px solid var(--app-brand); background:var(--app-brand); color:var(--app-brand-contrast); font:inherit; cursor:pointer }
     button.secundario { background:transparent; color:inherit }
-    button.perigo { border-color:#b3261e; background:#b3261e }
+    button.perigo { border-color:var(--app-danger); background:var(--app-danger) }
     button:disabled { opacity:.55; cursor:default }
   `,
 })

@@ -20,10 +20,10 @@ import { AulaAoVivoFachada } from '../application/aula-ao-vivo.fachada';
     }
   `,
   styles: `
-    .aviso { display:flex; align-items:center; gap:.75rem; margin:0 0 1.25rem; padding:1rem 1.25rem; border-radius:14px;
-      background:#b3261e14; border:1px solid #b3261e55; color:inherit; text-decoration:none; overflow-wrap:anywhere }
-    .ponto { flex:none; width:.75rem; height:.75rem; border-radius:50%; background:#d93025 }
-    .entrar { margin-left:auto; font-weight:700; color:#b3261e }
+    .aviso { display:flex; align-items:center; gap:.75rem; margin:0 0 1.25rem; padding:1rem 1.25rem; border-radius:var(--app-radius);
+      background:var(--app-brand-soft); border:1px solid var(--app-border); color:inherit; text-decoration:none; overflow-wrap:anywhere }
+    .ponto { flex:none; width:.75rem; height:.75rem; border-radius:50%; background:var(--app-brand) }
+    .entrar { margin-left:auto; font-weight:700; color:var(--app-brand) }
   `,
 })
 export class AvisoAoVivoComponent {

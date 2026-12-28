@@ -1,9 +1,72 @@
+@use '@angular/material' as mat;
+@use './app/shared/styles/tokens';
+
+html {
+  color-scheme: light;
+  @include tokens.tokens;
+
+  // Tema Material 3. Sem theme-type, os valores saem com light-dark() e acompanham o color-scheme.
+  @include mat.theme((color: mat.$azure-palette, typography: Roboto, density: 0));
+
+  // O Material passa a usar as cores do aplicativo.
+  --mat-sys-primary: var(--app-brand);
+  --mat-sys-on-primary: var(--app-brand-contrast);
+  --mat-sys-primary-container: var(--app-brand-soft);
+  --mat-sys-on-primary-container: var(--app-text);
+  --mat-sys-secondary-container: var(--app-brand-soft);
+  --mat-sys-on-secondary-container: var(--app-text);
+  --mat-sys-background: var(--app-bg);
+  --mat-sys-on-background: var(--app-text);
+  --mat-sys-surface: var(--app-surface);
+  --mat-sys-surface-container-lowest: var(--app-surface);
+  --mat-sys-surface-container-low: var(--app-surface);
+  --mat-sys-surface-container: var(--app-surface);
+  --mat-sys-surface-container-high: var(--app-surface);
+  --mat-sys-surface-container-highest: var(--app-surface-2);
+  --mat-sys-surface-variant: var(--app-surface-2);
+  --mat-sys-on-surface: var(--app-text);
+  --mat-sys-on-surface-variant: var(--app-text-muted);
+  --mat-sys-outline: var(--app-border-strong);
+  --mat-sys-outline-variant: var(--app-border);
+  --mat-sys-error: var(--app-danger);
+
+  @include mat.card-overrides((
+    elevated-container-color: var(--app-surface),
+    elevated-container-elevation: 0 0 0 1px var(--app-border),
+    elevated-container-shape: var(--app-radius),
+  ));
+  @include mat.button-overrides((
+    filled-container-shape: var(--app-radius-sm),
+    outlined-container-shape: var(--app-radius-sm),
+    text-container-shape: var(--app-radius-sm),
+  ));
+
+  &.dark { color-scheme: dark; }
+}
+
 body {
   padding: 0;
   margin: 0;
   overflow-x: hidden;
   font-size: .875rem;
   font-family: 'Roboto', sans-serif;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+a { color: var(--app-brand); }
+
+:focus-visible {
+  outline: 2px solid var(--app-brand);
+  outline-offset: 2px;
+}
+
+input, select, textarea { color: inherit; }
+button, input, select, textarea { font-family: inherit; }
+::placeholder { color: var(--app-text-subtle); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms; transition-duration: .01ms; }
 }
 
 .container {
@@ -163,36 +226,30 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 500;
-  line-height: 1;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 p {
   font-size: .875rem;
   margin-bottom: .5rem;
-  line-height: 1.3rem;
+  line-height: 1.5;
 }
 
 h1 {
-  font-size: 3.125rem;
+  font-size: 1.5rem;
 }
 
 h2 {
-  font-size: 2.5rem;
-}
-
-@media(max-width: 767px) {
-  h2 {
-    font-size: 1.9rem;
-  }
+  font-size: 1.25rem;
 }
 
 h3 {
-  font-size: 1.875rem;
+  font-size: 1.125rem;
 }
 
 h4 {
-  font-size: 1.45rem;
+  font-size: 1rem;
 }
 
 h5 {

@@ -1,3 +1,4 @@
+import { ThemeService } from 'src/app/shared/auth-layout/theme.service';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -36,6 +37,7 @@ const TENDENCIAS: Record<Tendencia, { icone: string; rotulo: string }> = {
   styleUrl: './evolucao.component.scss',
 })
 export class EvolucaoComponent {
+  private readonly tema = inject(ThemeService);
   private readonly service = inject(DesempenhoService);
 
   readonly periodos = [4, 8, 12, 26];
@@ -61,7 +63,7 @@ export class EvolucaoComponent {
   readonly avaliavel = computed(() => (this.evolucao()?.topicos ?? []).some(t => t.total >= MINIMO_POR_TOPICO));
   /** Recalculado só quando os dados mudam, não a cada detecção de mudanças. */
   readonly graficos = computed(() =>
-    new Map((this.evolucao()?.topicos ?? []).map(t => [t.topico, graficoDoTopico(t)] as const)));
+    new Map((this.evolucao()?.topicos ?? []).map(t => [t.topico, graficoDoTopico(t, this.tema.darkMode())] as const)));
 
   readonly porcentagem = porcentagem;
   readonly formatarSemana = formatarSemana;

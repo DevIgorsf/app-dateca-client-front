@@ -4,6 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { alternatives, QuestionMultipleChoice } from 'src/app/interfaces/questionMultipleChoice';
 import { QuestionService } from 'src/app/service/question/question.service';
+import { FiguraComponent } from 'src/app/shared/components/figura/figura.component';
+import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 import { MatIcon } from '@angular/material/icon';
 import { MatCard } from '@angular/material/card';
 import { MatRadioGroup, MatRadioButton } from '@angular/material/radio';
@@ -13,7 +15,7 @@ import { MatRadioGroup, MatRadioButton } from '@angular/material/radio';
     templateUrl: './question.component.html',
     styleUrls: ['./question.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, MatIcon, MatCard, MatRadioGroup, FormsModule, ReactiveFormsModule, MatRadioButton]
+    imports: [FiguraComponent, TextoCorridoPipe, RouterLink, MatIcon, MatCard, MatRadioGroup, FormsModule, ReactiveFormsModule, MatRadioButton]
 })
 export class QuestionComponent implements OnInit {
 

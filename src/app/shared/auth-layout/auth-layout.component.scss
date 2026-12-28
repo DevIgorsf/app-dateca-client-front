@@ -15,9 +15,6 @@
   padding: 5rem 1rem;
 
   background: var(--app-bg);
-  background-image:
-    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--app-brand) 16%, transparent), transparent 45%),
-    radial-gradient(circle at 85% 85%, color-mix(in srgb, var(--app-accent-violet) 16%, transparent), transparent 45%);
 }
 
 .login__theme-toggle {

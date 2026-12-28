@@ -14,6 +14,10 @@
       <form (ngSubmit)="criar()">
         <div class="novo__campos">
           @for (c of campos; track c.campo) {
+            @if (o[c.lista].length > buscaAPartirDe) {
+              <app-campo-com-busca [rotulo]="c.rotulo" [todas]="c.todas" [valor]="filtro[c.campo]"
+                [opcoes]="opcoesDe(o, c.lista, filtro[c.campo])" (mudou)="escolher(c.campo, $event)" />
+            } @else {
             <label>
               {{ c.rotulo }}
               <select [name]="c.campo" [(ngModel)]="filtro[c.campo]" (ngModelChange)="filtrar(c.campo)">
@@ -23,6 +27,7 @@
                 }
               </select>
             </label>
+            }
           }
           <label>
             Situação
@@ -47,6 +52,17 @@
             </select>
           </label>
         </div>
+        @if (filtrado) {
+          <div class="ativos" role="group" aria-label="Filtros ativos">
+            @for (f of ativos(); track f.campo) {
+              <button type="button" class="ativos__item" (click)="escolher(f.campo, null)"
+                [attr.aria-label]="'Remover filtro ' + f.rotulo + ': ' + f.valor">
+                {{ f.rotulo }}: {{ f.valor }} <mat-icon aria-hidden="true" fontIcon="close"></mat-icon>
+              </button>
+            }
+            <button mat-button type="button" (click)="limpar()">Limpar filtros</button>
+          </div>
+        }
         <p class="novo__disponiveis" role="status">
           @if (o.questoesDisponiveis === 0) {
             Nenhuma questão com esses filtros.
@@ -57,7 +73,6 @@
         <button mat-flat-button color="primary" type="submit" [disabled]="criando() || consultando() || o.questoesDisponiveis === 0">
           {{ criando() ? 'Montando…' : 'Começar simulado' }}
         </button>
-        @if (filtrado) { <button mat-button type="button" (click)="limpar()">Limpar filtros</button> }
       </form>
       }
     } @else if (!erro()) {

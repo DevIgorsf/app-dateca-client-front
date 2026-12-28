@@ -1,58 +1,50 @@
 <header class="navbar">
-  <nav class="navbar__navegacao" aria-label="Conta">
-    @if (menu.celular()) {
-      <button type="button" class="navbar__menu" aria-label="Abrir menu" [attr.aria-expanded]="!menu.recolhido()"
-        (click)="menu.alternar()">
-        <mat-icon aria-hidden="true" fontIcon="menu"></mat-icon>
-      </button>
+  @if (menu.celular()) {
+    <button type="button" class="navbar__menu" aria-label="Abrir menu" aria-haspopup="dialog"
+      [attr.aria-expanded]="!menu.recolhido()" (click)="menu.alternar()">
+      <mat-icon aria-hidden="true" fontIcon="menu"></mat-icon>
+    </button>
+  }
+  <nav class="navbar__caminho" aria-label="Você está em">
+    @if (caminho(); as c) {
+      <ol>
+        @if (c.grupo) { <li class="navbar__grupo">{{ c.grupo }}</li> }
+        @if (c.pai; as pai) { <li class="navbar__grupo"><a [routerLink]="pai.rota">{{ pai.rotulo }}</a></li> }
+        <li class="navbar__pagina" aria-current="page">{{ c.pagina }}</li>
+      </ol>
     }
-    <a routerLink="/client/dashboard">
-      <div class="nav-logo">
-        <img src="assets/images/DATECA.png" alt="DATECA">
-      </div>
-    </a>
-    @if (user$ | async; as user) {
-      <div class="navbar__acoes">
+  </nav>
+  @if (user$ | async; as user) {
+    <div class="navbar__acoes">
       @if (user.role === 'STUDENT' || user.role === 'ADMIN') {
         <app-sino-notificacoes />
       }
-      <div class="dropdown">
-        <button mat-button aria-label="Menu da conta" class="navbar__navegacao-icon" [matMenuTriggerFor]="menu" >
-          <mat-icon class="navbar-list__icon" aria-hidden="false" fontIcon="account_circle"></mat-icon>
-          <p class="navbar-list__item">{{ getFirstName(nome()) }}</p>
+      <button mat-button aria-label="Menu da conta" class="navbar__navegacao-icon" [matMenuTriggerFor]="conta">
+        <mat-icon aria-hidden="true" fontIcon="account_circle"></mat-icon>
+        <span class="navbar__nome">{{ getFirstName(nome()) }}</span>
+      </button>
+      <mat-menu #conta="matMenu" xPosition="before">
+        <button mat-menu-item (click)="tema.toggleTheme()">
+          <mat-icon aria-hidden="true" [fontIcon]="tema.darkMode() ? 'light_mode' : 'dark_mode'"></mat-icon>
+          <span>{{ tema.darkMode() ? 'Usar tema claro' : 'Usar tema escuro' }}</span>
         </button>
-        <mat-menu #menu="matMenu">
-          <button mat-menu-item routerLink="/client/perfil">
-            <mat-icon aria-hidden="true" fontIcon="person"></mat-icon>
-            <span>Perfil</span>
+        @if (user.role === 'STUDENT' || user.role === 'ADMIN') {
+          <button mat-menu-item routerLink="/client/notificacoes/configurar">
+            <mat-icon aria-hidden="true" fontIcon="settings"></mat-icon>
+            <span>Configurar notificações</span>
           </button>
-          @if (user.role === 'STUDENT' || user.role === 'ADMIN') {
-            <button mat-menu-item routerLink="/client/progresso">
-              <mat-icon aria-hidden="true" fontIcon="emoji_events"></mat-icon>
-              <span>Meu progresso</span>
-            </button>
-            <button mat-menu-item routerLink="/client/evolucao">
-              <mat-icon aria-hidden="true" fontIcon="insights"></mat-icon>
-              <span>Minha evolução</span>
-            </button>
-            <button mat-menu-item routerLink="/client/plano">
-              <mat-icon aria-hidden="true" fontIcon="workspace_premium"></mat-icon>
-              <span>Meu plano</span>
-            </button>
-          }
-          @if (instalacao.modo() !== 'nenhum') {
-            <button mat-menu-item (click)="instalar()">
-              <mat-icon aria-hidden="true" fontIcon="install_mobile"></mat-icon>
-              <span>Instalar app</span>
-            </button>
-          }
-          <button mat-menu-item (click)="logout()">
-            <mat-icon aria-hidden="true" fontIcon="logout"></mat-icon>
-            <span>Sair</span>
+        }
+        @if (instalacao.modo() !== 'nenhum') {
+          <button mat-menu-item (click)="instalar()">
+            <mat-icon aria-hidden="true" fontIcon="install_mobile"></mat-icon>
+            <span>Instalar app</span>
           </button>
-        </mat-menu>
-      </div>
-      </div>
-    }
-  </nav>
+        }
+        <button mat-menu-item (click)="logout()">
+          <mat-icon aria-hidden="true" fontIcon="logout"></mat-icon>
+          <span>Sair</span>
+        </button>
+      </mat-menu>
+    </div>
+  }
 </header>
