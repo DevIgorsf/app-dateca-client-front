@@ -1,3 +1,4 @@
+import { ReportarErroComponent } from 'src/app/features/chamados/presentation/reportar-erro.component';
 import { Component, DestroyRef, inject, signal, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -15,7 +16,7 @@ import { MatRadioGroup, MatRadioButton } from '@angular/material/radio';
     templateUrl: './question.component.html',
     styleUrls: ['./question.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FiguraComponent, TextoCorridoPipe, RouterLink, MatIcon, MatCard, MatRadioGroup, FormsModule, ReactiveFormsModule, MatRadioButton]
+    imports: [FiguraComponent, ReportarErroComponent, TextoCorridoPipe, RouterLink, MatIcon, MatCard, MatRadioGroup, FormsModule, ReactiveFormsModule, MatRadioButton]
 })
 export class QuestionComponent implements OnInit {
 

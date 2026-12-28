@@ -43,6 +43,16 @@ const routes: Routes = [
         loadComponent: () => import('../../features/plano/presentation/meu-plano.component').then(m => m.MeuPlanoComponent),
       },
       {
+        path: 'ajuda',
+        title: 'DATECA | Ajuda e reportar problema',
+        loadComponent: () => import('../../features/chamados/presentation/ajuda.component').then(m => m.AjudaComponent),
+      },
+      {
+        path: 'ajuda/chamados/:id',
+        title: 'DATECA | Chamado',
+        loadComponent: () => import('../../features/chamados/presentation/chamado.component').then(m => m.ChamadoComponent),
+      },
+      {
         path: 'ao-vivo',
         title: 'DATECA | Aula ao vivo',
         loadComponent: () => import('../../features/ao-vivo/presentation/aula-ao-vivo.component').then(m => m.AulaAoVivoComponent),

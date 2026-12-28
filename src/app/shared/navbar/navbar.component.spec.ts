@@ -40,7 +40,7 @@ describe('NavbarComponent', () => {
   };
 
   it('reúne no menu da conta tema, notificações, instalar e sair', () => {
-    expect(itensDoMenu('STUDENT', 'navegador')).toEqual([jasmine.stringMatching(/^Usar tema/), 'Configurar notificações', 'Instalar app', 'Sair']);
+    expect(itensDoMenu('STUDENT', 'navegador')).toEqual([jasmine.stringMatching(/^Usar tema/), 'Configurar notificações', 'Ajuda e chamados', 'Instalar app', 'Sair']);
   });
 
   it('esconde do professor os itens de aluno e o instalar quando não dá para instalar', () => {

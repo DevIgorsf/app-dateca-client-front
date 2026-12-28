@@ -1,0 +1,54 @@
+<div class="page">
+  <a routerLink="/client/ajuda">← Ajuda e chamados</a>
+  @if (fachada.chamado(); as c) {
+    <header>
+      <h1>Chamado #{{ c.id }}</h1>
+      <span class="estado">{{ status[c.status] }}</span>
+    </header>
+    <p class="nota">
+      {{ rotuloDoTipo(c.tipo) }}@if (c.motivo) { · {{ rotuloDoMotivo(c.motivo) }} }
+      · aberto em {{ c.criadoEm | date: 'dd/MM/yyyy HH:mm' }}
+    </p>
+    @if (novo()) { <p class="sucesso" role="status">Recebemos seu chamado. Avisaremos aqui e por e-mail quando houver resposta.</p> }
+    @if (c.questao; as q) {
+      <p class="questao"><strong>{{ q.titulo }} · questão {{ q.numero }}</strong><br>{{ q.trecho | textoCorrido }}</p>
+    }
+
+    <ol class="conversa" aria-label="Conversa">
+      @for (m of c.mensagens; track m.id) {
+        <li [class.da-administracao]="m.daAdministracao">
+          <p class="quem"><strong>{{ m.daAdministracao ? 'Administração' : 'Você' }}</strong> · {{ m.criadaEm | date: 'dd/MM/yyyy HH:mm' }}</p>
+          @if (m.retida) {
+            <p class="nota">A administração respondeu. Para não revelar o gabarito, a resposta aparece aqui quando ele for liberado para você.</p>
+          } @else {
+            <p class="texto">{{ m.texto }}</p>
+          }
+          @for (a of m.anexos; track a.id) {
+            <app-imagem-do-chamado [chamado]="c.id" [anexo]="a.id" [descricao]="'Imagem ' + ($index + 1) + ' da mensagem'" />
+          }
+        </li>
+      }
+    </ol>
+
+    @if (c.podeResponder || c.podeReabrir) {
+      <form (ngSubmit)="enviar(c.podeReabrir)">
+        @if (c.podeReabrir) { <p class="nota">Este chamado foi resolvido. Se o problema continuar, você pode reabri-lo em até 7 dias.</p> }
+        <label class="campo">{{ c.podeReabrir ? 'O que ainda não foi resolvido?' : 'Sua mensagem' }}
+          <textarea name="texto" [maxlength]="maximo" [ngModel]="texto()" (ngModelChange)="texto.set($event)"></textarea>
+        </label>
+        <app-escolha-de-imagens [(imagens)]="imagens" />
+        @if (fachada.erro()) { <p class="erro" role="alert">{{ fachada.erro() }}</p> }
+        <button type="submit" class="botao" [disabled]="!texto().trim() || fachada.enviando()">
+          {{ fachada.enviando() ? 'Enviando…' : c.podeReabrir ? 'Reabrir chamado' : 'Enviar mensagem' }}
+        </button>
+      </form>
+    } @else {
+      <p class="nota">Este chamado foi encerrado. <a routerLink="/client/ajuda">Abrir um novo chamado</a></p>
+    }
+  } @else if (fachada.erroAoCarregar()) {
+    <p class="erro" role="alert">{{ fachada.erroAoCarregar() }}</p>
+    <button type="button" class="botao botao--claro" (click)="carregar()">Tentar de novo</button>
+  } @else {
+    <p class="nota" role="status">Carregando chamado…</p>
+  }
+</div>

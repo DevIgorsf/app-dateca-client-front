@@ -5,14 +5,14 @@ import { MatIcon } from '@angular/material/icon';
 import { ProvaAlternative } from 'src/app/interfaces/prova';
 import { BarraResolucaoComponent } from 'src/app/shared/components/barra-resolucao/barra-resolucao.component';
 import { QuestaoAlternativasComponent } from 'src/app/shared/components/questao-alternativas/questao-alternativas.component';
-import { RelatoComponent } from 'src/app/shared/components/relato.component';
+import { ReportarErroComponent } from 'src/app/features/chamados/presentation/reportar-erro.component';
 import { formatarDataHoraLocal } from 'src/app/shared/utils/cronometro';
 import { TentativaFachada } from '../application/tentativa.fachada';
 import { DenunciaProvaComponent } from './denuncia-prova.component';
 
 @Component({
   selector: 'app-responder-prova',
-  imports: [BarraResolucaoComponent, RelatoComponent, RouterLink, MatButtonModule, MatIcon, QuestaoAlternativasComponent, DenunciaProvaComponent],
+  imports: [BarraResolucaoComponent, ReportarErroComponent, RouterLink, MatButtonModule, MatIcon, QuestaoAlternativasComponent, DenunciaProvaComponent],
   providers: [TentativaFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './responder-prova.component.html',

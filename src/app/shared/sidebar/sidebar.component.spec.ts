@@ -45,7 +45,7 @@ describe('SidebarComponent', () => {
 
   it('mostra ao aluno estudo, acompanhamento e conta, sem o que é do cabeçalho', () => {
     expect(nomes('STUDENT')).toEqual(['Início', 'Quiz', 'Simulados', 'Caderno de erros', 'Provas disponíveis', 'Minha evolução',
-      'Meu progresso', 'Correções', 'Ranking', 'Minhas provas', 'Minhas turmas', 'Amigos', 'Meu plano', 'Perfil']);
+      'Meu progresso', 'Correções', 'Ranking', 'Minhas provas', 'Minhas turmas', 'Amigos', 'Meu plano', 'Perfil', 'Ajuda e reportar problema']);
   });
 
   it('esconde do professor o que é só do aluno', () => {

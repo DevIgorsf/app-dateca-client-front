@@ -72,6 +72,7 @@
         }
       </mat-radio-group>
 
+      <app-reportar-erro [questao]="current.id" />
       @if (message()) { <p class="qpage__message" role="alert">{{ message() }}</p> }
       <div class="qpage__actions">
         <button class="qpage__button" type="button" (click)="answerQuestion()" [disabled]="choice.invalid || sending()">

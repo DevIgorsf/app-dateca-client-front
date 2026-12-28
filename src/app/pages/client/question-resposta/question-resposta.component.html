@@ -46,10 +46,10 @@
           </div>
         }
       </div>
+      <app-reportar-erro [questao]="result.question.id" [comGabarito]="true" />
       @if (answer.comment) {
         <section class="qpage__comentario"><h2>Comentário</h2><p>{{ answer.comment }}</p></section>
       }
-      <app-relato class="qpage__relato" [questao]="result.question.id" />
     } @else {
       <p class="qpage__aviso">Não há resposta para exibir.</p>
     }

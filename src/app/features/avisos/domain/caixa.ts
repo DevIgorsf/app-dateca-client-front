@@ -12,6 +12,7 @@ export const ICONES: Record<Notificacao['tipo'], string> = {
   DUELO_CONVITE: 'sports_kabaddi',
   GRUPO_MEMBROS: 'group',
   GRUPO_REMOVIDO: 'group_remove',
+  CHAMADO_ATUALIZADO: 'support_agent',
 };
 
 /** "agora", "há 5 min", "há 3 h", "há 2 dias". */

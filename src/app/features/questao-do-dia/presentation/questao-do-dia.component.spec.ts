@@ -54,7 +54,7 @@ describe('QuestaoDoDiaComponent', () => {
     expect(tela.textContent).toContain('Medicar primeiro.');
     expect(tela.querySelector('label.errada')?.textContent).toContain('Observar');
     expect(tela.querySelector('label.certa')?.textContent).toContain('Medicar');
-    expect(tela.querySelector('button')).toBeNull();
+    expect(tela.textContent).not.toContain('Responder');
   });
 
   it('já respondida em outro aparelho, carrega a correção gravada', async () => {

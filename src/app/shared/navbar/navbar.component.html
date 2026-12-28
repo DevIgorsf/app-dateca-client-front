@@ -33,6 +33,10 @@
             <mat-icon aria-hidden="true" fontIcon="settings"></mat-icon>
             <span>Configurar notificações</span>
           </button>
+          <button mat-menu-item routerLink="/client/ajuda">
+            <mat-icon aria-hidden="true" fontIcon="help"></mat-icon>
+            <span>Ajuda e chamados</span>
+          </button>
         }
         @if (instalacao.modo() !== 'nenhum') {
           <button mat-menu-item (click)="instalar()">

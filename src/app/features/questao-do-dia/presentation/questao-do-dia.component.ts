@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { alternatives } from 'src/app/interfaces/questionMultipleChoice';
 import { QuestaoDoDiaFachada } from '../application/questao-do-dia.fachada';
+import { ReportarErroComponent } from 'src/app/features/chamados/presentation/reportar-erro.component';
 import { FiguraComponent } from 'src/app/shared/components/figura/figura.component';
 import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 
 /** Cartão do início: responder a questão do dia ou ver a correção. Some quando não há questão. */
 @Component({
-  imports: [FiguraComponent, TextoCorridoPipe],
+  imports: [FiguraComponent, ReportarErroComponent, TextoCorridoPipe],
   selector: 'app-questao-do-dia',
   providers: [QuestaoDoDiaFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,12 +46,14 @@ import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
           <p role="status" class="resultado" [class.acertou]="r.result">
             {{ r.result ? 'Você acertou! Volte amanhã para a próxima.' : 'Não foi dessa vez. A resposta certa é ' + r.answerCorrect + '.' }}
           </p>
+          @if (d.questao; as q) { <app-reportar-erro [questao]="q.id" [comGabarito]="true" /> }
           @if (r.comment) { <p class="comentario">{{ r.comment }}</p> }
         } @else {
           @if (fachada.erro()) { <p role="alert">{{ fachada.erro() }}</p> }
           <button type="button" [disabled]="!escolha() || fachada.enviando()" (click)="fachada.responder(escolha())">
             {{ fachada.enviando() ? 'Enviando…' : 'Responder' }}
           </button>
+          @if (d.questao; as q) { <app-reportar-erro [questao]="q.id" /> }
           <small>Uma tentativa por dia. Vale pontos e conta na sequência.</small>
         }
       </section>

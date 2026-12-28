@@ -9,7 +9,8 @@ export type TipoNotificacao =
   | 'PROVA_RETIRADA'
   | 'DUELO_CONVITE'
   | 'GRUPO_MEMBROS'
-  | 'GRUPO_REMOVIDO';
+  | 'GRUPO_REMOVIDO'
+  | 'CHAMADO_ATUALIZADO';
 
 export interface Notificacao {
   id: number;

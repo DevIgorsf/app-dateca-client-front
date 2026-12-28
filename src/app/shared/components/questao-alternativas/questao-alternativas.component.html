@@ -43,8 +43,9 @@
         @else { Resposta correta: {{ c.correctAnswer }} }
       </strong>
     </div>
-    @if (c.comment) {
-      <section class="comentario"><h3>Comentário</h3><p>{{ c.comment }}</p></section>
-    }
+  }
+  <app-reportar-erro [questao]="questao().id" [comGabarito]="!!correcao()" />
+  @if (correcao()?.comment; as comentario) {
+    <section class="comentario"><h3>Comentário</h3><p>{{ comentario }}</p></section>
   }
 </fieldset>

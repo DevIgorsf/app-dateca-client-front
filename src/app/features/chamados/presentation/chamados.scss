@@ -1,0 +1,44 @@
+// Campos e botões comuns às telas e ao diálogo de chamados.
+.campo {
+  display: block;
+  margin: 0 0 1rem;
+  font-weight: 600;
+
+  select, textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: .375rem;
+    padding: .625rem .75rem;
+    border: 1px solid var(--app-border-strong);
+    border-radius: var(--app-radius-sm);
+    background: var(--app-surface);
+    color: var(--app-text);
+    font: inherit;
+    font-weight: 400;
+  }
+
+  textarea { min-height: 7rem; resize: vertical; }
+}
+
+.nota { margin: 0 0 1rem; color: var(--app-text-muted); font-size: .875rem; }
+.erro { color: var(--app-danger); }
+
+.botao {
+  min-height: 44px;
+  padding: .5rem 1.125rem;
+  border: 1px solid var(--app-brand);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-brand);
+  color: var(--app-brand-contrast);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:disabled { opacity: .55; cursor: default; }
+}
+
+.botao--claro { border-color: var(--app-border-strong); background: var(--app-surface); color: var(--app-text); }
+.acoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+:is(a, button, select, textarea, input):focus-visible { outline: 2px solid var(--app-brand); outline-offset: 2px; }

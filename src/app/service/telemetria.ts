@@ -8,6 +8,7 @@ const api = environment.ApiUrl.replace(/\/$/, '');
 const operacao = new HttpContextToken(() => crypto.randomUUID());
 type Estado = 'INICIO' | 'SUCESSO' | 'FALHA' | 'REJEICAO' | 'ABANDONO';
 
+export const VERSAO_DO_APP = '2026.12.20';
 const LOTE = 20;
 const fila: object[] = [];
 let espera: ReturnType<typeof setTimeout> | undefined;
@@ -27,7 +28,7 @@ export function enviarSinais() {
 function iniciar(etapa: string, id = crypto.randomUUID(), requisicao = crypto.randomUUID(), inicio = performance.now()) {
   function enviar(estado: Estado) {
     const ms = Math.min(3600000, Math.round(performance.now() - inicio));
-    fila.push({ app: 'ALUNO', versao: '2026.12.20', etapa, estado, operacao: id, requisicao, ms });
+    fila.push({ app: 'ALUNO', versao: VERSAO_DO_APP, etapa, estado, operacao: id, requisicao, ms });
     if (fila.length >= LOTE) enviarSinais();
     else espera ??= setTimeout(enviarSinais, 2000);
   }

@@ -1,0 +1,93 @@
+<div class="page">
+  <h1>Ajuda e reportar problema</h1>
+  <p class="nota">Só a administração lê e responde. Dúvidas sobre a matéria não são respondidas por aqui.</p>
+
+  <section aria-labelledby="titulo-novo">
+    <h2 id="titulo-novo">Do que você precisa?</h2>
+    <div class="tipos" role="group" aria-labelledby="titulo-novo">
+      @for (t of tipos; track t.valor) {
+        <button type="button" class="tipo" [attr.aria-pressed]="tipo() === t.valor" [disabled]="fachada.enviando()" (click)="escolher(t.valor)">
+          <mat-icon aria-hidden="true" [fontIcon]="t.icone" />
+          <span><strong>{{ t.rotulo }}</strong><small>{{ t.detalhe }}</small></span>
+        </button>
+      }
+    </div>
+
+    @if (tipo(); as escolhido) {
+      <form class="cartao" (ngSubmit)="enviar()">
+        @if (escolhido === 'ERRO_QUESTAO') {
+          @if (fachada.recentes(); as questoes) {
+            @if (questoes.length) {
+              <label class="campo">Questão, entre as últimas que você respondeu
+                <select name="questao" [ngModel]="questao()" (ngModelChange)="questao.set($event)">
+                  <option value="" disabled>Escolha a questão</option>
+                  @for (q of questoes; track q.id) { <option [value]="q.id">{{ q.titulo }} · questão {{ q.numero }} · {{ q.trecho }}</option> }
+                </select>
+              </label>
+            } @else {
+              <p class="nota">Você ainda não respondeu questões. Em cada questão há também o botão “Reportar erro”.</p>
+            }
+          } @else if (fachada.recentesFalharam()) {
+            <p class="erro" role="alert">Não foi possível carregar suas questões recentes.
+              <button type="button" class="botao botao--claro" (click)="fachada.buscarRecentes()">Tentar de novo</button></p>
+          } @else {
+            <p class="nota" role="status">Carregando suas questões…</p>
+          }
+          <label class="campo">Onde está o erro?
+            <select name="motivo" [ngModel]="motivo()" (ngModelChange)="motivo.set($event)">
+              <option value="" disabled>Escolha</option>
+              @for (m of motivos; track m.valor) { <option [value]="m.valor">{{ m.rotulo }}</option> }
+            </select>
+          </label>
+        }
+        <label class="campo">{{ escolhido === 'DUVIDA_PLATAFORMA' ? 'Qual é a sua dúvida?' : 'Descreva o que aconteceu' }}
+          <textarea name="texto" [maxlength]="maximo()" [ngModel]="texto()" (ngModelChange)="texto.set($event)"></textarea>
+        </label>
+        <app-escolha-de-imagens [(imagens)]="imagens" />
+        @if (escolhido === 'PROBLEMA_PLATAFORMA') {
+          <p class="nota">Para ajudar a encontrar o problema, enviamos também a data,
+            @if (tecnicos.rota) { a tela em que você estava ({{ tecnicos.rota }}), }
+            o navegador, o tamanho da tela ({{ tecnicos.tela }}) e a versão do app ({{ tecnicos.versaoApp }}).
+            Senhas e o que você digitou em outras telas não são enviados.</p>
+        }
+        @if (fachada.erro()) { <p class="erro" role="alert">{{ fachada.erro() }}</p> }
+        <button type="submit" class="botao" [disabled]="!completo() || fachada.enviando()">
+          {{ fachada.enviando() ? 'Enviando…' : 'Enviar' }}
+        </button>
+      </form>
+    }
+  </section>
+
+  <section aria-labelledby="titulo-chamados">
+    <h2 id="titulo-chamados">Meus chamados</h2>
+    @if (fachada.lista(); as lista) {
+      @if (lista.length) {
+        <ul class="lista">
+          @for (c of lista; track c.id) {
+            <li>
+              <a [routerLink]="['/client/ajuda/chamados', c.id]">
+                <span class="lista__texto">
+                  <strong>#{{ c.id }} · {{ rotuloDoTipo(c.tipo) }}</strong>
+                  <span>{{ c.trecho }}</span>
+                  <small>Atualizado em {{ c.atualizadoEm | date: 'dd/MM/yyyy HH:mm' }}</small>
+                </span>
+                @if (c.naoLido) { <span class="novo">Nova resposta</span> }
+                <span class="estado" [class.estado--sua]="c.status === 'AGUARDANDO_ALUNO'">{{ status[c.status] }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+        @if (lista.length < fachada.total()) {
+          <button type="button" class="botao botao--claro" [disabled]="fachada.carregando()" (click)="fachada.listar(true)">Ver mais</button>
+        }
+      } @else {
+        <p class="nota">Você ainda não abriu chamados.</p>
+      }
+    } @else if (fachada.erroAoCarregar()) {
+      <p class="erro" role="alert">{{ fachada.erroAoCarregar() }}</p>
+      <button type="button" class="botao botao--claro" (click)="fachada.listar()">Tentar de novo</button>
+    } @else {
+      <p class="nota" role="status">Carregando seus chamados…</p>
+    }
+  </section>
+</div>

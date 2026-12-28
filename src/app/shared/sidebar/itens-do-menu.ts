@@ -55,6 +55,7 @@ export const GRUPOS_DO_MENU: GrupoDoMenu[] = [
 export const ITENS_DA_CONTA: ItemDoMenu[] = [
   { rotulo: 'Meu plano', icone: 'card_membership', rota: '/client/plano', para: 'aluno' },
   { rotulo: 'Perfil', icone: 'person', rota: '/client/perfil' },
+  { rotulo: 'Ajuda e reportar problema', icone: 'help', rota: '/client/ajuda', para: 'aluno' },
 ];
 
 /** A administração vê também o menu do aluno, com o perfil de aluno da própria conta. */

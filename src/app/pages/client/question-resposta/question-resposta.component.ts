@@ -1,4 +1,4 @@
-import { RelatoComponent } from 'src/app/shared/components/relato.component';
+import { ReportarErroComponent } from 'src/app/features/chamados/presentation/reportar-erro.component';
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { alternatives } from 'src/app/interfaces/questionMultipleChoice';
 import { QuestionService } from 'src/app/service/question/question.service';
@@ -13,7 +13,7 @@ import { MatCard } from '@angular/material/card';
     templateUrl: './question-resposta.component.html',
     styleUrls: ['./question-resposta.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FiguraComponent, TextoCorridoPipe, RelatoComponent, RouterLink, MatIcon, MatCard]
+    imports: [FiguraComponent, TextoCorridoPipe, ReportarErroComponent, RouterLink, MatIcon, MatCard]
 })
 export class QuestionRespostaComponent {
 

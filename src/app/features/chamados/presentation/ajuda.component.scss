@@ -1,0 +1,60 @@
+.page { max-width: 760px; margin-inline: auto; padding: clamp(1rem, 3vw, 2rem); color: var(--app-text); }
+h1 { margin: 0 0 .5rem; font-size: 1.5rem; }
+h2 { margin: 1.5rem 0 .75rem; font-size: 1.1rem; }
+
+.tipos { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+
+.tipo {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding: 1rem;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  color: var(--app-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  mat-icon { flex: none; color: var(--app-brand); }
+  small { display: block; color: var(--app-text-muted); }
+  &:hover { background: var(--app-surface-hover); }
+  &[aria-pressed='true'] { border-color: var(--app-brand); background: var(--app-brand-soft); box-shadow: inset 0 0 0 1px var(--app-brand); }
+}
+
+.cartao {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  overflow-wrap: anywhere;
+}
+
+.lista {
+  margin: 0 0 1rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  list-style: none;
+
+  li + li { border-top: 1px solid var(--app-border); }
+  a { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; padding: .875rem 1rem; color: inherit; text-decoration: none; }
+  a:hover { background: var(--app-surface-hover); }
+  a:focus-visible { outline-offset: -2px; }
+}
+
+.lista__texto {
+  display: grid;
+  flex: 1 1 14rem;
+  min-width: 0;
+
+  > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  small { color: var(--app-text-muted); }
+}
+
+.estado, .novo { padding: .15rem .6rem; border-radius: 999px; background: var(--app-surface-2); font-size: .8125rem; font-weight: 600; }
+.estado--sua, .novo { background: var(--app-brand-soft); color: var(--app-brand-strong); }
