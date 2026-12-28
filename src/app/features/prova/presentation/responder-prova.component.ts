@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 import { ProvaAlternative } from 'src/app/interfaces/prova';
 import { QuestaoAlternativasComponent } from 'src/app/shared/components/questao-alternativas/questao-alternativas.component';
 import { RelatoComponent } from 'src/app/shared/components/relato.component';
@@ -10,7 +11,7 @@ import { DenunciaProvaComponent } from './denuncia-prova.component';
 
 @Component({
   selector: 'app-responder-prova',
-  imports: [RelatoComponent, RouterLink, MatButtonModule, QuestaoAlternativasComponent, DenunciaProvaComponent],
+  imports: [RelatoComponent, RouterLink, MatButtonModule, MatIcon, QuestaoAlternativasComponent, DenunciaProvaComponent],
   providers: [TentativaFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './responder-prova.component.html',
@@ -27,6 +28,8 @@ export class ResponderProvaComponent {
   readonly confirmandoEnvio = this.tentativa.confirmandoEnvio;
   readonly rascunhoSalvoEm = this.tentativa.rascunhoSalvoEm;
   readonly erro = this.tentativa.erro;
+  readonly podeRepetir = this.tentativa.podeRepetir;
+  private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id')!;
   readonly cronometro = this.tentativa.cronometro;
   readonly aguardandoInicio = this.tentativa.aguardandoInicio;
   readonly respondidas = this.tentativa.respondidas;
@@ -35,7 +38,11 @@ export class ResponderProvaComponent {
   readonly formatarLiberacao = formatarDataHoraLocal;
 
   constructor() {
-    this.tentativa.abrir(inject(ActivatedRoute).snapshot.paramMap.get('id')!);
+    this.abrir();
+  }
+
+  abrir(): void {
+    this.tentativa.abrir(this.id);
   }
 
   iniciar(): void {

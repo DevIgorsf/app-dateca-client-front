@@ -11,7 +11,7 @@ const API = `${environment.ApiUrl}/notificacoes`;
 export class NotificacoesService {
   private readonly http = inject(HttpClient);
 
-  listar(limite = 10): Observable<Notificacao[]> {
+  listar(limite: number): Observable<Notificacao[]> {
     return this.http.get<Notificacao[]>(API, { params: { limite } });
   }
 

@@ -62,6 +62,16 @@ const routes: Routes = [
         component: DashboardComponent,
       },
       {
+        path: 'notificacoes',
+        title: 'DATECA | Notificações',
+        loadComponent: () => import('../../features/avisos/presentation/notificacoes.component').then(m => m.NotificacoesComponent),
+      },
+      {
+        path: 'notificacoes/configurar',
+        title: 'DATECA | Configurar notificações',
+        loadComponent: () => import('../../features/avisos/presentation/configurar-avisos.component').then(m => m.ConfigurarAvisosComponent),
+      },
+      {
         path: 'perfil',
         component: ProfileComponent,
       },

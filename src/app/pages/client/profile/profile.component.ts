@@ -9,7 +9,6 @@ import { NotificationService } from 'src/app/service/notification.service';
 import { StudentService } from 'src/app/service/student/student.service';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { AvisosDoPerfilComponent } from 'src/app/features/avisos/presentation/avisos-do-perfil.component';
 import { FaculdadeDoPerfilFachada } from 'src/app/features/faculdade/application/faculdade-do-perfil.fachada';
 import { Faculdade, UFS, detalheDaFaculdade } from 'src/app/features/faculdade/domain/faculdade';
 
@@ -18,7 +17,7 @@ import { Faculdade, UFS, detalheDaFaculdade } from 'src/app/features/faculdade/d
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [MatIcon, FormsModule, ReactiveFormsModule, RouterLink, AvisosDoPerfilComponent],
+    imports: [MatIcon, FormsModule, ReactiveFormsModule, RouterLink],
     providers: [FaculdadeDoPerfilFachada]
 })
 export class ProfileComponent implements OnInit {

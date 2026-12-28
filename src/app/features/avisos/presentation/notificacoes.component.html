@@ -1,0 +1,61 @@
+<div class="page">
+  <div class="conteudo">
+    <div class="topo">
+      <h1>Notificações</h1>
+      <a class="configurar" routerLink="/client/notificacoes/configurar">
+        <mat-icon aria-hidden="true" fontIcon="settings"></mat-icon> Configurar
+      </a>
+    </div>
+
+    <div class="barra">
+      <div class="filtros" role="group" aria-label="Filtrar notificações">
+        <button type="button" [attr.aria-pressed]="!soNaoLidas()" (click)="soNaoLidas.set(false)">Todas</button>
+        <button type="button" [attr.aria-pressed]="soNaoLidas()" (click)="soNaoLidas.set(true)">
+          Não lidas @if (caixa.naoLidas()) { ({{ caixa.naoLidas() }}) }
+        </button>
+      </div>
+      @if (caixa.naoLidas()) {
+        <button type="button" class="link" (click)="caixa.marcarTodas()">Marcar todas como lidas</button>
+      }
+    </div>
+
+    @if (caixa.erro()) {
+      <div class="vazio">
+        <p role="alert">Não foi possível carregar as notificações.</p>
+        <button type="button" class="link" (click)="caixa.carregar()">Tentar novamente</button>
+      </div>
+    } @else if (grupos(); as lista) {
+      @for (g of lista; track g.titulo) {
+        <section [attr.aria-label]="g.titulo">
+          <h2>{{ g.titulo }}</h2>
+          <ul>
+            @for (n of g.itens; track n.id) {
+              <li>
+                <button type="button" class="item" [class.item--nova]="!n.lida" (click)="caixa.abrir(n)">
+                  <mat-icon aria-hidden="true" [fontIcon]="icones[n.tipo]"></mat-icon>
+                  <span class="item__texto">
+                    <strong>@if (!n.lida) { <span class="sr-only">Nova: </span> }{{ n.titulo }}</strong>
+                    <span>{{ n.mensagem }}</span>
+                    <small>{{ haQuantoTempo(n.criadaEm) }}</small>
+                  </span>
+                  @if (!n.lida) { <span class="item__ponto" aria-hidden="true"></span> }
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <div class="vazio">
+          <mat-icon aria-hidden="true" fontIcon="notifications_none"></mat-icon>
+          <p role="status">
+            {{ soNaoLidas() ? 'Você está em dia: nenhuma notificação por ler.'
+              : 'Nenhuma notificação por enquanto. Avisamos aqui quando sair prova nova ou um amigo passar você.' }}
+          </p>
+        </div>
+      }
+      @if (noLimite()) { <p class="nota">Mostrando as {{ limite }} notificações mais recentes.</p> }
+    } @else {
+      <p class="nota" role="status">Carregando…</p>
+    }
+  </div>
+</div>

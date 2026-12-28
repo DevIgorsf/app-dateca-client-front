@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { PreferenciaDeAviso, SituacaoDoCelular, rotulosDoCelular } from '../domain/avisos';
+import { PreferenciaDeAviso, SituacaoDoCelular, porAssunto, rotulosDoCelular } from '../domain/avisos';
 import { AvisosCliente } from '../infrastructure/avisos.cliente';
 import { PushNavegador } from '../infrastructure/push.navegador';
 
@@ -14,6 +14,7 @@ export class AvisosDoPerfilFachada {
   readonly preferencias = signal<PreferenciaDeAviso[]>([]);
   readonly carregada = signal(false);
   readonly celular = signal<SituacaoDoCelular>('indisponivel');
+  readonly grupos = computed(() => porAssunto(this.preferencias()));
   readonly noCelular = computed(() => rotulosDoCelular(this.preferencias()));
   readonly ocupado = signal(false);
   readonly erro = signal('');

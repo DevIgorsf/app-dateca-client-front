@@ -26,6 +26,34 @@ li { padding: 8px 0; }
   padding-left: 20px;
 }
 
+.indisponivel {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 48px auto;
+  padding: 40px 24px;
+  border: 1px solid #bcc6d5;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: center;
+
+  mat-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #e4eefc;
+    color: #0062d6;
+    font-size: 36px;
+  }
+
+  h1 { margin: 8px 0 0; font-size: 1.5rem; }
+  p { margin: 0; max-width: 46ch; color: #555; }
+}
+
+.indisponivel__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+
 .barra {
   position: sticky;
   top: 0;

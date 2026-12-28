@@ -23,6 +23,8 @@ export class TentativaFachada {
   readonly confirmandoEnvio = signal(false);
   readonly rascunhoSalvoEm = signal<string | null>(null);
   readonly erro = signal('');
+  /** A prova não abriu por uma falha que pode passar, como a rede: vale tentar de novo. */
+  readonly podeRepetir = signal(false);
   readonly cronometro = new Cronometro(inject(DestroyRef), () => this.enviar(true));
 
   /** Prova com duração ainda não iniciada: mostra a capa com o botão de iniciar. */
@@ -51,6 +53,8 @@ export class TentativaFachada {
 
   abrir(id: string): void {
     this.id = id;
+    this.erro.set('');
+    this.podeRepetir.set(false);
     this.cliente.abrir(id).subscribe({
       next: prova => this.mostrar(prova),
       error: err => this.tratarIndisponivel(err.status, err.error?.message),
@@ -146,7 +150,10 @@ export class TentativaFachada {
   private tratarIndisponivel(status: number, mensagem?: string): void {
     if (status === 409) {
       this.buscarResultado(mensagem || 'Prova encerrada, ainda indisponível ou já respondida.');
+    } else if (status === 404) {
+      this.erro.set('Esta prova não está mais disponível. Ela pode ter sido excluída por quem a criou.');
     } else {
+      this.podeRepetir.set(status !== 403);
       this.erro.set('Não foi possível abrir esta prova.');
     }
   }

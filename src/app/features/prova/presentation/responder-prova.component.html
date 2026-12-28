@@ -1,5 +1,7 @@
 <main>
-  <a routerLink="/client/provas/disponiveis">← Provas disponíveis</a>
+  @if (prova() || resultado() || !erro()) {
+    <a routerLink="/client/provas/disponiveis">← Provas disponíveis</a>
+  }
 
   @if (prova(); as p) {
     <h1>{{ p.titulo }}</h1>
@@ -103,7 +105,26 @@
     <p role="status">Carregando prova…</p>
   }
 
-  @if (erro()) { <p role="alert">{{ erro() }}</p> }
+  @if (erro()) {
+    @if (prova() || resultado()) {
+      <p role="alert">{{ erro() }}</p>
+    } @else {
+      <section class="indisponivel" role="alert">
+        <mat-icon aria-hidden="true" [fontIcon]="podeRepetir() ? 'cloud_off' : 'event_busy'"></mat-icon>
+        <h1>{{ podeRepetir() ? 'A prova não abriu' : 'Prova indisponível' }}</h1>
+        <p>{{ erro() }}{{ podeRepetir() ? ' Confira sua conexão e tente de novo.' : '' }}</p>
+        <div class="indisponivel__acoes">
+          @if (podeRepetir()) {
+            <button mat-flat-button color="primary" (click)="abrir()">Tentar de novo</button>
+            <a mat-button routerLink="/client/provas/disponiveis">Ver provas disponíveis</a>
+          } @else {
+            <a mat-flat-button color="primary" routerLink="/client/provas/disponiveis">Ver provas disponíveis</a>
+            <a mat-button routerLink="/client/dashboard">Ir para o início</a>
+          }
+        </div>
+      </section>
+    }
+  }
 
   @if (prova()?.deAluno) { <app-denuncia-prova [prova]="prova()!.id" /> }
 

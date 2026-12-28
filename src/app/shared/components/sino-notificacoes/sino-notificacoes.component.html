@@ -6,32 +6,43 @@
 </button>
 
 <mat-menu #menu="matMenu" xPosition="before" class="notificacoes-menu">
-  <div class="cabecalho">
-    <h2>Notificações</h2>
-    @if (naoLidas() > 0) {
-      <button mat-button type="button" (click)="$event.stopPropagation(); marcarTodas()">Marcar todas como lidas</button>
+  <h2 class="titulo">Notificações</h2>
+  @if (naoLidas() > 0) {
+    <button mat-menu-item type="button" class="acao" (click)="$event.stopPropagation(); marcarTodas()">
+      <mat-icon aria-hidden="true" fontIcon="done_all"></mat-icon> Marcar todas como lidas
+    </button>
+  }
+
+  <div class="lista">
+    @if (erro()) {
+      <p class="vazio" role="alert">Não foi possível carregar as notificações.</p>
+    } @else if (recentes(); as lista) {
+      @for (n of lista; track n.id) {
+        <button mat-menu-item class="item" [class.item--nova]="!n.lida" (click)="abrirNotificacao(n)">
+          <mat-icon aria-hidden="true" [fontIcon]="icones[n.tipo]"></mat-icon>
+          <span class="item__texto">
+            <span class="item__titulo">
+              @if (!n.lida) { <span class="item__ponto" aria-hidden="true"></span><span class="sr-only">Nova: </span> }
+              {{ n.titulo }}
+            </span>
+            <span class="item__mensagem">{{ n.mensagem }}</span>
+            <span class="item__quando">{{ haQuantoTempo(n.criadaEm) }}</span>
+          </span>
+        </button>
+      } @empty {
+        <p class="vazio">Nenhuma notificação por enquanto. Avisamos aqui quando sair prova nova ou um amigo passar você.</p>
+      }
+    } @else {
+      <p class="vazio" role="status">Carregando…</p>
     }
   </div>
 
-  @if (erro()) {
-    <p class="vazio" role="alert">Não foi possível carregar as notificações.</p>
-  } @else if (notificacoes(); as lista) {
-    @for (n of lista; track n.id) {
-      <button mat-menu-item class="item" [class.item--nova]="!n.lida" (click)="abrirNotificacao(n)">
-        <mat-icon aria-hidden="true" [fontIcon]="icones[n.tipo]"></mat-icon>
-        <span class="item__texto">
-          <span class="item__titulo">
-            @if (!n.lida) { <span class="item__ponto" aria-hidden="true"></span><span class="sr-only">Nova: </span> }
-            {{ n.titulo }}
-          </span>
-          <span class="item__mensagem">{{ n.mensagem }}</span>
-          <span class="item__quando">{{ haQuantoTempo(n.criadaEm) }}</span>
-        </span>
-      </button>
-    } @empty {
-      <p class="vazio">Nenhuma notificação por enquanto. Avisamos aqui quando sair prova nova ou um amigo passar você.</p>
-    }
-  } @else {
-    <p class="vazio" role="status">Carregando…</p>
-  }
+  <div class="rodape">
+    <button mat-menu-item class="acao" routerLink="/client/notificacoes">
+      <mat-icon aria-hidden="true" fontIcon="list"></mat-icon> Ver todas
+    </button>
+    <button mat-menu-item class="acao" routerLink="/client/notificacoes/configurar">
+      <mat-icon aria-hidden="true" fontIcon="settings"></mat-icon> Configurar notificações
+    </button>
+  </div>
 </mat-menu>

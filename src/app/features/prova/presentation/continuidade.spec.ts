@@ -53,6 +53,27 @@ describe('Tentativa com falha de rede e retomada', () => {
     });
   }
 
+  it('prova excluída mostra o aviso com saídas; falha de rede permite tentar de novo', () => {
+    entrar();
+    http.expectOne(api + '/questoes/aluno').flush(null, { status: 404, statusText: 'Not Found' });
+    expect(texto()).toContain('Prova indisponível');
+    expect(texto()).toContain('Ver provas disponíveis');
+    expect(texto()).not.toContain('Tentar de novo');
+
+    tela.abrir();
+    cair('/questoes/aluno');
+    expect(texto()).toContain('A prova não abriu');
+    [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')]
+      .find(b => b.textContent!.includes('Tentar de novo'))!.click();
+    expect(texto()).toContain('Carregando prova');
+    http.expectOne(api + '/questoes/aluno').flush({
+      id: 'p1', titulo: 'Redes', questoes: [questao('q1')], totalQuestoes: 1, duracaoMinutos: null, tentativa: null,
+    });
+    expect(texto()).not.toContain('A prova não abriu');
+    fixture.destroy();
+    http.verify();
+  });
+
   it('retoma do servidor o que foi salvo antes de sair', () => {
     abrir({ q1: 'B' }, 600);
     expect(tela.escolhas()).toEqual({ q1: 'B' });

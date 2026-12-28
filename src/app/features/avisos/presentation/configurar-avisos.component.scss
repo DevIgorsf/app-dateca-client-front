@@ -1,0 +1,14 @@
+@use '../../../shared/auth-layout/theme';
+
+.page {
+  @include theme.colors;
+  background: var(--app-bg);
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.conteudo { max-width: 760px; margin-inline: auto; }
+.voltar { color: var(--app-brand-strong); font-weight: 500; }
+h1 { margin: 0.75rem 0 0.375rem; font-size: 1.75rem; font-weight: 600; }
+p { margin: 0 0 1.5rem; color: var(--app-text-muted); }

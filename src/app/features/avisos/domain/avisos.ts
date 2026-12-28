@@ -35,3 +35,23 @@ export function chaveEmBytes(base64url: string): Uint8Array<ArrayBuffer> {
 export function rotulosDoCelular(preferencias: PreferenciaDeAviso[]): string[] {
   return preferencias.filter(p => p.celular).map(p => p.rotulo);
 }
+
+export interface GrupoDePreferencias {
+  titulo: string;
+  itens: PreferenciaDeAviso[];
+}
+
+const ASSUNTOS = [
+  { titulo: 'Provas', prefixos: ['PROVA_', 'REVISAO_'] },
+  { titulo: 'Amigos e duelos', prefixos: ['AMIGO_', 'DUELO_'] },
+  { titulo: 'Plano em grupo', prefixos: ['GRUPO_'] },
+];
+
+/** Reúne as categorias por assunto. Uma categoria nova do servidor cai em "Outros" até ganhar assunto aqui. */
+export function porAssunto(preferencias: PreferenciaDeAviso[]): GrupoDePreferencias[] {
+  const assunto = (p: PreferenciaDeAviso) =>
+    ASSUNTOS.find(a => a.prefixos.some(x => p.categoria.startsWith(x)))?.titulo ?? 'Outros';
+  return [...ASSUNTOS.map(a => a.titulo), 'Outros']
+    .map(titulo => ({ titulo, itens: preferencias.filter(p => assunto(p) === titulo) }))
+    .filter(g => g.itens.length > 0);
+}
