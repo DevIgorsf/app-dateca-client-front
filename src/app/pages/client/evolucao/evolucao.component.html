@@ -39,7 +39,9 @@
       <app-empty-state
         icon="insights"
         title="Ainda não há respostas neste período."
-        description="Responda provas ou o quiz para acompanhar sua taxa de acerto por tópico."
+        [description]="dados.totais.emBranco
+          ? 'As questões entregues em branco (' + dados.totais.emBranco + ') não entram na taxa. Responda provas ou o quiz para acompanhar seus tópicos.'
+          : 'Responda provas ou o quiz para acompanhar sua taxa de acerto por tópico.'"
         actionLabel="Ver provas disponíveis"
         actionLink="/client/provas/disponiveis" />
     } @else {
@@ -47,6 +49,7 @@
         <div class="kpi">
           <span class="kpi__rotulo">Questões respondidas</span>
           <span class="kpi__valor">{{ dados.totais.respondidas }}</span>
+          @if (dados.totais.emBranco) { <span class="kpi__detalhe">{{ dados.totais.emBranco }} em branco, fora da taxa</span> }
         </div>
         <div class="kpi">
           <span class="kpi__rotulo">Taxa de acerto</span>
@@ -63,7 +66,7 @@
         <h2 class="painel__titulo" id="titulo-fracos">Pontos fracos</h2>
         <p class="painel__ajuda">Tópicos com 5 ou mais respostas e menos de {{ referencia }}% de acerto, do pior para o melhor.</p>
         @if (dados.pontosFracos.length === 0) {
-          <p class="painel__vazio">Nenhum ponto fraco no período. Continue assim!</p>
+          <p class="painel__vazio">{{ avaliavel() ? 'Nenhum ponto fraco no período. Continue assim!' : 'Ainda faltam respostas para avaliar seus tópicos.' }}</p>
         } @else {
           <ol class="fracos">
             @for (fraco of dados.pontosFracos; track fraco.topico) {

@@ -6,7 +6,7 @@
     <h1 class="nova-prova__title">Criar Nova Prova</h1>
   </div>
 
-  <p class="nova-prova__subtitle">Escolha como você quer montar a sua prova.</p>
+  <p class="nova-prova__subtitle">Monte a prova e escolha quem pode responder.</p>
 
   <div class="nova-prova__options">
     <a class="option-card" routerLink="/client/provas/criar/manual">
@@ -21,16 +21,18 @@
       </span>
     </a>
 
-    <a class="option-card" routerLink="/client/importacao">
-      <span class="option-card__icon option-card__icon--import">
-        <mat-icon aria-hidden="false" fontIcon="upload_file"></mat-icon>
-      </span>
-      <strong class="option-card__title">Importar prova</strong>
-      <span class="option-card__desc">Cadastre questões com o PDF ao lado ou comece do zero. Salve o rascunho e revise antes de publicar.</span>
-      <span class="option-card__action">
-        Abrir importação
-        <mat-icon aria-hidden="false" fontIcon="chevron_right"></mat-icon>
-      </span>
-    </a>
+    @if (podeImportar$ | async) {
+      <a class="option-card" routerLink="/client/importacao">
+        <span class="option-card__icon option-card__icon--import">
+          <mat-icon aria-hidden="false" fontIcon="upload_file"></mat-icon>
+        </span>
+        <strong class="option-card__title">Importar prova</strong>
+        <span class="option-card__desc">Cadastre questões com o PDF ao lado ou comece do zero. Salve o rascunho e revise antes de publicar.</span>
+        <span class="option-card__action">
+          Abrir importação
+          <mat-icon aria-hidden="false" fontIcon="chevron_right"></mat-icon>
+        </span>
+      </a>
+    }
   </div>
 </div>

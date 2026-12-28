@@ -44,7 +44,7 @@ import { COMENTARIO_MAXIMO } from '../domain/plano';
     .comentario { display:block; margin-top:.6rem }
     textarea { display:block; box-sizing:border-box; width:100%; margin-top:.3rem; padding:.5rem; border-radius:8px; border:1px solid #8999b588; font:inherit; background:transparent; color:inherit }
     .acoes { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:flex-end; margin-top:.75rem }
-    button { padding:.45rem .9rem; border-radius:8px; border:1px solid #498ef8; background:#498ef8; color:#fff; font:inherit; cursor:pointer }
+    button { padding:.45rem .9rem; border-radius:8px; border:1px solid #1f66d6; background:#1f66d6; color:#fff; font:inherit; cursor:pointer }
     button.secundario { background:transparent; color:inherit; border-color:#8999b588 }
     button:disabled { opacity:.55; cursor:default }
     .agradecimento { margin:0 0 1rem }

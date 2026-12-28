@@ -59,13 +59,14 @@ describe('SimuladosComponent', () => {
     expect(consulta.request.params.toString()).toBe('disciplina=Cl%C3%ADnica&situacao=NAO_RESPONDIDAS');
     consulta.flush(opcoes({ questoesDisponiveis: 2 }));
     await mostrar();
-    expect(texto()).toContain('2 questões disponíveis. O simulado terá todas elas.');
+    expect(texto()).toContain('2 questões disponíveis.');
+    expect([...seletor('Questões').options].map(o => o.text.trim())).toEqual(['Todas (2)']);
 
     const navegar = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
     fixture.nativeElement.querySelector('button[type=submit]').click();
     const criar = http.expectOne({ method: 'POST', url: api });
     expect(criar.request.body).toEqual({ disciplina: 'Clínica', especialidade: null, assunto: null, banca: null, ano: null,
-      situacao: 'NAO_RESPONDIDAS', quantidade: 10, duracaoMinutos: 20 });
+      situacao: 'NAO_RESPONDIDAS', quantidade: 2, duracaoMinutos: 10 });
     criar.flush({ id: 'novo' });
     expect(navegar).toHaveBeenCalledWith(['/client/simulados', 'novo']);
   });

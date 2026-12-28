@@ -39,7 +39,8 @@ export interface SimuladoQuestao {
   questao: ProvaQuestaoAluno;
   /** Título da prova de onde a questão veio. */
   origem: string;
-  topico: string;
+  /** Só depois da correção, para não dar uma dica da resposta. */
+  topico: string | null;
   respostaEscolhida: ProvaAlternative | null;
   /** Gabarito e comentário só depois de finalizado. */
   correctAnswer: ProvaAlternative | null;

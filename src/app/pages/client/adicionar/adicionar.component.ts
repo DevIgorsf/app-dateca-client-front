@@ -14,8 +14,8 @@ import { MatCard } from '@angular/material/card';
 import { DecimalPipe, DatePipe } from '@angular/common';
 
 const AVATAR_COLORS = [
-  '#7C4DFF', '#2979FF', '#FF4081', '#00BFA5',
-  '#FF6D00', '#43A047', '#D81B60', '#00897B',
+  '#6A3DE8', '#1E63D6', '#C2185B', '#00796B',
+  '#B84300', '#2E7D32', '#AD1457', '#00695C',
 ];
 
 @Component({

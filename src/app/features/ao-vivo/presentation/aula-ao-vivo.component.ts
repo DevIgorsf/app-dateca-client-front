@@ -1,15 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AulaAoVivoFachada } from '../application/aula-ao-vivo.fachada';
+import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 
 /** O aluno acompanha a aula ao vivo: responde a questão projetada e vê o resultado e o placar quando o professor mostra. */
 @Component({
   selector: 'app-aula-ao-vivo',
-  imports: [RouterLink],
+  imports: [TextoCorridoPipe, RouterLink],
   providers: [AulaAoVivoFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="aula">
+    <div class="aula">
       <a class="voltar" routerLink="/client/dashboard">← Início</a>
       @if (!fachada.carregado()) {
         <p role="status">Procurando a aula…</p>
@@ -22,14 +23,14 @@ import { AulaAoVivoFachada } from '../application/aula-ao-vivo.fachada';
 
         @if (a.questao; as q) {
           @for (imagem of q.imagens; track $index) { <img [src]="imagem" alt="Imagem da questão" /> }
-          <p class="enunciado">{{ q.enunciado }}</p>
+          <p class="enunciado">{{ q.enunciado | textoCorrido }}</p>
           <div class="alternativas" role="group" aria-label="Alternativas">
             @for (alt of q.alternativas; track alt.letra) {
               <button type="button" [disabled]="a.fase !== 'PERGUNTA' || !!a.minhaResposta || fachada.enviando()"
                 [class.minha]="a.minhaResposta === alt.letra" [class.certa]="a.gabarito === alt.letra"
                 [attr.aria-pressed]="a.minhaResposta === alt.letra" (click)="fachada.responder(alt.letra)">
                 <span class="letra">{{ alt.letra }}</span>
-                <span>{{ alt.texto }}
+                <span>{{ alt.texto | textoCorrido }}
                   @for (imagem of alt.imagens; track $index) { <img [src]="imagem" [alt]="'Figura da alternativa ' + alt.letra" /> }
                 </span>
               </button>
@@ -61,7 +62,7 @@ import { AulaAoVivoFachada } from '../application/aula-ao-vivo.fachada';
         <h1>Aula ao vivo</h1>
         <p>Nenhuma aula ao vivo nas suas turmas agora. Quando o professor começar, ela aparece aqui e no início.</p>
       }
-    </main>
+    </div>
   `,
   styles: `
     .aula { max-width:720px; margin:0 auto; padding:clamp(1rem,4vw,2rem); overflow-wrap:anywhere }
@@ -74,7 +75,7 @@ import { AulaAoVivoFachada } from '../application/aula-ao-vivo.fachada';
     .alternativas button { display:flex; gap:.75rem; align-items:flex-start; text-align:left; padding:.9rem 1rem; min-height:56px;
       border:2px solid #8999b566; border-radius:12px; background:transparent; color:inherit; font:inherit; cursor:pointer }
     .alternativas button:disabled { cursor:default }
-    .alternativas button.minha { border-color:#498ef8; background:#498ef81f }
+    .alternativas button.minha { border-color:#1f66d6; background:#498ef81f }
     .alternativas button.certa { border-color:#2fa36b; background:#2fa36b1f }
     .letra { font-weight:700 }
     .estado { font-weight:600 }

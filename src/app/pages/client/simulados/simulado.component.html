@@ -1,4 +1,4 @@
-<main>
+<div class="tela">
   <a routerLink="/client/simulados">← Simulados</a>
 
   @if (simulado(); as s) {
@@ -11,7 +11,7 @@
         }
         <h2>{{ s.acertos }} de {{ s.totalQuestoes }} acertos</h2>
         <p>Simulados não contam para o ranking. As respostas entram em Minha evolução.</p>
-        <button mat-flat-button (click)="refazer()" [disabled]="enviando()">Refazer com as mesmas questões</button>
+        <button mat-flat-button color="primary" (click)="refazer()" [disabled]="enviando()">Refazer com as mesmas questões</button>
       </section>
     } @else {
       <div class="barra" [class.barra--urgente]="tempoCurto()">
@@ -29,7 +29,7 @@
     @for (q of s.questoes; track q.questao.id; let i = $index) {
       <app-questao-alternativas
         [questao]="q.questao" [numero]="i + 1" [escolha]="escolhas()[q.questao.id]"
-        [detalhe]="q.topico + ' · ' + q.origem"
+        [detalhe]="s.finalizado && !q.gabaritoRetido && q.topico ? q.topico + ' · ' + q.origem : q.origem"
         [desabilitada]="enviando() || s.finalizado"
         [correcao]="s.finalizado && !q.gabaritoRetido ? q : null"
         (marcar)="marcar(q.questao.id, $event)" />
@@ -45,11 +45,11 @@
             {{ emBranco() === 1 ? 'Uma questão ficou' : emBranco() + ' questões ficaram' }} em branco e
             {{ emBranco() === 1 ? 'vai contar' : 'vão contar' }} como erro. Finalizar mesmo assim?
           </p>
-          <button mat-flat-button (click)="finalizar()">Finalizar assim</button>
+          <button mat-flat-button color="primary" (click)="finalizar()">Finalizar assim</button>
           <button mat-button (click)="cancelarEnvio()">Continuar respondendo</button>
         </div>
       } @else {
-        <button mat-flat-button (click)="finalizar()" [disabled]="enviando()">
+        <button mat-flat-button color="primary" (click)="finalizar()" [disabled]="enviando()">
           {{ enviando() ? 'Corrigindo…' : 'Finalizar e ver gabarito' }}
         </button>
       }
@@ -59,4 +59,4 @@
   }
 
   @if (erro()) { <p role="alert">{{ erro() }}</p> }
-</main>
+</div>

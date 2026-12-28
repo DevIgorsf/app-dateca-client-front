@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { alternatives } from 'src/app/interfaces/questionMultipleChoice';
 import { DueloFachada } from '../application/duelo.fachada';
 import { TAMANHOS, minutosESegundos, terminado } from '../domain/duelo';
+import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 
 /** Duelo ao vivo com um amigo: escolher, convidar, responder ao mesmo tempo e ver quem venceu. */
 @Component({
   selector: 'app-duelo',
-  imports: [RouterLink],
+  imports: [TextoCorridoPipe, RouterLink],
   providers: [DueloFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './duelo.component.html',

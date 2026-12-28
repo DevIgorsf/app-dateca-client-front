@@ -4,6 +4,7 @@ import { catchError, from, switchMap, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { environment } from 'src/environments/environment';
 import { NotificationService } from '../notification.service';
+import { anotarSessaoExpirada } from './destino';
 import { UserService } from './user.service';
 
 /** Pedido repetido em segundo plano: a primeira falha de rede já avisou o usuário. */
@@ -29,6 +30,7 @@ export class AuthInterceptor implements HttpInterceptor {
       }) : request)),
       catchError((error: HttpErrorResponse) => {
         if (error.status === 401) {
+          anotarSessaoExpirada();
           this.user.logout();
           void this.router.navigate(['/login']);
         } else if (error.status === 403) {

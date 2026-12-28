@@ -1,4 +1,4 @@
-<main>
+<div class="tela">
   @if (prova() || resultado() || !erro()) {
     <a routerLink="/client/provas/disponiveis">← Provas disponíveis</a>
   }
@@ -41,7 +41,7 @@
           O tempo começa quando você clicar em Iniciar e continua contando se você fechar a página.
           O que você marcar é salvo enquanto responde; quando o tempo acabar, isso é enviado automaticamente.
         </p>
-        <button mat-flat-button (click)="iniciar()" [disabled]="iniciando()">
+        <button mat-flat-button color="primary" (click)="iniciar()" [disabled]="iniciando()">
           {{ iniciando() ? 'Iniciando…' : 'Iniciar prova' }}
         </button>
       </section>
@@ -76,12 +76,12 @@
               {{ emBranco() === 1 ? 'Uma questão ficou' : emBranco() + ' questões ficaram' }} em branco e
               {{ emBranco() === 1 ? 'vai contar' : 'vão contar' }} como erro. Enviar mesmo assim?
             </p>
-            <button mat-flat-button (click)="enviar()">Enviar assim</button>
+            <button mat-flat-button color="primary" (click)="enviar()">Enviar assim</button>
             <button mat-button (click)="cancelarEnvio()">Continuar respondendo</button>
           </div>
         } @else {
           <p>Você pode enviar a prova uma única vez. Questões em branco contam como erro.</p>
-          <button mat-flat-button (click)="enviar()" [disabled]="enviando()">
+          <button mat-flat-button color="primary" (click)="enviar()" [disabled]="enviando()">
             {{ enviando() ? 'Enviando…' : 'Enviar respostas' }}
           </button>
         }
@@ -136,4 +136,4 @@
       } @empty { <li>Ainda não há respostas.</li> }
     </ol>
   }
-</main>
+</div>

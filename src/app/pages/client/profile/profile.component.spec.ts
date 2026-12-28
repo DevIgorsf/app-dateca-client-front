@@ -2,6 +2,7 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NotificationService } from 'src/app/service/notification.service';
 import { environment } from 'src/environments/environment';
 
 import { ProfileComponent } from './profile.component';
@@ -65,6 +66,21 @@ describe('ProfileComponent', () => {
     http.expectOne(`${API}/aluno/perfil`).flush(null);
     semFaculdade();
     expect(component).toBeTruthy();
+  });
+
+  it('troca a senha só com a senha atual e explica quando ela não confere', () => {
+    perfil(false);
+    semFaculdade();
+    const avisar = spyOn(TestBed.inject(NotificationService), 'error');
+    component.senha.setValue({ atual: '', password: 'nova-senha-segura', confirmation: 'nova-senha-segura' });
+    component.alterarSenha();
+    http.expectNone(`${API}/professor/updatePassword`);
+    component.senha.controls.atual.setValue('senha-antiga');
+    component.alterarSenha();
+    const pedido = http.expectOne(`${API}/professor/updatePassword`);
+    expect(pedido.request.body).toEqual({ senhaAtual: 'senha-antiga', novaSenha: 'nova-senha-segura' });
+    pedido.flush(null, { status: 400, statusText: 'Bad Request' });
+    expect(avisar.calls.mostRecent().args[0]).toContain('senha atual');
   });
 
   it('sai dos rankings e explica o que muda', () => {

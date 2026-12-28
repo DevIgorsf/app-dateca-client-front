@@ -75,7 +75,7 @@
                 <div class="trilha" aria-hidden="true"><div class="barra" [style.width.%]="barra()"></div></div>
               }
               @for (imagem of imagens(); track $index) { <img [src]="imagem" alt="Imagem da questão" /> }
-              <p class="enunciado">{{ q.statement }}</p>
+              <p class="enunciado">{{ q.statement | textoCorrido }}</p>
               <div class="alternativas">
                 @for (opcao of opcoes(); track opcao.letter) {
                   <button type="button" class="alternativa"
@@ -85,7 +85,7 @@
                     [disabled]="d.fase !== 'PERGUNTA' || !!d.minhaResposta || fachada.enviando()"
                     (click)="fachada.responder(opcao.letter)">
                     <span class="letra">{{ opcao.letter }}</span>
-                    <span>{{ opcao.text }}
+                    <span>{{ opcao.text | textoCorrido }}
                       @for (imagem of opcao.images; track $index) { <img [src]="imagem" [alt]="'Figura da alternativa ' + opcao.letter" /> }
                     </span>
                   </button>

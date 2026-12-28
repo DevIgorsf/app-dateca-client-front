@@ -1,13 +1,13 @@
 @if (questao().sharedText; as base) {
   @if (grupoAnterior() !== base.groupId) {
-    <section class="texto-base"><strong>Texto-base</strong><p>{{ base.text }}</p></section>
+    <section class="texto-base"><strong>Texto-base</strong><p>{{ base.text | textoCorrido }}</p></section>
   }
 }
 <fieldset class="questao" [disabled]="desabilitada()"
   [class.questao--certa]="correcao()?.correta === true" [class.questao--errada]="correcao()?.correta === false">
   <legend>Questão {{ numero() }}</legend>
   @if (detalhe()) { <p class="questao__detalhe">{{ detalhe() }}</p> }
-  <p class="questao__enunciado">{{ pergunta() }}</p>
+  <p class="questao__enunciado">{{ pergunta() | textoCorrido }}</p>
   @for (imagem of questao().imagens; track $index) {
     <img [src]="imagem" [alt]="'Figura ' + ($index + 1) + ' da questão ' + numero()">
   }
@@ -17,7 +17,7 @@
       <input type="radio" [name]="questao().id" [checked]="escolha() === alternativa.letra"
         (change)="marcar.emit(alternativa.letra)">
       <strong>{{ alternativa.letra }}</strong>
-      <span>{{ alternativa.texto }}
+      <span>{{ alternativa.texto | textoCorrido }}
         @for (url of questao().imagensAlternativas?.[alternativa.letra]; track $index) {
           <img [src]="url" [alt]="'Figura ' + ($index + 1) + ' da alternativa ' + alternativa.letra">
         }

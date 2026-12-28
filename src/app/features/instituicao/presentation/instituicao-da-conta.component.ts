@@ -51,7 +51,7 @@ import { PAPEIS, textoDoAcesso } from '../domain/instituicao';
     article { margin-top:.75rem; padding-top:.75rem; border-top:1px solid #8999b533 }
     small { display:block; opacity:.85 }
     .acoes { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem }
-    button { padding:.5rem 1rem; border-radius:10px; border:1px solid #498ef8; background:#498ef8; color:#fff; font:inherit; cursor:pointer }
+    button { padding:.5rem 1rem; border-radius:10px; border:1px solid #1f66d6; background:#1f66d6; color:#fff; font:inherit; cursor:pointer }
     button.secundario { background:transparent; color:inherit }
     button.perigo { border-color:#b3261e; background:#b3261e }
     button:disabled { opacity:.55; cursor:default }

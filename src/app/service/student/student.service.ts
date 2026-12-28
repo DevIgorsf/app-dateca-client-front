@@ -43,8 +43,8 @@ export class StudentService {
     return this.http.put<void>(`${API}/aluno/ranking`, { aparecer });
   }
 
-  updatePassword(password: string) {
+  updatePassword(senhaAtual: string, novaSenha: string) {
     // A API identifica a conta pelo usuário autenticado.
-    return this.http.post<void>(`${API}/professor/updatePassword`, password);
+    return this.http.post<void>(`${API}/professor/updatePassword`, { senhaAtual, novaSenha });
   }
 }

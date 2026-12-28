@@ -1,34 +1,36 @@
-@if (celular && !collapsed) {
-  <div class="sidebar__fundo" (click)="toggle()" aria-hidden="true"></div>
+@if (menu.celular() && !menu.recolhido()) {
+  <div class="sidebar__fundo" (click)="menu.fechar()" aria-hidden="true"></div>
 }
-<aside class="sidebar" [class.sidebar--collapsed]="collapsed" [class.sidebar--gaveta]="celular">
+@if (!menu.escondido()) {
+<aside class="sidebar" [class.sidebar--collapsed]="menu.recolhido()" [class.sidebar--gaveta]="menu.celular()">
   <div class="sidebar__brand">
     <a class="sidebar__brand-link" routerLink="/client/dashboard">
       <img class="sidebar__logo" src="assets/images/DATECA.png" alt="DATECA">
-      @if (!collapsed) {
+      @if (!menu.recolhido()) {
         <span class="sidebar__brand-name">DATECA</span>
       }
     </a>
     <button
       type="button"
       class="sidebar__toggle"
-      (click)="toggle()"
-      [attr.aria-label]="collapsed ? 'Expandir menu' : 'Recolher menu'"
-      [matTooltip]="collapsed ? 'Expandir menu' : 'Recolher menu'"
+      (click)="menu.alternar()"
+      [attr.aria-label]="menu.recolhido() ? 'Expandir menu' : 'Recolher menu'"
+      [matTooltip]="menu.recolhido() ? 'Expandir menu' : 'Recolher menu'"
       matTooltipPosition="right">
-      <mat-icon aria-hidden="false" [fontIcon]="collapsed ? 'chevron_right' : 'chevron_left'"></mat-icon>
+      <mat-icon aria-hidden="true" [fontIcon]="menu.recolhido() ? 'chevron_right' : 'chevron_left'"></mat-icon>
     </button>
   </div>
 
-  <nav class="sidebar__nav">
+  <nav class="sidebar__nav" aria-label="Menu principal">
     <a
       class="sidebar__link"
       routerLink="/client/dashboard"
       routerLinkActive="sidebar__link--active"
-      [matTooltip]="collapsed ? 'Dashboard' : ''"
+      aria-label="Dashboard"
+      [matTooltip]="menu.recolhido() ? 'Dashboard' : ''"
       matTooltipPosition="right">
-      <mat-icon aria-hidden="false" fontIcon="dashboard"></mat-icon>
-      @if (!collapsed) {
+      <mat-icon aria-hidden="true" fontIcon="dashboard"></mat-icon>
+      @if (!menu.recolhido()) {
         <span>Dashboard</span>
       }
     </a>
@@ -37,24 +39,25 @@
       class="sidebar__link"
       routerLink="/client/quizz"
       routerLinkActive="sidebar__link--active"
-      [matTooltip]="collapsed ? 'Quiz' : ''"
+      aria-label="Quiz"
+      [matTooltip]="menu.recolhido() ? 'Quiz' : ''"
       matTooltipPosition="right">
-      <mat-icon aria-hidden="false" fontIcon="quiz"></mat-icon>
-      @if (!collapsed) {
+      <mat-icon aria-hidden="true" fontIcon="quiz"></mat-icon>
+      @if (!menu.recolhido()) {
         <span>Quiz</span>
       }
     </a>
 
     @if (comoAluno((usuario$ | async)?.role)) {
       <a class="sidebar__link" routerLink="/client/turmas" routerLinkActive="sidebar__link--active"
-         aria-label="Minhas turmas" [matTooltip]="collapsed ? 'Minhas turmas' : ''" matTooltipPosition="right">
+         aria-label="Minhas turmas" [matTooltip]="menu.recolhido() ? 'Minhas turmas' : ''" matTooltipPosition="right">
         <mat-icon aria-hidden="true" fontIcon="groups"></mat-icon>
-        @if (!collapsed) { <span>Minhas turmas</span> }
+        @if (!menu.recolhido()) { <span>Minhas turmas</span> }
       </a>
       <a class="sidebar__link" routerLink="/client/revisoes" routerLinkActive="sidebar__link--active"
-         aria-label="Correções" [matTooltip]="collapsed ? 'Correções' : ''" matTooltipPosition="right">
+         aria-label="Correções" [matTooltip]="menu.recolhido() ? 'Correções' : ''" matTooltipPosition="right">
         <mat-icon aria-hidden="true" fontIcon="fact_check"></mat-icon>
-        @if (!collapsed) { <span>Correções</span> }
+        @if (!menu.recolhido()) { <span>Correções</span> }
       </a>
     }
 
@@ -63,10 +66,11 @@
       routerLink="/client/provas"
       routerLinkActive="sidebar__link--active"
       [routerLinkActiveOptions]="{exact: true}"
-      [matTooltip]="collapsed ? 'Minhas Provas' : ''"
+      aria-label="Minhas Provas"
+      [matTooltip]="menu.recolhido() ? 'Minhas Provas' : ''"
       matTooltipPosition="right">
-      <mat-icon aria-hidden="false" fontIcon="assignment"></mat-icon>
-      @if (!collapsed) {
+      <mat-icon aria-hidden="true" fontIcon="assignment"></mat-icon>
+      @if (!menu.recolhido()) {
         <span>Minhas Provas</span>
       }
     </a>
@@ -75,10 +79,11 @@
       class="sidebar__link"
       routerLink="/client/provas/criar"
       routerLinkActive="sidebar__link--active"
-      [matTooltip]="collapsed ? 'Criar Prova' : ''"
+      aria-label="Criar Prova"
+      [matTooltip]="menu.recolhido() ? 'Criar Prova' : ''"
       matTooltipPosition="right">
-      <mat-icon aria-hidden="false" fontIcon="add_circle"></mat-icon>
-      @if (!collapsed) {
+      <mat-icon aria-hidden="true" fontIcon="add_circle"></mat-icon>
+      @if (!menu.recolhido()) {
         <span>Criar Prova</span>
       }
     </a>
@@ -87,10 +92,11 @@
       class="sidebar__link"
       routerLink="/client/adicionar"
       routerLinkActive="sidebar__link--active"
-      [matTooltip]="collapsed ? 'Adicionar amigo' : ''"
+      aria-label="Adicionar amigo"
+      [matTooltip]="menu.recolhido() ? 'Adicionar amigo' : ''"
       matTooltipPosition="right">
-      <mat-icon aria-hidden="false" fontIcon="person_add"></mat-icon>
-      @if (!collapsed) {
+      <mat-icon aria-hidden="true" fontIcon="person_add"></mat-icon>
+      @if (!menu.recolhido()) {
         <span>Adicionar amigo</span>
       }
     </a>
@@ -99,10 +105,11 @@
       class="sidebar__link"
       routerLink="/client/pontuacao"
       routerLinkActive="sidebar__link--active"
-      [matTooltip]="collapsed ? 'Ranking' : ''"
+      aria-label="Ranking"
+      [matTooltip]="menu.recolhido() ? 'Ranking' : ''"
       matTooltipPosition="right">
-      <mat-icon aria-hidden="false" fontIcon="leaderboard"></mat-icon>
-      @if (!collapsed) {
+      <mat-icon aria-hidden="true" fontIcon="leaderboard"></mat-icon>
+      @if (!menu.recolhido()) {
         <span>Ranking</span>
       }
     </a>
@@ -112,10 +119,11 @@
         class="sidebar__link"
         routerLink="/client/caderno"
         routerLinkActive="sidebar__link--active"
-        [matTooltip]="collapsed ? 'Caderno de erros' : ''"
+        aria-label="Caderno de erros"
+        [matTooltip]="menu.recolhido() ? 'Caderno de erros' : ''"
         matTooltipPosition="right">
-        <mat-icon aria-hidden="false" fontIcon="menu_book"></mat-icon>
-        @if (!collapsed) {
+        <mat-icon aria-hidden="true" fontIcon="menu_book"></mat-icon>
+        @if (!menu.recolhido()) {
           <span>Caderno de erros</span>
         }
       </a>
@@ -123,10 +131,11 @@
         class="sidebar__link"
         routerLink="/client/simulados"
         routerLinkActive="sidebar__link--active"
-        [matTooltip]="collapsed ? 'Simulados' : ''"
+        aria-label="Simulados"
+        [matTooltip]="menu.recolhido() ? 'Simulados' : ''"
         matTooltipPosition="right">
-        <mat-icon aria-hidden="false" fontIcon="timer"></mat-icon>
-        @if (!collapsed) {
+        <mat-icon aria-hidden="true" fontIcon="timer"></mat-icon>
+        @if (!menu.recolhido()) {
           <span>Simulados</span>
         }
       </a>
@@ -137,13 +146,15 @@
         class="sidebar__link"
         routerLink="/client/importacao"
         routerLinkActive="sidebar__link--active"
-        [matTooltip]="collapsed ? 'Importar Prova' : ''"
+        aria-label="Importar Prova"
+        [matTooltip]="menu.recolhido() ? 'Importar Prova' : ''"
         matTooltipPosition="right">
-        <mat-icon aria-hidden="false" fontIcon="upload_file"></mat-icon>
-        @if (!collapsed) {
+        <mat-icon aria-hidden="true" fontIcon="upload_file"></mat-icon>
+        @if (!menu.recolhido()) {
           <span>Importar Prova</span>
         }
       </a>
     }
   </nav>
 </aside>
+}

@@ -10,6 +10,7 @@ import { MatButton } from '@angular/material/button';
 import { MatMenuTrigger, MatMenu, MatMenuItem } from '@angular/material/menu';
 import { MatIcon } from '@angular/material/icon';
 import { AsyncPipe } from '@angular/common';
+import { MenuLateral } from '../sidebar/menu-lateral';
 
 @Component({
     selector: 'app-navbar',
@@ -28,6 +29,7 @@ export class NavbarComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
   readonly instalacao = inject(InstalacaoNavegador);
 
+  readonly menu = inject(MenuLateral);
   user$ = this.userService.retornaUsuario();
   readonly nome = this.studentService.nome;
 

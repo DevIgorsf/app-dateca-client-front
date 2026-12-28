@@ -12,6 +12,7 @@ import { FiltroSimulado, OpcaoSimulado } from 'src/app/interfaces/simulado';
 import { DISCIPLINAS, ProvaService } from 'src/app/service/prova/prova.service';
 import { formatarDataBr } from 'src/app/shared/utils/date.util';
 import { provaVisibilidadeLabel } from 'src/app/shared/utils/prova.util';
+import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 
 const ALTERNATIVAS: Array<'A' | 'B' | 'C' | 'D' | 'E'> = ['A', 'B', 'C', 'D', 'E'];
 const MAX_CAPA_BYTES = 5 * 1024 * 1024;
@@ -40,7 +41,7 @@ function origemDe(q: Pick<QuestaoDoBanco, 'banca' | 'ano'>): string {
 
 @Component({
   selector: 'app-criar-prova',
-  imports: [ReactiveFormsModule, RouterModule, MatCardModule, MatIconModule],
+  imports: [TextoCorridoPipe, ReactiveFormsModule, RouterModule, MatCardModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './criar-prova.component.html',
   styleUrls: ['./criar-prova.component.scss']

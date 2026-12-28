@@ -12,6 +12,19 @@
   margin-right: 20px;
 }
 
+.navbar__menu {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
 .navbar__acoes {
   display: flex;
   align-items: center;

@@ -45,7 +45,7 @@
 
 .ranking__row--you {
   background: #eaf3ff;
-  border-left: 3px solid rgb(0, 119, 255);
+  border-left: 3px solid rgb(0, 98, 214);
 }
 
 .ranking__position {
@@ -81,13 +81,13 @@
 }
 
 .ranking__row--you .ranking__name {
-  color: rgb(0, 119, 255);
+  color: rgb(0, 98, 214);
 }
 
 .ranking__points {
   font-weight: 700;
   font-size: .8rem;
-  color: #00a854;
+  color: #007a3d;
   background: #e6f7ec;
   padding: 4px 12px;
   border-radius: 999px;
@@ -98,7 +98,7 @@
 .ranking__empty {
   text-align: center;
   padding: 32px 0;
-  color: #888;
+  color: #5f6673;
 }
 
 @media (max-width: 640px) {

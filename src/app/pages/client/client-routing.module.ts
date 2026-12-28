@@ -59,6 +59,7 @@ const routes: Routes = [
       },
       {
         path: 'dashboard',
+        title: 'DATECA | Início',
         component: DashboardComponent,
       },
       {
@@ -73,81 +74,93 @@ const routes: Routes = [
       },
       {
         path: 'perfil',
+        title: 'DATECA | Meu perfil',
         component: ProfileComponent,
       },
       {
         path: 'quizz',
+        title: 'DATECA | Quiz',
         component: QuestionComponent,
       },
       {
         path: 'quizz/resposta',
+        title: 'DATECA | Resultado do quiz',
         component: QuestionRespostaComponent,
       },
       {
         path: 'adicionar',
+        title: 'DATECA | Amigos',
         component: AdicionarComponent,
       },
       {
         path: 'pontuacao',
+        title: 'DATECA | Ranking',
         component: PontuacaoComponent,
       },
       {
         path: 'evolucao',
-        title: 'Dateca | Minha evolução',
+        title: 'DATECA | Minha evolução',
         loadComponent: () => import('./evolucao/evolucao.component').then(m => m.EvolucaoComponent),
       },
       {
         path: 'caderno',
-        title: 'Dateca | Caderno de erros',
+        title: 'DATECA | Caderno de erros',
         loadComponent: () => import('./caderno/caderno.component').then(m => m.CadernoComponent),
       },
       {
         path: 'caderno/revisar',
-        title: 'Dateca | Revisões de hoje',
+        title: 'DATECA | Revisões de hoje',
         loadComponent: () => import('./caderno/revisao.component').then(m => m.RevisaoComponent),
       },
       {
         path: 'progresso',
-        title: 'Dateca | Meu progresso',
+        title: 'DATECA | Meu progresso',
         loadComponent: () => import('./progresso/progresso.component').then(m => m.ProgressoComponent),
       },
       {
         path: 'simulados',
-        title: 'Dateca | Simulados',
+        title: 'DATECA | Simulados',
         loadComponent: () => import('./simulados/simulados.component').then(m => m.SimuladosComponent),
       },
       {
         path: 'simulados/:id',
-        title: 'Dateca | Simulado',
+        title: 'DATECA | Simulado',
         loadComponent: () => import('./simulados/simulado.component').then(m => m.SimuladoComponent),
       },
       {
         path: 'provas',
+        title: 'DATECA | Minhas provas',
         component: MinhasProvasComponent,
       },
       {
         path: 'provas/disponiveis',
+        title: 'DATECA | Provas disponíveis',
         component: MinhasProvasComponent,
         data: { publicas: true },
       },
       {
         path: 'provas/responder/:id',
+        title: 'DATECA | Responder prova',
         loadComponent: () => import('../../features/prova/presentation/responder-prova.component').then(m => m.ResponderProvaComponent),
       },
       {
         path: 'provas/criar',
+        title: 'DATECA | Nova prova',
         component: NovaProvaComponent,
       },
       {
         path: 'provas/criar/manual',
+        title: 'DATECA | Criar prova',
         component: CriarProvaComponent,
       },
       {
         path: 'provas/editar/:id',
+        title: 'DATECA | Editar prova',
         component: CriarProvaComponent,
       },
       {
         path: 'provas/visualizar/:id',
+        title: 'DATECA | Prova',
         component: VisualizarProvaComponent,
       },
       {
@@ -159,6 +172,11 @@ const routes: Routes = [
         path: 'importacao/:jobId/revisao',
         canActivate: [abrirPainel],
         children: [],
+      },
+      {
+        path: '**',
+        title: 'DATECA | Página não encontrada',
+        loadComponent: () => import('../nao-encontrada/nao-encontrada.component').then(m => m.NaoEncontradaComponent),
       },
     ]
   },

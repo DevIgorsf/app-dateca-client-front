@@ -78,7 +78,7 @@
         <a class="dashboard__panel-link" routerLink="/client/pontuacao">Ver tudo</a>
       </div>
       <mat-card-content>
-        @for (entry of rankingStudents; track entry) {
+        @for (entry of rankingStudents; track $index) {
           <div
             class="dashboard__row"
             [class.dashboard__row--you]="entry.isCurrentUser">

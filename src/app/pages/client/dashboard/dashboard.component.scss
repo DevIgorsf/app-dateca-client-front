@@ -62,22 +62,22 @@
 
 .action-card--quiz .action-card__icon {
   background: #e8f8ee;
-  color: #1aa053;
+  color: #007a3d;
 }
 
 .action-card--provas .action-card__icon {
   background: #fff8e1;
-  color: #c9a227;
+  color: #8a6d00;
 }
 
 .action-card--adicionar .action-card__icon {
   background: #fdecea;
-  color: #e53935;
+  color: #c62828;
 }
 
 .action-card--pontuacao .action-card__icon {
   background: #e3f2fd;
-  color: #1e88e5;
+  color: #1565c0;
 }
 
 .dashboard__progresso {
@@ -124,7 +124,7 @@
 
 .dashboard__panel-link {
   font-size: .8rem;
-  color: rgb(0, 119, 255);
+  color: rgb(0, 98, 214);
   text-decoration: none;
   font-weight: 600;
 
@@ -148,7 +148,7 @@
 
 .dashboard__row--you {
   background: #eaf3ff;
-  border-left: 3px solid rgb(0, 119, 255);
+  border-left: 3px solid rgb(0, 98, 214);
 }
 
 .dashboard__position {
@@ -182,13 +182,13 @@
 }
 
 .dashboard__row--you .dashboard__name {
-  color: rgb(0, 119, 255);
+  color: rgb(0, 98, 214);
 }
 
 .dashboard__points {
   font-weight: 700;
   font-size: .75rem;
-  color: #00a854;
+  color: #007a3d;
   background: #e6f7ec;
   padding: 3px 10px;
   border-radius: 999px;
@@ -198,7 +198,7 @@
 
 .dashboard__empty {
   text-align: center;
-  color: #888;
+  color: #5f6673;
   padding: 24px 0;
 }
 
@@ -208,7 +208,13 @@
   }
 
   .dashboard__actions {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .action-card {
+    gap: 10px;
+    padding: 14px;
   }
 }
 

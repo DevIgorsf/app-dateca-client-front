@@ -1,5 +1,5 @@
 <app-auth-layout>
-  <section class="login">
+  <main class="login">
     <aside class="login__brand">
       <img class="login__img" src="assets/images/logo-dateca-background-white.jpg" alt="Logo da Dateca" />
     </aside>
@@ -7,6 +7,7 @@
     <form class="login__form" (ngSubmit)="logIn()" #loginForm="ngForm">
       <h1 class="login__title">Faça o seu login</h1>
       <p class="login__subtitle">Área do estudante · <a routerLink="/cadastro">Criar uma conta</a></p>
+      @if (aviso) { <p class="login__aviso" role="status">{{ aviso }}</p> }
 
       <div class="login__field">
         <label class="login-label" for="login">Login</label>
@@ -51,5 +52,5 @@
         Entrar
       </button>
     </form>
-  </section>
+  </main>
 </app-auth-layout>

@@ -1,4 +1,4 @@
-<main class="pagina">
+<div class="pagina">
   <h1>Meu progresso</h1>
 
   @if (progresso(); as p) {
@@ -21,7 +21,7 @@
           <label for="nova-meta">Questões por semana</label>
           <input id="nova-meta" name="novaMeta" type="number" [min]="metaMinima" [max]="metaMaxima"
             [(ngModel)]="novaMeta" required>
-          <button mat-flat-button type="submit" [disabled]="salvandoMeta()">Salvar</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="salvandoMeta()">Salvar</button>
           <button mat-button type="button" (click)="editandoMeta.set(false)">Cancelar</button>
           @if (erroMeta()) { <p class="erro" role="alert">{{ erroMeta() }}</p> }
         </form>
@@ -61,4 +61,4 @@
     <p role="alert">{{ erro() }}</p>
     <button mat-stroked-button (click)="carregar()">Tentar de novo</button>
   }
-</main>
+</div>

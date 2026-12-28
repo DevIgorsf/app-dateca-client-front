@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -31,7 +31,13 @@ export class SimuladosComponent {
   private readonly service = inject(SimuladoService);
   private readonly router = inject(Router);
 
-  readonly quantidades = QUANTIDADES;
+  /** Só o que o recorte alcança. A última opção leva todas. */
+  readonly quantidades = computed(() => {
+    const disponiveis = this.opcoes()?.questoesDisponiveis ?? 0;
+    if (!disponiveis) return QUANTIDADES;
+    const maior = Math.min(disponiveis, QUANTIDADES[QUANTIDADES.length - 1]);
+    return [...QUANTIDADES.filter(q => q < maior), maior];
+  });
   readonly duracoes = DURACOES;
   readonly opcoes = signal<OpcoesSimulado | null>(null);
   readonly historico = signal<SimuladoResumo[] | null>(null);
@@ -49,6 +55,9 @@ export class SimuladosComponent {
   filtro: FiltroSimulado = { ...SEM_FILTRO };
   quantidade = 10;
   duracaoMinutos: number | null = 20;
+  /** O que o aluno pediu, para voltar a valer quando o recorte tiver questões bastantes. */
+  private quantidadePedida = 10;
+  private escolheuDuracao = false;
 
   /** Só a consulta mais recente vale: trocar de filtro cancela a anterior. */
   private readonly consulta = new Subject<void>();
@@ -65,6 +74,7 @@ export class SimuladosComponent {
     ).subscribe(opcoes => {
       this.consultando.set(false);
       this.opcoes.set(opcoes);
+      this.ajustarQuantidade();
     });
     this.carregarOpcoes();
     this.service.listar().subscribe({
@@ -115,6 +125,25 @@ export class SimuladosComponent {
           : 'Não foi possível montar o simulado. Tente novamente.');
       },
     });
+  }
+
+  mudarQuantidade(quantidade: number): void {
+    this.quantidadePedida = quantidade;
+    this.ajustarQuantidade();
+  }
+
+  mudarDuracao(minutos: number | null): void {
+    this.duracaoMinutos = minutos;
+    this.escolheuDuracao = true;
+  }
+
+  /** Enquanto o aluno não escolher o tempo, são cerca de 2 minutos por questão. */
+  private ajustarQuantidade(): void {
+    const opcoes = this.quantidades();
+    this.quantidade = [...opcoes].reverse().find(q => q <= this.quantidadePedida) ?? opcoes[0];
+    if (!this.escolheuDuracao) {
+      this.duracaoMinutos = DURACOES.find(d => d !== null && d >= 2 * this.quantidade) ?? null;
+    }
   }
 
   tentarDeNovo(): void {

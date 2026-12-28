@@ -28,7 +28,7 @@
         <h2>Resultados da busca</h2>
       </div>
       <div class="adicionar__requests">
-        @for (user of searchResults; track user) {
+        @for (user of searchResults; track user.id) {
           <div class="request">
             <div class="request__avatar" [style.background]="getColor(user.name)">{{ getInitials(user.name) }}</div>
             <div class="request__info">
@@ -74,7 +74,7 @@
         <span class="adicionar__badge">{{ friendRequests.length }}</span>
       </div>
       <div class="adicionar__requests">
-        @for (request of friendRequests; track request) {
+        @for (request of friendRequests; track request.id) {
           <div class="request">
             <div class="request__avatar" [style.background]="getColor(request.requesterName)">{{ getInitials(request.requesterName) }}</div>
             <div class="request__info">
@@ -99,7 +99,7 @@
         <span class="adicionar__badge">{{ sentRequests.length }}</span>
       </div>
       <div class="adicionar__requests">
-        @for (request of sentRequests; track request) {
+        @for (request of sentRequests; track request.id) {
           <div class="request">
             <div class="request__avatar" [style.background]="getColor(request.receiverName)">{{ getInitials(request.receiverName) }}</div>
             <div class="request__info">
@@ -128,7 +128,7 @@
 
   @if (!loadingFriends) {
     <div class="friends-grid">
-      @for (friend of friends; track friend) {
+      @for (friend of friends; track friend.id) {
         <mat-card class="friend-card">
           <div class="friend-card__top">
             <div class="friend-card__avatar-wrap">

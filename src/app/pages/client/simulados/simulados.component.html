@@ -1,4 +1,4 @@
-<main class="simulados">
+<div class="simulados">
   <h1>Simulados</h1>
   <p class="simulados__intro">
     Treine com todo o banco oficial. Questões de provas que você ainda vai entregar ficam de fora até a entrega ou o
@@ -34,13 +34,15 @@
           </label>
           <label>
             Questões
-            <select name="quantidade" [(ngModel)]="quantidade">
-              @for (q of quantidades; track q) { <option [ngValue]="q">{{ q }}</option> }
+            <select name="quantidade" [ngModel]="quantidade" (ngModelChange)="mudarQuantidade($event)">
+              @for (q of quantidades(); track $index) {
+                <option [ngValue]="q">{{ q === o.questoesDisponiveis ? 'Todas (' + q + ')' : q }}</option>
+              }
             </select>
           </label>
           <label>
             Tempo
-            <select name="duracao" [(ngModel)]="duracaoMinutos">
+            <select name="duracao" [ngModel]="duracaoMinutos" (ngModelChange)="mudarDuracao($event)">
               @for (d of duracoes; track d) { <option [ngValue]="d">{{ duracaoLabel(d) }}</option> }
             </select>
           </label>
@@ -50,10 +52,9 @@
             Nenhuma questão com esses filtros.
           } @else {
             {{ o.questoesDisponiveis }} {{ o.questoesDisponiveis === 1 ? 'questão disponível' : 'questões disponíveis' }}.
-            @if (o.questoesDisponiveis > 1 && o.questoesDisponiveis < quantidade) { O simulado terá todas elas. }
           }
         </p>
-        <button mat-flat-button type="submit" [disabled]="criando() || consultando() || o.questoesDisponiveis === 0">
+        <button mat-flat-button color="primary" type="submit" [disabled]="criando() || consultando() || o.questoesDisponiveis === 0">
           {{ criando() ? 'Montando…' : 'Começar simulado' }}
         </button>
         @if (filtrado) { <button mat-button type="button" (click)="limpar()">Limpar filtros</button> }
@@ -94,4 +95,4 @@
       }
     }
   </section>
-</main>
+</div>

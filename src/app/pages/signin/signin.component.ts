@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { NotificationService } from 'src/app/service/notification.service';
 import { AuthService } from 'src/app/service/auth/auth.service';
+import { destinoLembrado, esquecerDestino, sessaoExpirou } from 'src/app/service/auth/destino';
 import { AuthLayoutComponent } from '../../shared/auth-layout/auth-layout.component';
 import { FormsModule } from '@angular/forms';
 import { MessageComponent } from '../../shared/message/message.component';
@@ -19,13 +20,21 @@ export class SigninComponent {
   private readonly router = inject(Router);
   private readonly toastr = inject(NotificationService);
 
-  login = '';
+  /** Matrícula de quem acabou de criar a conta. */
+  private readonly matricula: unknown = history.state?.matricula;
+  readonly aviso = this.matricula ? 'Conta criada. Entre com a senha que você escolheu.'
+    : sessaoExpirou() ? 'Sua sessão expirou. Entre de novo para continuar.'
+    : destinoLembrado() ? 'Entre para abrir a página que você pediu.' : '';
+
+  login = typeof this.matricula === 'string' ? this.matricula : '';
   password = '';
 
   logIn() {
     this.authService.autenticar(this.login, this.password).subscribe({
       next: () => {
-        this.router.navigate(['client/dashboard']);
+        const destino = destinoLembrado() ?? '/client/dashboard';
+        esquecerDestino();
+        void this.router.navigateByUrl(destino);
       },
       error: (error) => {
         if (error.status === 429) {

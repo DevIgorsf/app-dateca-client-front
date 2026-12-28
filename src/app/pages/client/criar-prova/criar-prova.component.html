@@ -109,7 +109,7 @@
               </div>
               @if (resumoDoBanco(i); as r) {
                 <small class="banco-origem">{{ r.origem }}</small>
-                <p class="banco-enunciado">{{ r.enunciado }}</p>
+                <p class="banco-enunciado">{{ r.enunciado | textoCorrido }}</p>
                 <ol class="banco-alternativas" type="A">
                   @for (alt of r.alternativas; track $index) { @if (alt) { <li>{{ alt }}</li> } }
                 </ol>
@@ -187,7 +187,7 @@
                 <li class="banco__item">
                   <div>
                     <small class="banco-origem">{{ item.banca || 'Banco DATECA' }}{{ item.ano ? ' · ' + item.ano : '' }} · {{ item.especialidade || item.disciplina }}{{ item.assunto ? ' · ' + item.assunto : '' }}</small>
-                    <p class="banco-enunciado banco-enunciado--curto">{{ item.enunciado }}</p>
+                    <p class="banco-enunciado banco-enunciado--curto">{{ item.enunciado | textoCorrido }}</p>
                   </div>
                   <button type="button" class="banco__adicionar" [disabled]="jaEscolhida(item.id)" (click)="adicionarDoBanco(item)">
                     {{ jaEscolhida(item.id) ? 'Adicionada' : 'Adicionar' }}

@@ -9,6 +9,7 @@ import { environment } from 'src/environments/environment';
 import { routes } from 'src/app/app-routing.module';
 import { TentativaCliente } from 'src/app/features/prova/infrastructure/tentativa.cliente';
 import { AuthInterceptor } from 'src/app/service/auth/auth.interceptor';
+import { destinoLembrado, esquecerDestino, sessaoExpirou } from 'src/app/service/auth/destino';
 import { NotificationService } from 'src/app/service/notification.service';
 
 const api = environment.ApiUrl;
@@ -39,15 +40,44 @@ describe('Rotas de turmas e prova com a guarda e o interceptor reais', () => {
     return router.url;
   }
   const passo = () => new Promise(r => setTimeout(r));
-  const sair = () => { sessionStorage.removeItem('token'); sessionStorage.removeItem('refreshToken'); };
+  const sair = () => { sessionStorage.removeItem('token'); sessionStorage.removeItem('refreshToken'); esquecerDestino(); };
   beforeEach(sair);
   afterEach(sair);
 
   it('visitante não abre turmas nem prova', async () => {
-    expect(await navegar('/client/turmas', false)).toBe('/');
+    expect(await navegar('/client/turmas', false)).toBe('/login');
+    expect(destinoLembrado()).toBe('/client/turmas');
+    expect(sessaoExpirou()).toBeFalse();
     TestBed.resetTestingModule();
-    expect(await navegar('/client/provas/responder/p1', false)).toBe('/');
+    expect(await navegar('/client/provas/responder/p1', false)).toBe('/login');
     expect(http.match(r => r.url.includes('/prova/') || r.url.includes('/turmas'))).toEqual([]);
+  });
+
+  it('sessão vencida leva ao login com aviso e volta à página pedida depois de entrar', async () => {
+    expect(await navegar('/client/simulados?x=1', true, -10)).toBe('/login');
+    expect(sessaoExpirou()).toBeTrue();
+    const tela = document.querySelector('app-signin') as HTMLElement;
+    expect(tela.textContent).toContain('Sua sessão expirou. Entre de novo para continuar.');
+    const campos = tela.querySelectorAll('input');
+    ['20260001', 'senha'].forEach((valor, i) => { campos[i].value = valor; campos[i].dispatchEvent(new Event('input')); });
+    tela.querySelector('form')!.dispatchEvent(new Event('submit'));
+    const dados = { sub: '20260001', role: 'STUDENT', exp: Math.floor(Date.now() / 1000) + 3600 };
+    http.expectOne(api + '/login').flush({ token: 'h.' + btoa(JSON.stringify(dados)) + '.s', refreshToken: 'r1' });
+    await new Promise(r => setTimeout(r, 200));
+    expect(router.url).toBe('/client/simulados?x=1');
+    expect(destinoLembrado()).toBeNull();
+    http.match(() => true);
+  });
+
+  it('endereço inexistente mostra a página 404 dentro e fora da área do aluno', async () => {
+    expect(await navegar('/rota-inexistente-xyz', false)).toBe('/rota-inexistente-xyz');
+    expect(document.querySelector('app-nao-encontrada')?.textContent).toContain('Página não encontrada');
+    expect(document.querySelector('app-nao-encontrada')?.getAttribute('role')).toBe('main');
+    TestBed.resetTestingModule();
+    expect(await navegar('/client/rota-xyz')).toBe('/client/rota-xyz');
+    expect(document.querySelector('app-client app-nao-encontrada')?.textContent).toContain('Voltar ao início');
+    expect(document.querySelectorAll('main, [role=main]').length).toBe(1);
+    http.match(() => true);
   });
 
   it('aluno abre as duas telas nos endereços atuais', async () => {

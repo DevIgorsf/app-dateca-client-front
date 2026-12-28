@@ -16,6 +16,8 @@ import {
 } from './evolucao-grafico';
 
 const TOPICOS_INICIAIS = 9;
+/** Respostas para um tópico poder virar ponto fraco (mesmo valor do backend). */
+const MINIMO_POR_TOPICO = 5;
 
 const TENDENCIAS: Record<Tendencia, { icone: string; rotulo: string }> = {
   SUBINDO: { icone: 'trending_up', rotulo: 'Subindo' },
@@ -55,6 +57,8 @@ export class EvolucaoComponent {
     return this.mostrarTodos() ? topicos : topicos.slice(0, TOPICOS_INICIAIS);
   });
   readonly ocultos = computed(() => this.filtrados().length - this.topicosVisiveis().length);
+  /** Sem nenhum tópico com respostas bastantes, não dá para dizer que está tudo bem. */
+  readonly avaliavel = computed(() => (this.evolucao()?.topicos ?? []).some(t => t.total >= MINIMO_POR_TOPICO));
   /** Recalculado só quando os dados mudam, não a cada detecção de mudanças. */
   readonly graficos = computed(() =>
     new Map((this.evolucao()?.topicos ?? []).map(t => [t.topico, graficoDoTopico(t)] as const)));

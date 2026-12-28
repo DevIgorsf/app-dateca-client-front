@@ -50,6 +50,19 @@ describe('EvolucaoComponent', () => {
     http.verify();
   });
 
+  it('separa os brancos e não elogia quem ainda respondeu pouco', () => {
+    const fixture = TestBed.createComponent(EvolucaoComponent);
+    TestBed.inject(HttpTestingController).expectOne(api + '?semanas=12').flush({
+      ...evolucao, totais: { respondidas: 1, acertos: 0, taxa: 0, emBranco: 75 },
+      topicos: [{ ...evolucao.topicos[0], total: 1, acertos: 0, taxa: 0 }], pontosFracos: [],
+    });
+    fixture.detectChanges();
+    const texto = fixture.nativeElement.textContent as string;
+    expect(texto).toContain('75 em branco, fora da taxa');
+    expect(texto).toContain('Ainda faltam respostas para avaliar seus tópicos.');
+    expect(texto).not.toContain('Continue assim');
+  });
+
   it('não desenha ponto em semana sem respostas e traceja o trecho que a atravessa', () => {
     const grafico = graficoDoTopico(evolucao.topicos[0]);
     const serie = grafico.data.datasets[0];

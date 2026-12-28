@@ -18,13 +18,13 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgb(0, 119, 255);
+  background: rgb(0, 98, 214);
   color: #fff;
   text-decoration: none;
   flex-shrink: 0;
 
   &:hover {
-    background: rgb(0, 96, 204);
+    background: rgb(0, 80, 176);
   }
 }
 
@@ -94,7 +94,7 @@
 .info-item__label {
   font-size: .72rem;
   font-weight: 700;
-  color: #9aa0a6;
+  color: #5f6673;
   text-transform: uppercase;
   letter-spacing: .04em;
 }
@@ -173,7 +173,7 @@
 }
 
 .ranking-prova__row--you .ranking-prova__name {
-  color: rgb(0, 96, 204);
+  color: rgb(0, 80, 176);
 }
 
 .ranking-prova__acertos {
@@ -186,14 +186,14 @@
     margin-left: 4px;
     font-weight: 500;
     font-size: .72rem;
-    color: #9aa0a6;
+    color: #5f6673;
   }
 }
 
 .ranking-prova__empty {
   padding: 24px 8px;
   text-align: center;
-  color: #888;
+  color: #5f6673;
 }
 
 .question-view {
@@ -204,7 +204,7 @@
 
 .question-view__header {
   font-weight: 700;
-  color: #888;
+  color: #5f6673;
   font-size: .8rem;
   margin-bottom: 8px;
 }
@@ -226,7 +226,7 @@
 
   mat-icon {
     margin-left: auto;
-    color: #00a854;
+    color: #007a3d;
     font-size: 18px;
     width: 18px;
     height: 18px;
@@ -254,7 +254,7 @@
 }
 
 .question-view__alt--correct .question-view__alt-label {
-  background: #00a854;
+  background: #007a3d;
   color: #fff;
 }
 

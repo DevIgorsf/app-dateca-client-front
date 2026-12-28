@@ -1,4 +1,4 @@
-<main class="caderno">
+<div class="caderno">
   <h1>Caderno de erros</h1>
   <p class="caderno__intro">
     Os erros são agrupados pela classificação atual. Toda questão que você erra em provas, simulados e no quiz entra aqui e volta para revisão em intervalos
@@ -17,7 +17,7 @@
         <span class="kpi__valor">{{ c.paraHoje }}</span>
         <span class="kpi__rotulo">para revisar hoje</span>
         @if (c.paraHoje > 0) {
-          <a mat-flat-button routerLink="/client/caderno/revisar">Revisar agora</a>
+          <a mat-flat-button color="primary" routerLink="/client/caderno/revisar">Revisar agora</a>
         }
       </div>
       <div class="kpi">
@@ -73,4 +73,4 @@
     <p role="alert">{{ erro() }}</p>
     <button mat-stroked-button (click)="carregar()">Tentar de novo</button>
   }
-</main>
+</div>

@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { alternatives } from 'src/app/interfaces/questionMultipleChoice';
 import { QuestaoDoDiaFachada } from '../application/questao-do-dia.fachada';
+import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 
 /** Cartão do início: responder a questão do dia ou ver a correção. Some quando não há questão. */
 @Component({
+  imports: [TextoCorridoPipe],
   selector: 'app-questao-do-dia',
   providers: [QuestaoDoDiaFachada],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,7 +20,7 @@ import { QuestaoDoDiaFachada } from '../application/questao-do-dia.fachada';
           @for (imagem of imagens(); track $index) {
             <img [src]="imagem" alt="Imagem da questão" />
           }
-          <p class="enunciado">{{ q.statement }}</p>
+          <p class="enunciado">{{ q.statement | textoCorrido }}</p>
           <fieldset [disabled]="!!d.resposta || fachada.enviando()">
             <legend>Alternativas</legend>
             @for (opcao of opcoes(); track opcao.letter) {
@@ -27,7 +29,7 @@ import { QuestaoDoDiaFachada } from '../application/questao-do-dia.fachada';
                 <input type="radio" name="questao-do-dia" [value]="opcao.letter"
                   [checked]="(d.resposta?.answer ?? escolha()) === opcao.letter" (change)="escolha.set(opcao.letter)" />
                 <span class="letra">{{ opcao.letter }}</span>
-                <span>{{ opcao.text }}
+                <span>{{ opcao.text | textoCorrido }}
                   @for (imagem of opcao.images; track $index) {
                     <img [src]="imagem" [alt]="'Figura da alternativa ' + opcao.letter" />
                   }
@@ -67,7 +69,7 @@ import { QuestaoDoDiaFachada } from '../application/questao-do-dia.fachada';
     .resultado { font-weight:600; margin:.75rem 0 .25rem; color:#b3261e }
     .resultado.acertou { color:#1f7a4d }
     .comentario { margin:.25rem 0 0; white-space:pre-line }
-    button { margin-top:.75rem; padding:.5rem 1.1rem; border-radius:10px; border:1px solid #498ef8; background:#498ef8; color:#fff; font:inherit; cursor:pointer }
+    button { margin-top:.75rem; padding:.5rem 1.1rem; border-radius:10px; border:1px solid #1f66d6; background:#1f66d6; color:#fff; font:inherit; cursor:pointer }
     button:disabled { opacity:.55; cursor:default }
   `,
 })

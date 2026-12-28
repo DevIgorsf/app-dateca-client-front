@@ -1,6 +1,12 @@
 <header class="navbar">
-  <nav class="navbar__navegacao">
-    <a type="button" routerLink="/client/dashboard">
+  <nav class="navbar__navegacao" aria-label="Conta">
+    @if (menu.celular()) {
+      <button type="button" class="navbar__menu" aria-label="Abrir menu" [attr.aria-expanded]="!menu.recolhido()"
+        (click)="menu.alternar()">
+        <mat-icon aria-hidden="true" fontIcon="menu"></mat-icon>
+      </button>
+    }
+    <a routerLink="/client/dashboard">
       <div class="nav-logo">
         <img src="assets/images/DATECA.png" alt="DATECA">
       </div>

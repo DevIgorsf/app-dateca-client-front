@@ -5,6 +5,7 @@ import { environment } from 'src/environments/environment';
 import { Injector, Injectable, inject } from '@angular/core';
 import { User } from './../../interfaces/user';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
+import { anotarSessaoExpirada } from './destino';
 import { TokenService } from './token.service';
 import { jwtDecode as jwt_decode } from 'jwt-decode';
 
@@ -75,6 +76,7 @@ export class UserService {
   }
 
   private expire() {
+    anotarSessaoExpirada();
     this.logout();
     void this.injector.get(Router).navigate(['/login']);
   }
@@ -127,6 +129,7 @@ export class UserService {
       this.salvaToken(token, sessionStorage.getItem('refreshToken') ?? undefined);
       return true;
     } catch {
+      anotarSessaoExpirada();
       this.logout();
       return false;
     }

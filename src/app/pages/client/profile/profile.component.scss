@@ -17,22 +17,11 @@
   margin-bottom: 1.5rem;
 }
 
-.theme {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  color: var(--app-text-muted);
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: var(--app-radius-sm);
-}
-
 button { cursor: pointer; }
 label { color: var(--app-text); }
 #registration { background: var(--app-surface-hover); color: var(--app-text-muted); }
 .control > mat-icon { height: 100%; pointer-events: none; }
-.control button mat-icon, .theme mat-icon, .retry mat-icon {
+.control button mat-icon, .retry mat-icon {
   font-size: 20px;
   line-height: 24px;
   vertical-align: middle;

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { ProvaAlternative, ProvaQuestaoAluno } from 'src/app/interfaces/prova';
+import { TextoCorridoPipe } from 'src/app/shared/utils/texto-corrido';
 
 export interface CorrecaoQuestao {
   correctAnswer: ProvaAlternative | null;
@@ -12,6 +13,7 @@ const LETRAS: ProvaAlternative[] = ['A', 'B', 'C', 'D', 'E'];
 /** Enunciado, figuras e alternativas de uma questão, com a correção quando houver. Usado em provas e simulados. */
 @Component({
   selector: 'app-questao-alternativas',
+  imports: [TextoCorridoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './questao-alternativas.component.html',
   styleUrl: './questao-alternativas.component.scss',

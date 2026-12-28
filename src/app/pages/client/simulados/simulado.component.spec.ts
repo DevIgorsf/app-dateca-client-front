@@ -35,6 +35,9 @@ describe('SimuladoComponent', () => {
       envioAutomatico: false, acertos: null, totalQuestoes: 1, questoes: [questao],
     });
     expect(component.escolhas()).toEqual({ q1: 'A' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Prova 1');
+    expect(fixture.nativeElement.textContent).withContext('o tópico daria uma dica').not.toContain('Aritmética');
 
     component.finalizar();
     const envio = http.expectOne(api + '/finalizar');

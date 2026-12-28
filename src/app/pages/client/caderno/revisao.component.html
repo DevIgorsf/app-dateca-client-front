@@ -1,4 +1,4 @@
-<main class="revisao">
+<div class="revisao">
   <a routerLink="/client/caderno">← Caderno de erros</a>
   <h1>Revisões de hoje</h1>
 
@@ -17,11 +17,11 @@
         <p class="revisao__retorno" role="status">
           <strong>{{ r.correta ? 'Acertou.' : 'Errou.' }}</strong> {{ mensagem(r) }}
         </p>
-        <button mat-flat-button (click)="proxima()">
+        <button mat-flat-button color="primary" (click)="proxima()">
           {{ indice() + 1 < lista.length ? 'Próxima questão' : 'Ver resumo' }}
         </button>
       } @else {
-        <button mat-flat-button (click)="responder()" [disabled]="!escolha() || enviando()">
+        <button mat-flat-button color="primary" (click)="responder()" [disabled]="!escolha() || enviando()">
           {{ enviando() ? 'Corrigindo…' : 'Responder' }}
         </button>
       }
@@ -30,10 +30,10 @@
         <h2>{{ acertos() }} de {{ respondidas() }} certas</h2>
         @if (totalHoje() > 0) {
           <p>Ainda há {{ totalHoje() }} para hoje.</p>
-          <button mat-flat-button (click)="carregar()">Continuar</button>
+          <button mat-flat-button color="primary" (click)="carregar()">Continuar</button>
         } @else {
           <p>Revisões de hoje concluídas. As próximas aparecem no painel quando vencerem.</p>
-          <a mat-flat-button routerLink="/client/caderno">Ver caderno</a>
+          <a mat-flat-button color="primary" routerLink="/client/caderno">Ver caderno</a>
         }
       </section>
     } @else {
@@ -47,4 +47,4 @@
     <p role="alert">{{ erro() }}</p>
     @if (!fila()) { <button mat-stroked-button (click)="carregar()">Tentar de novo</button> }
   }
-</main>
+</div>

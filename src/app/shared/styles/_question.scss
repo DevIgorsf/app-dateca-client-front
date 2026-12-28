@@ -17,13 +17,13 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgb(0, 119, 255);
+  background: rgb(0, 98, 214);
   color: #fff;
   text-decoration: none;
   flex-shrink: 0;
 
   &:hover {
-    background: rgb(0, 96, 204);
+    background: rgb(0, 80, 176);
   }
 }
 
@@ -154,7 +154,7 @@
 }
 
 .qpage__indicator--active {
-  background: rgb(0, 119, 255);
+  background: rgb(0, 98, 214);
   width: 20px;
   border-radius: 4px;
 }
@@ -204,12 +204,12 @@
 }
 
 .choice--selected {
-  border-color: rgb(0, 119, 255);
+  border-color: rgb(0, 98, 214);
   background: #eaf3ff;
 }
 
 .choice--selected .choice__letter {
-  background: rgb(0, 119, 255);
+  background: rgb(0, 98, 214);
   color: #fff;
 }
 
@@ -229,17 +229,17 @@
 }
 
 .choice--wrong {
-  border-color: #d32f2f;
+  border-color: #c62828;
   background: #fdecea;
 }
 
 .choice--wrong .choice__letter {
-  background: #d32f2f;
+  background: #c62828;
   color: #fff;
 }
 
 .choice--wrong:hover {
-  border-color: #d32f2f;
+  border-color: #c62828;
   background: #fdecea;
 }
 
@@ -263,7 +263,7 @@
 }
 
 .choice__icon--wrong {
-  color: #d32f2f;
+  color: #c62828;
 }
 
 .qpage__actions {
@@ -279,7 +279,7 @@
   padding: 10px 24px;
   border: none;
   border-radius: 999px;
-  background: rgb(0, 119, 255);
+  background: rgb(0, 98, 214);
   color: #fff;
   font-weight: 600;
   font-size: .9rem;
@@ -288,7 +288,7 @@
 }
 
 .qpage__button:hover:not(:disabled) {
-  background: rgb(0, 96, 204);
+  background: rgb(0, 80, 176);
 }
 
 .qpage__button:disabled {
@@ -313,7 +313,7 @@
 
 .qpage__result--wrong {
   background: #fdecea;
-  color: #d32f2f;
+  color: #c62828;
 }
 
 @media (max-width: 640px) {
